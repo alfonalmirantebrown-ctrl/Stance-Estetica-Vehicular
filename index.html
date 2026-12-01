@@ -1,0 +1,263 @@
+<title>Stance Estética Vehicular</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: landing de taller, callado y preciso, como un box de detailing de noche
+   IDEA el box de detailing: techo de luces hexagonales LED cuyo reflejo en la pintura delata cada rayón
+   PICTURE auto bajo (stance) de perfil bajo el panal de luces, reflejo en piso pulido; después, panel antes/después que se "pule" con el dedo
+   COLOUR negro grafito, blanco LED, plata; acento rojo candy para lo que importa
+   TYPE Archivo expandida 800 (display) + Archivo normal (texto)
+   LAYOUT título arriba a lo ancho, escena a sangre debajo; en celular título, escena, botones */
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--line:#26262a;--ink:#f2f0eb;--dim:#9b9ba1;--plata:#c9ccd1;--rojo:#e3261c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.disp{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+h2.disp{font-size:clamp(28px,4.2vw,52px);max-width:16ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:0;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--rojo);border-color:var(--rojo);color:#fff;border-radius:2px 18px 2px 2px}
+.btn.main:hover{background:#ff3b2f;border-color:#ff3b2f;color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:14px max(5vw,16px);background:rgba(11,11,12,.92);border-bottom:1px solid var(--line)}
+.logo{font-stretch:125%;font-weight:900;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--rojo)}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--dim)}
+nav ul a:hover{color:var(--ink)}
+.hero{padding-bottom:28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,6vw,80px)}
+.hero p{color:var(--dim);font-size:17px;max-width:42ch;margin:0 0 20px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.scene{position:relative;height:clamp(300px,52vw,640px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tubo{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round}
+.marcas{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:center;padding:22px 16px;border-block:1px solid var(--line);color:var(--dim);font-stretch:112%;font-weight:700;font-size:15px}
+.serv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px}
+.serv .intro p{color:var(--dim);max-width:38ch}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{margin:0;font-size:19px;font-weight:700;font-stretch:110%}
+.row p{grid-column:1/-1;margin:0;color:var(--dim);font-size:15px;max-width:60ch}
+.row .t{color:var(--dim);font-size:14px;white-space:nowrap}
+.row .p{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nota{font-size:13px;color:var(--dim);margin-top:14px}
+.pulido{background:var(--panel)}
+.pulido .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.ba{position:relative;aspect-ratio:4/3;border-radius:2px 40px 2px 2px;overflow:hidden;border:1px solid var(--line)}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:14px;font-size:13px;font-weight:600;padding:4px 10px;background:rgba(0,0,0,.6)}
+.pulido p{color:var(--dim);max-width:44ch}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.pulido .pasos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.paso{border-top:2px solid var(--line);padding-top:16px}
+.paso:first-child{border-color:var(--rojo)}
+.paso b{display:block;font-stretch:112%;font-size:17px;margin-bottom:6px}
+.paso span{color:var(--dim);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.trab{background:var(--panel);border:1px solid var(--line);padding:0 0 16px}
+.trab:nth-child(3n+1){border-radius:2px 28px 2px 2px}
+.trab svg{display:block;width:100%;height:auto;background:linear-gradient(#18181b,#0e0e10)}
+.trab b{display:block;padding:14px 16px 2px;font-stretch:110%}
+.trab span{display:block;padding:0 16px;color:var(--dim);font-size:14px}
+.turno .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+label.full{grid-column:1/-1}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid #3a3a40;padding:12px;border-radius:0;min-height:48px}
+.msg{grid-column:1/-1;background:var(--panel);border-left:3px solid var(--rojo);padding:14px 16px;font-size:15px;white-space:pre-line}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+.boceto{text-align:center;font-size:13px;color:var(--dim);padding:14px 16px 28px}
+@media(max-width:900px){.hero .wrap,.serv,.pulido .wrap,.turno .wrap{grid-template-columns:minmax(0,1fr)}.pulido .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav ul{display:none}.pulido .pasos{grid-template-columns:minmax(0,1fr)}.grid,form,footer .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .t{grid-row:3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#6d7178"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+    <g id="wheel">
+      <circle r="88" fill="#0d0d0e"/><circle r="80" fill="none" stroke="#1d1d20" stroke-width="5"/>
+      <circle r="70" fill="url(#rim)"/><circle r="58" fill="#15161a"/>
+      <g id="spokes"></g>
+      <circle r="13" fill="#2b2d31"/><circle r="5" style="fill:var(--rojo)"/>
+    </g>
+    <g id="car">
+      <use href="#wheel" x="520" y="632"/><use href="#wheel" x="1140" y="632"/>
+      <path id="body" fill="currentColor" d="M300 650L298 592Q302 560 340 548L470 532Q560 470 655 446Q760 424 880 427Q985 432 1055 482L1112 518Q1262 532 1322 558Q1348 572 1346 612L1340 650L1244 650A104 104 0 0 0 1036 650L624 650A104 104 0 0 0 416 650Z"/>
+      <path d="M300 650L298 592Q302 560 340 548L470 532Q560 470 655 446Q760 424 880 427Q985 432 1055 482L1112 518Q1262 532 1322 558Q1348 572 1346 612L1340 650" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <path d="M498 532Q575 482 660 458Q765 440 868 442Q955 446 1018 486L1042 512Z" fill="url(#glass)"/>
+      <path d="M800 442L788 520" stroke="currentColor" stroke-width="9"/>
+      <path d="M440 590L1290 586" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+      <rect x="299" y="566" width="26" height="14" style="fill:var(--rojo)"/>
+      <path d="M1300 556L1340 572L1336 584L1296 574Z" fill="#f2f0eb"/>
+    </g>
+  </defs>
+</svg>
+
+<nav>
+  <a class="logo" href="#inicio">STANCE<span>.</span></a>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#pulido">Proceso</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#turno">Turnos</a></li></ul>
+  <a class="btn" href="#turno" style="min-height:40px;padding:0 16px">Pedir turno</a>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <h1 class="disp">Detailing para autos que se miran de cerca.</h1>
+    <div>
+      <p>Corrección de pintura, tratamiento cerámico y PPF. Trabajamos un auto a la vez, bajo luz de taller, hasta que el reflejo quede limpio.</p>
+      <div class="ctas"><a class="btn main" href="#turno">Reservar por WhatsApp</a><a class="btn" href="#trabajos">Ver trabajos</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="scene" aria-label="Auto bajo de perfil, debajo del techo de luces hexagonales del taller">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="halo" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#2a2b30"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16171a"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="refl"><rect x="0" y="720" width="1600" height="180" fill="url(#fade)"/></mask>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+      <clipPath id="bodyclip"><use href="#body"/></clipPath>
+    </defs>
+    <rect width="1600" height="720" fill="url(#halo)"/>
+    <rect y="720" width="1600" height="180" fill="url(#floor)"/>
+    <g id="panal" filter="url(#glow)" opacity=".7"></g>
+    <g id="panal2"></g>
+    <g style="color:#1a1b1f" mask="url(#refl)"><use href="#car" transform="translate(0 1440) scale(1 -1)"/></g>
+    <ellipse cx="830" cy="722" rx="600" ry="16" fill="#000" opacity=".7"/>
+    <g style="color:#1a1b1f"><use href="#car"/></g>
+    <g clip-path="url(#bodyclip)" id="reflejo" opacity=".55"></g>
+  </svg>
+</div>
+
+<div class="marcas" aria-label="Algunas marcas que pasan por el taller (ejemplo)"><span>Volkswagen</span><span>BMW</span><span>Audi</span><span>Toyota</span><span>Peugeot</span><span>Mercedes-Benz</span><span>Ford</span></div>
+
+<section class="band" id="servicios">
+  <div class="wrap serv">
+    <div class="intro">
+      <h2 class="disp">Lo que hacemos en el taller.</h2>
+      <p>Cada trabajo arranca con una inspección bajo luz LED. Te mostramos el estado real de la pintura antes de pasarte un precio.</p>
+    </div>
+    <div>
+      <div class="rows" id="rows"></div>
+      <div class="nota">Precios y tiempos de ejemplo para el boceto. Los reales los define Stance.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band pulido" id="pulido">
+  <div class="wrap">
+    <div class="ba" id="ba">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a0c09"/><stop offset=".55" stop-color="#1c0605"/><stop offset="1" stop-color="#3a0907"/></linearGradient>
+          <clipPath id="antes"><rect id="antesRect" width="400" height="600"/></clipPath>
+        </defs>
+        <rect width="800" height="600" fill="url(#paint)"/>
+        <g id="hexLimpio"></g>
+        <g clip-path="url(#antes)"><rect width="800" height="600" fill="#fff" opacity=".07"/><g id="swirls"></g></g>
+        <line id="corte" x1="400" y1="0" x2="400" y2="600" stroke="#fff" stroke-width="2"/>
+        <circle id="tirador" cx="400" cy="300" r="22" fill="#0b0b0c" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <span class="tag" style="left:14px">Antes</span><span class="tag" style="right:14px">Después</span>
+      <input type="range" id="pulir" min="0" max="100" value="50" aria-label="Deslizá para comparar la pintura antes y después de la corrección">
+    </div>
+    <div>
+      <h2 class="disp">La luz no perdona. Nosotros tampoco.</h2>
+      <p>Deslizá sobre la pintura: de un lado, los micro rayones del lavadero automático; del otro, el mismo panel después de dos etapas de pulido. Así se ve tu auto bajo el sol.</p>
+    </div>
+  </div>
+  <div class="wrap pasos">
+    <div class="paso"><b>Inspección</b><span>Medimos el espesor de la pintura y marcamos cada defecto bajo luz.</span></div>
+    <div class="paso"><b>Descontaminado</b><span>Lavado de dos baldes, clay bar y removedor de hierro.</span></div>
+    <div class="paso"><b>Corrección</b><span>Pulido de corte y de brillo, panel por panel.</span></div>
+    <div class="paso"><b>Protección</b><span>Cerámico o PPF, con curado en el taller antes de entregarlo.</span></div>
+  </div>
+</section>
+
+<section class="band" id="trabajos">
+  <div class="wrap">
+    <h2 class="disp">Trabajos recientes.</h2>
+    <div class="grid" id="grid"></div>
+    <p class="nota">Acá van las fotos reales del Instagram de Stance. Los autos y colores son de ejemplo.</p>
+  </div>
+</section>
+
+<section class="band turno pulido" id="turno">
+  <div class="wrap">
+    <div>
+      <h2 class="disp">Pedí tu turno.</h2>
+      <p style="color:var(--dim);max-width:40ch">Completá los datos y te armamos el mensaje para mandarlo por WhatsApp. Te respondemos con día y presupuesto.</p>
+    </div>
+    <form id="form">
+      <label>Tu nombre<input id="f-nombre" value="Martín"></label>
+      <label>Tu auto<input id="f-auto" value="VW Golf GTI 2019"></label>
+      <label>Servicio<select id="f-serv"></select></label>
+      <label>Cuándo te queda bien<input id="f-dia" value="La semana que viene"></label>
+      <div class="msg" id="msg"></div>
+      <div class="full"><a class="btn main" id="wa" href="#">Enviar por WhatsApp</a></div>
+      <div class="nota full">Número de ejemplo: +54 9 11 5555-5555</div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b class="logo" style="font-size:24px">STANCE<span>.</span></b>Estética vehicular</div>
+    <div><b>Horario</b>Lunes a viernes de 9 a 18 h<br>Sábados de 9 a 13 h</div>
+    <div><b>Contacto</b>WhatsApp +54 9 11 5555-5555<br><a href="https://www.instagram.com/stance_estetica_vehicular/">@stance_estetica_vehicular</a></div>
+  </div>
+</footer>
+<div class="boceto">Boceto de 888 Studio. Textos, precios, horarios y autos de ejemplo.</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const servicios=[
+  ['Lavado detallado','Lavado de dos baldes, llantas, pasaruedas y secado con aire. Sin rayar.','2 h','$45.000'],
+  ['Descontaminado y sellado','Clay bar, removedor de hierro y sellador sintético por 6 meses.','4 h','$90.000'],
+  ['Corrección de pintura','Una o dos etapas de pulido según el estado. Saca swirls y rayas finas.','1 a 2 días','$280.000'],
+  ['Tratamiento cerámico','Capa de cerámico de 3 años sobre la pintura corregida. Brillo y agua que resbala.','2 a 3 días','$450.000'],
+  ['PPF frente completo','Film de poliuretano en capot, paragolpes, ópticas y espejos. Se autorrepara.','3 días','$1.200.000'],
+  ['Interior a fondo','Tapizados, alfombras, cuero hidratado y plásticos sin brillo graso.','5 h','$120.000']
+];
+document.getElementById('rows').innerHTML=servicios.map(s=>`<div class="row"><h3>${s[0]}</h3><span class="t">${s[2]}</span><span class="p">desde ${s[3]}</span><p>${s[1]}</p></div>`).join('');
+document.getElementById('f-serv').innerHTML=servicios.map(s=>`<option>${s[0]}</option>`).join('');
+
+const sp=document.getElementById('spokes');
+for(let i=0;i<10;i++){const p=document.createElementNS(NS,'path');p.setAttribute('d','M-6 -14L-9 -60L9 -60L6 -14Z');p.setAttribute('fill','url(#rim)');p.setAttribute('transform',`rotate(${i*36})`);sp.appendChild(p);}
+
+const hex=(cx,cy,r,sy=1)=>{let d='';for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)*sy).toFixed(1);}return d+'Z';};
+const panal=(sy,y0,rows,r)=>{let d='';const w=Math.sqrt(3)*r;for(let j=0;j<rows;j++)for(let i=-1;i<1600/w+1;i++)d+=hex(i*w+(j%2?w/2:0),y0+j*r*1.5*sy,r,sy);return d;};
+const techo=panal(.42,40,6,70);
+['panal','panal2'].forEach(id=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',techo);p.setAttribute('class','tubo');if(id==='panal2')p.setAttribute('stroke-width','2.5');document.getElementById(id).appendChild(p);});
+const rf=document.createElementNS(NS,'path');rf.setAttribute('d',panal(.22,445,5,60));rf.setAttribute('class','tubo');rf.setAttribute('stroke-width','2');rf.setAttribute('transform','skewX(-18) translate(120 0)');document.getElementById('reflejo').appendChild(rf);
+
+const hl=document.createElementNS(NS,'path');hl.setAttribute('d',panal(.5,60,6,90));hl.setAttribute('class','tubo');hl.setAttribute('stroke-width','4');hl.setAttribute('opacity','.85');hl.setAttribute('transform','rotate(-8 400 300)');document.getElementById('hexLimpio').appendChild(hl);
+let s=7,rnd=()=>(s=s*16807%2147483647)/2147483647,sw='';
+for(let i=0;i<240;i++){const cx=400+rnd()*500-250,cy=300+rnd()*400-200,r=40+rnd()*260,a=rnd()*6.28,b=a+.25+rnd()*.5;sw+=`M${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(cx+r*Math.cos(b)).toFixed(1)} ${(cy+r*Math.sin(b)).toFixed(1)}`;}
+const swp=document.createElementNS(NS,'path');swp.setAttribute('d',sw);swp.setAttribute('stroke','#fff');swp.setAttribute('stroke-opacity','.35');swp.setAttribute('stroke-width','1');swp.setAttribute('fill','none');document.getElementById('swirls').appendChild(swp);
+const pulir=document.getElementById('pulir');
+const mover=()=>{const x=pulir.value*8;document.getElementById('antesRect').setAttribute('width',x);['x1','x2'].forEach(k=>document.getElementById('corte').setAttribute(k,x));document.getElementById('tirador').setAttribute('cx',x);};
+pulir.addEventListener('input',mover);mover();
+
+const autos=[['VW Golf GTI Mk7','Corrección 2 etapas + cerámico','#c8ccd2'],['BMW 330i','PPF frente completo','#1f3a8a'],['Toyota Corolla GR-S','Lavado detallado + interior','#e9e7e2'],['Audi A3 Sportback','Cerámico 3 años','#3c3f44'],['Peugeot 208 GT','Corrección 1 etapa','#e3261c'],['VW Vento GLI','Descontaminado y sellado','#6b6f2f']];
+document.getElementById('grid').innerHTML=autos.map(a=>`<div class="trab"><svg viewBox="240 380 1160 380" style="color:${a[2]}" role="img" aria-label="${a[0]}"><rect x="240" y="722" width="1160" height="40" fill="#0b0b0c"/><use href="#car"/></svg><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+
+const ids=['f-nombre','f-auto','f-serv','f-dia'].map(i=>document.getElementById(i));
+const armar=()=>{const [n,au,se,di]=ids.map(e=>e.value.trim());const t=`Hola Stance! Soy ${n||'...'}.\nTengo un ${au||'...'} y quiero ${se}.\n¿Tienen lugar ${di||'pronto'}?`;document.getElementById('msg').textContent=t;document.getElementById('wa').href='https://wa.me/5491155555555?text='+encodeURIComponent(t);};
+ids.forEach(e=>e.addEventListener('input',armar));armar();
+document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
+}
+</script>
