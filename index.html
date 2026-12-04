@@ -11,7 +11,7 @@
 <style>
 /* VOICE occasion: la web de un taller sanjuanino con nivel de estudio. Directo, sin vueltas
    IDEA el propio taller de Stance: estudio negro, focos, piso a cuadros con borde rojo, el visor [ × ] del logo
-   PICTURE la palabra STANCE iluminada por tres focos; el auto 3D con las zonas de PPF; el caminito de trabajos
+   PICTURE STANCE en letras 3D sobre el piso del taller, como el arranque de una película; el auto 3D con las zonas de PPF; el caminito de trabajos
    COLOUR negro taller, blanco, rojo Stance #e3191b; grises del piso #1c1c1e / #2b2b2e
    TYPE Chakra Petch 700 (esquinas cortadas como el logo) + Barlow; rótulos en Barlow Semi Condensed espaciada, como su catálogo
    LAYOUT estudio a pantalla completa; después bandas a lo ancho; en celular todo en una columna */
@@ -47,36 +47,15 @@ nav ul a{text-decoration:none;color:var(--dim)}
 nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 
-/* estudio: la palabra bajo tres focos */
-.estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:radial-gradient(120% 60% at 50% 100%,#141416 0%,#060607 55%,#030303 100%);overflow:hidden;isolation:isolate}
-.riel{position:absolute;top:0;left:12%;right:12%;height:6px;background:#1a1a1d;border-bottom:1px solid #26262a}
-.foco{position:absolute;top:6px;width:46px;height:30px;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 0;z-index:3}
-.foco::before{content:"";position:absolute;inset:0;background:linear-gradient(#2c2c31,#0c0c0e);border-radius:3px 3px 10px 10px;border:1px solid #333}
-.foco::after{content:"";position:absolute;left:8px;right:8px;bottom:-3px;height:6px;border-radius:50%;background:#2a2a2a;transition:background .15s,box-shadow .15s}
-.haz{position:absolute;top:30px;left:0;width:min(70vw,900px);height:120%;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 0;background:conic-gradient(at 50% 0,transparent 0 166deg,rgba(255,255,255,.07) 172deg,rgba(255,255,255,.16) 180deg,rgba(255,255,255,.07) 188deg,transparent 194deg);filter:blur(5px);opacity:0;z-index:1;pointer-events:none}
-.charco{position:absolute;left:50%;bottom:6%;width:min(90vw,1200px);height:26%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.10),transparent 70%);opacity:0;z-index:0}
-.estudio .f1{left:26%;--r:-16deg}.estudio .f2{left:50%}.estudio .f3{left:74%;--r:16deg}
-.on1 .haz.f1,.on2 .haz.f2,.on3 .haz.f3{animation:prende .5s steps(1) forwards}
-.on1 .foco.f1::after,.on2 .foco.f2::after,.on3 .foco.f3::after{background:#fff;box-shadow:0 0 18px 6px rgba(255,255,255,.55)}
-@keyframes prende{0%{opacity:0}10%{opacity:.8}20%{opacity:.1}35%{opacity:1}45%{opacity:.4}60%,100%{opacity:1}}
-.on3 .charco{opacity:1;transition:opacity 1.2s}
-.escena{position:absolute;inset:0;display:grid;place-items:center;z-index:2;padding-inline:var(--gut)}
-.marco{position:relative;width:min(80vw,1040px);padding:clamp(28px,4vw,56px) clamp(24px,4vw,64px) clamp(44px,6vw,80px)}
-.palabra{position:relative;width:100%;aspect-ratio:1800/516}
-.palabra i{position:absolute;inset:0;-webkit-mask:url(img/brand/stance-palabra.png) center/contain no-repeat;mask:url(img/brand/stance-palabra.png) center/contain no-repeat}
-.palabra .base{background:#18181b}
-.palabra .luz{background:linear-gradient(180deg,#fff 0%,#f1f1f2 38%,#a7a7ad 78%,#6d6d73 100%);opacity:0;transition:opacity .25s}
-.palabra .brillo{background:radial-gradient(40% 70% at var(--bx,50%) 0%,rgba(255,255,255,.95),transparent 70%);mix-blend-mode:overlay;opacity:0;transition:opacity .4s}
-.on1 .palabra .luz{opacity:.45}.on2 .palabra .luz{opacity:.8}.on3 .palabra .luz{opacity:1}.on3 .palabra .brillo{opacity:1}
-.reflejo{position:absolute;left:0;right:0;top:100%;aspect-ratio:1800/516;transform:scaleY(-1);opacity:0;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);mask-image:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);transition:opacity 1s}
-.reflejo i{position:absolute;inset:0;-webkit-mask:url(img/brand/stance-palabra.png) center/contain no-repeat;mask:url(img/brand/stance-palabra.png) center/contain no-repeat;background:#bdbdc2}
-.on3 .reflejo{opacity:.32}
-.esq{position:absolute;width:clamp(22px,3.4vw,46px);height:clamp(22px,3.4vw,46px);border:clamp(4px,.55vw,7px) solid var(--rojo);opacity:.25;transition:opacity .4s,filter .4s}
-.esq.a{top:0;left:0;border-right:0;border-bottom:0}.esq.b{top:0;right:0;border-left:0;border-bottom:0}.esq.c{bottom:0;left:0;border-right:0;border-top:0}.esq.d{bottom:0;right:0;border-left:0;border-top:0}
-.cruz{position:absolute;left:50%;bottom:clamp(6px,1.4vw,20px);width:clamp(18px,2.4vw,32px);transform:translateX(-50%);opacity:.25;transition:opacity .4s,filter .4s}
-.on3 .esq,.on3 .cruz{opacity:1;filter:drop-shadow(0 0 10px rgba(227,25,27,.55))}
-.polvo{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;z-index:2;animation:polvo var(--d) linear var(--de) infinite}
-@keyframes polvo{0%{transform:translate(0,0);opacity:0}20%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate(var(--x),-120px);opacity:0}}
+/* estudio: STANCE en 3D, como el arranque de una película */
+.estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:#030303;overflow:hidden;isolation:isolate}
+.cine-w{position:absolute;inset:0}
+.estudio canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.estudio.encendido canvas{opacity:1}
+.estudio::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
+.plano{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:700 clamp(64px,17vw,240px)/1 'Chakra Petch',sans-serif;letter-spacing:.02em;color:#ededee;text-shadow:0 -1px 0 #fff,0 18px 40px rgba(0,0,0,.8)}
+.plano small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.estudio:not(.sin3d) .plano{width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);inset:auto}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
@@ -214,7 +193,6 @@ footer img{height:56px;width:auto}
 @media(max-width:900px){
   nav ul{display:none}
   .ppf,.faq,.turno-grid{grid-template-columns:minmax(0,1fr)}
-  .marco{width:92vw}
   .estudio{height:78svh;min-height:440px}
   .ppf-txt{display:contents}
   .ppf .rot{order:1}.ppf h2{order:2}.ppf-fig{order:3}.ppf-lead{order:4}.ppf .chips{order:5}.ppf .specs{order:6}.ppf-cta{order:7}
@@ -223,7 +201,7 @@ footer img{height:56px;width:auto}
   .flota{position:sticky;top:70px;display:block;width:100%;opacity:1;margin-bottom:12px}
 }
 @media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.cinta div,.polvo{animation:none}.est img,.btn,.flota img,.solapa,.solapa-in{transition:none}.on1 .haz.f1,.on2 .haz.f2,.on3 .haz.f3{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.estudio canvas{transition:none}.est img,.btn,.flota img,.solapa,.solapa-in{transition:none}}
 </style>
 </head>
 <body>
@@ -235,18 +213,8 @@ footer img{height:56px;width:auto}
 </nav>
 
 <header class="estudio" id="inicio" aria-label="Stance Estética Vehicular">
-  <div class="riel" aria-hidden="true"></div>
-  <span class="foco f1" aria-hidden="true"></span><span class="foco f2" aria-hidden="true"></span><span class="foco f3" aria-hidden="true"></span>
-  <span class="haz f1" aria-hidden="true"></span><span class="haz f2" aria-hidden="true"></span><span class="haz f3" aria-hidden="true"></span>
-  <span class="charco" aria-hidden="true"></span>
-  <div id="polvo" aria-hidden="true"></div>
-  <div class="escena">
-    <div class="marco" id="marco">
-      <h1 class="palabra" id="palabra"><span hidden>Stance Estética Vehicular</span><i class="base"></i><i class="luz"></i><i class="brillo"></i><span class="reflejo" aria-hidden="true"><i></i></span></h1>
-      <span class="esq a"></span><span class="esq b"></span><span class="esq c"></span><span class="esq d"></span>
-      <svg class="cruz" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5L23 23M23 5L5 23" stroke="#e3191b" stroke-width="7"/></svg>
-    </div>
-  </div>
+  <div class="cine-w" id="cineW"><canvas id="cine" aria-hidden="true"></canvas></div>
+  <h1 class="plano">STANCE<small> Estética Vehicular</small></h1>
 </header>
 
 <div class="cinta" aria-label="Marcas que pasaron por el taller"><div id="cinta"></div></div>
@@ -337,13 +305,97 @@ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const grande=matchMedia('(min-width: 901px)').matches;
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 
-/* ---------- estudio: los focos se prenden de a uno ---------- */
+/* ---------- estudio: STANCE en 3D, como el arranque de una película ---------- */
 const est=$('inicio');
-const pol=$('polvo');
-if(!quieto){let h='';for(let i=0;i<26;i++){const x=20+Math.random()*60,y=30+Math.random()*55;h+=`<span class="polvo" style="left:${x}%;top:${y}%;--d:${6+Math.random()*8}s;--de:${-Math.random()*10}s;--o:${(.15+Math.random()*.35).toFixed(2)};--x:${(Math.random()*60-30).toFixed(0)}px"></span>`;}pol.innerHTML=h;}
-if(quieto)est.classList.add('on1','on2','on3');
-else{[[300,'on1'],[850,'on2'],[1450,'on3']].forEach(([t,c])=>setTimeout(()=>est.classList.add(c),t));}
-est.addEventListener('pointermove',e=>{const r=$('palabra').getBoundingClientRect();$('palabra').style.setProperty('--bx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');});
+const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
+const tres=cargar(T3+'build/three.min.js');
+/* contornos de S-T-A-N-C-E en Chakra Petch Bold (la letra de los títulos), sacados con fontTools */
+const FUENTE={"glyphs":{"S":{"ha":637,"o":"m 50 108 l 50 208 l 184 208 l 184 149 l 217 116 l 424 116 l 458 150 l 458 266 l 425 299 l 160 299 l 52 407 l 52 592 l 160 700 l 476 700 l 584 592 l 584 491 l 450 491 l 450 551 l 417 584 l 219 584 l 186 551 l 186 448 l 219 415 l 484 415 l 592 307 l 592 110 l 482 0 l 158 0"},"T":{"ha":584,"o":"m 224 585 l 15 585 l 15 700 l 569 700 l 569 585 l 360 585 l 360 0 l 224 0"},"A":{"ha":646,"o":"m 261 700 l 385 700 l 641 0 l 503 0 l 446 155 l 200 155 l 143 0 l 5 0 m 416 267 l 323 533 l 321 533 l 231 267"},"N":{"ha":697,"o":"m 65 700 l 187 700 l 499 225 l 501 225 l 501 700 l 632 700 l 632 0 l 510 0 l 198 474 l 196 474 l 196 0 l 65 0"},"C":{"ha":655,"o":"m 55 115 l 55 585 l 170 700 l 512 700 l 625 587 l 625 480 l 489 480 l 489 537 l 442 584 l 242 584 l 191 533 l 191 167 l 242 116 l 442 116 l 489 163 l 489 220 l 625 220 l 625 113 l 512 0 l 170 0"},"E":{"ha":606,"o":"m 65 700 l 571 700 l 571 585 l 201 585 l 201 408 l 542 408 l 542 295 l 201 295 l 201 115 l 571 115 l 571 0 l 65 0"}},"resolution":1000,"familyName":"ChakraPetch","ascender":992,"descender":-308,"underlinePosition":-100,"underlineThickness":50,"boundingBox":{"xMin":0,"yMin":-308,"xMax":1000,"yMax":992}};
+const iniciarCine=async()=>{
+ try{
+  await tres;await cargar(T3+'examples/js/loaders/FontLoader.js');
+  const T=window.THREE,cv=$('cine');
+  const ren=new T.WebGLRenderer({canvas:cv,antialias:true});
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
+  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.setClearColor(0x030303,1);
+  const sc=new T.Scene();sc.fog=new T.Fog(0x030303,8,19);
+
+  /* lo que se refleja en las letras: el techo de hexágonos del taller */
+  const techo=new T.Scene();techo.background=new T.Color(0x040404);
+  const hexG=new T.RingGeometry(.5,.62,6),hexM=new T.MeshBasicMaterial({side:T.DoubleSide});hexM.color.setScalar(2.4);
+  for(let i=-5;i<=5;i++)for(let j=-4;j<=4;j++){const h=new T.Mesh(hexG,hexM);h.rotation.x=Math.PI/2;h.position.set(i*1.25+(j%2?.62:0),5,j*1.08);techo.add(h);}
+  for(let i=-3;i<=3;i++)for(let j=0;j<3;j++){const h=new T.Mesh(hexG,hexM);h.position.set(i*1.25+(j%2?.62:0),1.2+j*1.08,7);techo.add(h);}
+  const pm=new T.PMREMGenerator(ren);sc.environment=pm.fromScene(techo,.015).texture;pm.dispose();
+
+  /* las letras: bloques con profundidad y terminación de auto recién encerado */
+  const f=new T.Font(FUENTE),TAM=1.45,HUECO=.11;
+  const cara=new T.MeshPhysicalMaterial({color:0xececee,roughness:.3,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.9});
+  const lado=cara.clone();lado.color.set(0x9d9da3);
+  const letras=new T.Group();let x=0;
+  for(const ch of 'STANCE'){
+   const g=new T.ExtrudeGeometry(f.generateShapes(ch,TAM),{depth:.55,curveSegments:2,bevelEnabled:true,bevelThickness:.03,bevelSize:.022,bevelSegments:2});
+   const m=new T.Mesh(g,[cara,lado]);m.position.x=x;m.castShadow=m.receiveShadow=true;letras.add(m);
+   x+=FUENTE.glyphs[ch].ha/FUENTE.resolution*TAM+HUECO;}
+  const ancho=x-HUECO;letras.position.set(-ancho/2,.022,-.275);sc.add(letras);
+
+  /* piso a cuadros negro y gris, como el del taller */
+  const tc=document.createElement('canvas');tc.width=tc.height=128;const c2=tc.getContext('2d');
+  c2.fillStyle='#0c0c0d';c2.fillRect(0,0,128,128);c2.fillStyle='#17171a';c2.fillRect(0,0,64,64);c2.fillRect(64,64,64,64);
+  const tx=new T.CanvasTexture(tc);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(36,36);tx.encoding=T.sRGBEncoding;tx.anisotropy=ren.capabilities.getMaxAnisotropy();
+  const piso=new T.Mesh(new T.PlaneGeometry(36,36),new T.MeshStandardMaterial({map:tx,roughness:.78,envMapIntensity:.2}));
+  piso.rotation.x=-Math.PI/2;piso.receiveShadow=true;sc.add(piso);
+
+  /* luces: sin aparatos, solo luz suave */
+  const cielo=new T.HemisphereLight(0x9aa0b0,0x000000,0);
+  const spot=(col,pos,ang)=>{const l=new T.SpotLight(col,0,26,ang,1,1);l.position.set(...pos);l.target.position.set(0,.4,0);sc.add(l,l.target);return l;};
+  const clave=spot(0xfff6ec,[-4.6,8.5,1.6],.36);clave.target.position.set(.6,0,-.3);clave.castShadow=true;clave.shadow.mapSize.set(1024,1024);clave.shadow.radius=7;clave.shadow.bias=-.0005;clave.shadow.camera.near=3;clave.shadow.camera.far=18;
+  const relleno=spot(0xdfe6ff,[5.5,4.5,5],.5);
+  const contra=spot(0xffffff,[1.5,5.5,-6.5],.5);contra.target.position.set(0,.6,0);
+  const roja=new T.PointLight(0xe3191b,0,7,1.6);roja.position.set(0,.35,-1.6);
+  sc.add(cielo,roja);
+
+  /* un halo de luz en el aire y polvo flotando */
+  const gc=document.createElement('canvas');gc.width=gc.height=128;const g2=gc.getContext('2d');const gr=g2.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=gr;g2.fillRect(0,0,128,128);
+  const suave=new T.CanvasTexture(gc);
+  const halo=new T.Sprite(new T.SpriteMaterial({map:suave,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,fog:false}));halo.scale.set(15,7,1);halo.position.set(-.6,2.6,-3.2);sc.add(halo);
+  const N=quieto?0:260,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*8;pp[i*3+1]=Math.random()*4.2;pp[i*3+2]=(Math.random()-.5)*5;}
+  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+  const polvoM=new T.PointsMaterial({map:suave,size:.035,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+  const polvo=new T.Points(pg,polvoM);sc.add(polvo);
+
+  /* cámara: apenas en diagonal hacia abajo */
+  const cam=new T.PerspectiveCamera(30,1,.1,60),mira=new T.Vector3(0,.55,0);
+  let dist=10;const AZ=-.24,EL=.2;
+  const medir=()=>{const w=est.clientWidth,h=est.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?40:30;cam.updateProjectionMatrix();
+   const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);dist=Math.max(8.5,(ancho*(w<700?1.1:1.45)/2)/Math.tan(hf/2)+.8);sc.fog.near=dist-2;sc.fog.far=dist+10;};
+  const ubicar=(d,az,el)=>{cam.position.set(Math.sin(az)*Math.cos(el)*d,.55+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(mira);};
+  medir();
+
+  /* el arranque: las luces suben de a una y la cámara se acerca despacio */
+  const FIN={cielo:.2,clave:1.35,relleno:.32,contra:1.6,roja:1.1,halo:.09,polvo:.4};
+  const tramo=(t,a,d)=>{const k=Math.min(1,Math.max(0,(t-a)/d));return k*k*(3-2*k);};
+  const luces=t=>{cielo.intensity=FIN.cielo*tramo(t,.2,2);clave.intensity=FIN.clave*tramo(t,.4,1.6);contra.intensity=FIN.contra*tramo(t,1.3,1.4);
+   relleno.intensity=FIN.relleno*tramo(t,2,1.4);roja.intensity=FIN.roja*tramo(t,2.7,1.6);
+   halo.material.opacity=FIN.halo*tramo(t,1,2.5);polvoM.opacity=FIN.polvo*tramo(t,1.5,2);};
+  let mx=0,my=0,sx=0,sy=0;
+  est.addEventListener('pointermove',e=>{const r=est.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+  est.addEventListener('pointerleave',()=>{mx=my=0;});
+  const reloj=new T.Clock();let visible=true,corre=false;
+  const cuadro=()=>{const t=reloj.getElapsedTime();
+   luces(t);const k=tramo(t,0,5);
+   sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
+   ubicar(dist*(1.32-.32*k),AZ+.1*(1-k)+Math.sin(t*.12)*.03+sx*.09,EL+.07*(1-k)+sy*.04);
+   const pa=pg.attributes.position.array;for(let i=0;i<N;i++){pa[i*3+1]+=.0016+Math.sin(t+i)*.0006;pa[i*3]+=Math.cos(t*.3+i)*.0006;if(pa[i*3+1]>4.2)pa[i*3+1]=0;}pg.attributes.position.needsUpdate=true;
+   ren.render(sc,cam);};
+  const bucle=()=>{if(!visible){corre=false;return;}cuadro();requestAnimationFrame(bucle);};
+  if(quieto){luces(99);ubicar(dist,AZ,EL);ren.render(sc,cam);}
+  else{new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!corre){corre=true;requestAnimationFrame(bucle);}}).observe(est);}
+  new ResizeObserver(()=>{medir();if(quieto){ubicar(dist,AZ,EL);ren.render(sc,cam);}}).observe(est);
+  requestAnimationFrame(()=>est.classList.add('encendido'));
+ }catch(err){est.classList.add('sin3d');}
+};
+iniciarCine();
 
 /* ---------- catálogo real de Stance ---------- */
 const P=['Lavado premium'];
@@ -410,11 +462,9 @@ $('kitTurno').addEventListener('click',e=>{e.preventDefault();agendar('Aplicaci�
 pintarKit();
 
 /* ---------- PPF: auto 3D (se carga recién cuando te acercás) ---------- */
-const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
-const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const iniciar3D=async()=>{
  try{
-  await cargar(T3+'build/three.min.js');
+  await tres;
   await Promise.all(['examples/js/loaders/GLTFLoader.js','examples/js/controls/OrbitControls.js','examples/js/environments/RoomEnvironment.js','examples/js/libs/meshopt_decoder.js'].map(f=>cargar(T3+f)));
   const T=window.THREE,cv=$('auto3d'),box=$('lienzo');
   const ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setClearColor(0x000000,0);
@@ -632,7 +682,7 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 if(!quieto&&window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  if(window.Lenis){const lenis=new Lenis({wheelMultiplier:.8});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
- gsap.to('#marco',{yPercent:-12,scale:.94,opacity:.25,ease:'none',scrollTrigger:{trigger:'#inicio',start:'top top',end:'bottom top',scrub:.5}});
+ gsap.to('#cineW',{yPercent:8,opacity:.2,ease:'none',scrollTrigger:{trigger:'#inicio',start:'top top',end:'bottom top',scrub:.5}});
  if(grande){
   const tw=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#servicios',start:'top 60px',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.5,invalidateOnRefresh:true}});
   stRail=tw.scrollTrigger;modoPin=true;

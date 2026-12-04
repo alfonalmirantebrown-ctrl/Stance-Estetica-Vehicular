@@ -23,19 +23,19 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Qué tiene la web (boceto 3)
 
-1. **Hero = estudio fotográfico** (pedido de Joaquín): fondo negro, 3 focos colgados de un riel que se prenden de a uno con parpadeo, haces de luz, polvo en el aire y la palabra STANCE sola (`img/brand/stance-palabra.png`, máscara recortada del logo), con las esquinas rojas del visor y la ×. Nada más: sin foto, sin texto, sin botones. La luz de las letras sigue un poco al mouse.
+1. **Hero = arranque de película** (idea de Joaquín, inspirada en el comienzo de las películas de Pixar): STANCE en letras 3D macizas con profundidad, paradas sobre el piso a cuadros del taller, cámara levemente en diagonal hacia abajo. **Sin reflectores ni aparatos a la vista: solo luces tenues** que se prenden de a una mientras la cámara se acerca despacio (~5 s); después respira apenas y sigue un poco al mouse. Detalles rojos: una luz roja baja detrás de la palabra. Las letras tienen terminación de auto encerado y reflejan un techo de hexágonos como el del taller. Letras = contornos de Chakra Petch Bold pasados a JSON (`FUENTE` en `index.html`, salen de fontTools) y extruidos con three.js. Sin WebGL se ve STANCE en texto plano.
 2. Cinta con las marcas que pasaron por el taller.
 3. **"Nuestros servicios."** (antes "Elegí la estación"; el párrafo explicativo se sacó, pedido de Joaquín). Scroll horizontal fijado en computadora y deslizable en celular: a Joaquín le gusta, no tocarlo. Cada tarjeta se abre como una **solapa hacia la derecha** (pedido de Joaquín, reemplaza al panel lateral): la tarjeta se ensancha, muestra el catálogo real con "Agendar este servicio" (lleva al asistente de turnos con el servicio ya elegido) y se cierra con la flechita ← (o Escape). En celular la solapa se corre sola a la vista.
 4. **Kits de PPF con un auto 3D real** (pedido de Joaquín: los kits salen del catálogo de Stance, se quedan). `models/auto-ppf.glb` = «Ferrari 458 Italia» de vicent091036 (Sketchfab, el que usan los ejemplos de three.js; **revisar la licencia y el crédito antes de publicar**, o reemplazarlo por un auto más del público de Stance). Se pasó de Draco a meshopt (2,5 MB). three.js r147 (UMD) por CDN, se carga recién cuando te acercás a la sección. Las zonas de cada kit se pintan en rojo con un shader por cajas en coordenadas del modelo (frente = −Z): ver `KITS` en `index.html`. La cámara viaja a la vista de cada kit.
 5. **Trabajos en un caminito**: una ruta con forma de S espejada y achatada; cada parada es un trabajo. En computadora, al pasar el mouse cerca de una parada aparece la foto flotando junto al cursor y cambia con un fundido rápido (0,22 s); un autito rojo maneja por la ruta hasta la parada. En celular la ruta es vertical y la foto queda fija arriba, cambiando según la parada que pasa por el medio de la pantalla.
 6. Preguntas frecuentes (9).
 7. **Turnos: asistente de 5 pasos** (Servicio → Vehículo → Día → Tus datos → Revisar), armado con las pautas de Baymard y de los turnos online de concesionarias: listas para elegir en vez de texto libre, una cosa por paso, errores claros al lado del campo, resumen con "Cambiar" en cada fila, los datos se guardan si recargás. Evita los errores típicos: marca repetida en el modelo, nombre de la persona en el modelo y al revés, mail o teléfono en el modelo, sábado a la tarde. PPF pide kit; polarizado pide tono. Mensaje final: "*Pedido de turno desde la web*", con servicio, vehículo, preferencia, nombre y comentario.
-- **Sacado por pedido de Joaquín (no volver a poner):** foto de la camioneta en el hero, medidor de pulido ("Cuánto rayón sacamos"), simulador de polarizado ("Probá el tono antes de venir"), párrafo de "Elegí la estación".
-- `prefers-reduced-motion`: focos prendidos de entrada, sin polvo, sin Lenis ni scroll fijado, auto 3D quieto.
+- **Sacado por pedido de Joaquín (no volver a poner):** foto de la camioneta en el hero, focos/reflectores dibujados en el hero, medidor de pulido ("Cuánto rayón sacamos"), simulador de polarizado ("Probá el tono antes de venir"), párrafo de "Elegí la estación".
+- `prefers-reduced-motion`: hero con las luces prendidas de entrada y sin polvo, sin Lenis ni scroll fijado, auto 3D quieto.
 
 ## Pendientes
 
-- [ ] **Hero:** Joaquín tiene otra idea y todavía no la pudo explicar; no rehacerlo hasta que la defina.
+- [ ] **Hero:** el mensaje de Joaquín se cortó en "Que haya luces de…": preguntarle cómo seguía.
 - [ ] **Trabajos:** Joaquín va a mandar inspiración; no tocar la sección hasta verla.
 
 - [ ] Que Joaquín y el cliente revisen el boceto 2
@@ -46,6 +46,7 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Bitácora
 
+- 2026-12-04 · Hero nuevo: STANCE en 3D sobre el piso del taller, con luces tenues, como el arranque de una película.
 - 2026-12-04 · Servicios: la ficha ahora es una solapa que se abre hacia la derecha desde la tarjeta, con flechita para cerrar.
 - 2026-12-04 · Boceto 3: hero tipo estudio con focos, "Nuestros servicios", kits de PPF en un auto 3D, trabajos en un caminito en S y turnos paso a paso. Fuera el medidor de pulido y el simulador de polarizado.
 - 2026-12-04 · Boceto 2: web real con el catálogo, las fotos y la identidad de Stance (taller, logo, San Juan), demos interactivas y preguntas frecuentes.
