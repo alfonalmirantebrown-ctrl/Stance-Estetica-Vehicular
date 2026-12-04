@@ -4,7 +4,7 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Estado
 
-- **Boceto 2 (`index.html`)**: web real de una página, HTML + CSS + JS sin framework (GSAP + ScrollTrigger + Lenis por CDN). Se puede subir a Vercel tal cual.
+- **Boceto 3 (`index.html`)**: web real de una página, HTML + CSS + JS sin framework (GSAP + ScrollTrigger + Lenis por CDN). Se puede subir a Vercel tal cual.
 - Material del cliente en `material/originales/`: `cat-*.jpg` (catálogo, 16 páginas), `info-*.jpg` (logo y datos), `trab-*.jpg` (fotos de trabajos). Las fotos optimizadas para la web están en `img/trabajos/NN.webp` (mismo número que `trab-NN`), y el logo recortado con fondo transparente en `img/brand/logo-stance.png`.
 
 ## Datos reales del cliente
@@ -21,17 +21,17 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 - Paleta: negro, blanco y rojo Stance `#e3191b`; grises del piso `#1c1c1e` / `#2b2b2e`.
 - Tipografía: **Chakra Petch** 700 en mayúsculas para títulos (tiene las esquinas cortadas, como las letras del logo), **Barlow** para texto y **Barlow Semi Condensed** espaciada en rojo con líneas a los costados para rótulos (copia los rótulos "P R O C E S O S" de su catálogo).
 
-## Qué tiene la web (boceto 2)
+## Qué tiene la web (boceto 3)
 
-1. Portada: el visor del logo encuadra una foto real (Amarok) y al scrollear se agranda mientras el texto se va.
+1. **Hero = estudio fotográfico** (pedido de Joaquín): fondo negro, 3 focos colgados de un riel que se prenden de a uno con parpadeo, haces de luz, polvo en el aire y la palabra STANCE sola (`img/brand/stance-palabra.png`, máscara recortada del logo), con las esquinas rojas del visor y la ×. Nada más: sin foto, sin texto, sin botones. La luz de las letras sigue un poco al mouse.
 2. Cinta con las marcas que pasaron por el taller.
-3. Catálogo como "estaciones" del taller: scroll horizontal fijado en computadora y deslizable en celular. Cada estación abre una ficha lateral con su catálogo real y un botón "Agendar ahora" que lleva a WhatsApp con el servicio ya escrito.
-4. Medidor de pulido atado al scroll (0 → 100 %), con las zonas media (60–80 %) y alta (90–100 %), y un capot que pasa de rayado a espejado.
-5. Simulador de polarizado: tonos 0/30/15/5 % sobre una vista de las sierras de San Juan, y SolarPro vs Nano Carbon.
-6. Kits de PPF: auto visto desde arriba con las zonas de cada kit (seguridad, frontal, completo).
-7. Trabajos sobre el piso a cuadros: galería con filtro (autos, SUV y camionetas, motos y náutica) y una "luz hexagonal" que sigue al mouse (el easter egg).
-8. Preguntas frecuentes, turno por WhatsApp (el formulario arma el mensaje), dirección con link a Google Maps y horarios.
-- `prefers-reduced-motion`: sin scroll fijado ni Lenis; el medidor queda en 100 %.
+3. **"Nuestros servicios."** (antes "Elegí la estación"; el párrafo explicativo se sacó, pedido de Joaquín). Scroll horizontal fijado en computadora y deslizable en celular: a Joaquín le gusta, no tocarlo. Cada servicio abre su ficha con el catálogo real y "Agendar este servicio", que lleva al asistente de turnos con el servicio ya elegido.
+4. **Kits de PPF con un auto 3D real** (pedido de Joaquín: los kits salen del catálogo de Stance, se quedan). `models/auto-ppf.glb` = «Ferrari 458 Italia» de vicent091036 (Sketchfab, el que usan los ejemplos de three.js; **revisar la licencia y el crédito antes de publicar**, o reemplazarlo por un auto más del público de Stance). Se pasó de Draco a meshopt (2,5 MB). three.js r147 (UMD) por CDN, se carga recién cuando te acercás a la sección. Las zonas de cada kit se pintan en rojo con un shader por cajas en coordenadas del modelo (frente = −Z): ver `KITS` en `index.html`. La cámara viaja a la vista de cada kit.
+5. **Trabajos en un caminito**: una ruta con forma de S espejada y achatada; cada parada es un trabajo. En computadora, al pasar el mouse cerca de una parada aparece la foto flotando junto al cursor y cambia con un fundido rápido (0,22 s); un autito rojo maneja por la ruta hasta la parada. En celular la ruta es vertical y la foto queda fija arriba, cambiando según la parada que pasa por el medio de la pantalla.
+6. Preguntas frecuentes (9).
+7. **Turnos: asistente de 5 pasos** (Servicio → Vehículo → Día → Tus datos → Revisar), armado con las pautas de Baymard y de los turnos online de concesionarias: listas para elegir en vez de texto libre, una cosa por paso, errores claros al lado del campo, resumen con "Cambiar" en cada fila, los datos se guardan si recargás. Evita los errores típicos: marca repetida en el modelo, nombre de la persona en el modelo y al revés, mail o teléfono en el modelo, sábado a la tarde. PPF pide kit; polarizado pide tono. Mensaje final: "*Pedido de turno desde la web*", con servicio, vehículo, preferencia, nombre y comentario.
+- **Sacado por pedido de Joaquín (no volver a poner):** foto de la camioneta en el hero, medidor de pulido ("Cuánto rayón sacamos"), simulador de polarizado ("Probá el tono antes de venir"), párrafo de "Elegí la estación".
+- `prefers-reduced-motion`: focos prendidos de entrada, sin polvo, sin Lenis ni scroll fijado, auto 3D quieto.
 
 ## Pendientes
 
@@ -43,5 +43,6 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Bitácora
 
+- 2026-12-04 · Boceto 3: hero tipo estudio con focos, "Nuestros servicios", kits de PPF en un auto 3D, trabajos en un caminito en S y turnos paso a paso. Fuera el medidor de pulido y el simulador de polarizado.
 - 2026-12-04 · Boceto 2: web real con el catálogo, las fotos y la identidad de Stance (taller, logo, San Juan), demos interactivas y preguntas frecuentes.
 - 2026-12-01 · Boceto 1 y referencias de otros talleres de detailing (`REFERENCIAS.md`).

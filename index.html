@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stance Estética Vehicular</title>
-<meta name="description" content="Estética vehicular en San Juan: pulidos, tratamientos cerámicos, PPF, polarizados, interiores y motos. Agendá por WhatsApp.">
+<meta name="description" content="Estética vehicular en San Juan: pulidos, tratamientos cerámicos, PPF, polarizados, interiores y motos. Agendá tu turno por WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: la web de un taller de barrio con nivel de estudio. Directo, sanjuanino, sin vueltas
-   IDEA el propio taller de Stance: luces hexagonales en el techo, piso a cuadros negro y gris con borde rojo, cartelería negra en la pared, el visor [ × ] del logo
-   PICTURE fotos reales de sus trabajos encuadradas por el visor rojo del logo; demos propias: medidor de pulido, polarizado, kits de PPF
+/* VOICE occasion: la web de un taller sanjuanino con nivel de estudio. Directo, sin vueltas
+   IDEA el propio taller de Stance: estudio negro, focos, piso a cuadros con borde rojo, el visor [ × ] del logo
+   PICTURE la palabra STANCE iluminada por tres focos; el auto 3D con las zonas de PPF; el caminito de trabajos
    COLOUR negro taller, blanco, rojo Stance #e3191b; grises del piso #1c1c1e / #2b2b2e
-   TYPE Chakra Petch 700 (cortes en las esquinas, como las letras del logo) + Barlow; rótulos en Barlow Semi Condensed espaciada, como su catálogo
-   LAYOUT portada: texto a la izquierda, foto en el visor a la derecha que al scrollear se abre a pantalla completa; celular: texto, foto, botones */
+   TYPE Chakra Petch 700 (esquinas cortadas como el logo) + Barlow; rótulos en Barlow Semi Condensed espaciada, como su catálogo
+   LAYOUT estudio a pantalla completa; después bandas a lo ancho; en celular todo en una columna */
 :root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#2a2a2d;--ink:#f4f3f0;--dim:#a3a3a8;--rojo:#e3191b;--rojo2:#ff3a33;--c1:#1c1c1e;--c2:#2b2b2e;--gut:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -36,9 +36,10 @@ h2.disp{font-size:clamp(32px,5vw,64px)}
 .btn.rojo{background:var(--rojo);border-color:var(--rojo);color:#fff;border-radius:4px}
 .btn.rojo:hover{background:var(--rojo2);border-color:var(--rojo2)}
 .btn:not(.rojo):hover{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+.nota{font-size:14px;color:var(--dim);margin-top:10px}
 
-/* nav: el cartel negro de la pared del taller */
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gut);padding-top:calc(10px + env(safe-area-inset-top,0px));background:#000;border-bottom:1px solid var(--line)}
 nav .logo img{height:40px;width:auto}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -46,21 +47,36 @@ nav ul a{text-decoration:none;color:var(--dim)}
 nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 
-/* hero: visor del logo */
-.hero{position:relative;height:200vh}
-.hero-in{position:sticky;top:60px;height:calc(100svh - 60px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:32px;padding-inline:var(--gut);overflow:hidden}
-.hero-txt{position:relative;z-index:2}
-.hero h1{font-size:clamp(36px,4.6vw,70px)}
-.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink);font-size:.62em;margin-top:.25em}
-.hero .lead{margin:22px 0 28px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.visor{position:relative;height:min(72vh,620px);transform-origin:70% 50%}
-.visor .foto{position:absolute;inset:18px;overflow:hidden;background:#111}
-.visor .foto img{width:100%;height:100%;object-fit:cover}
-.esq{position:absolute;width:56px;height:56px;border:6px solid var(--rojo)}
+/* estudio: la palabra bajo tres focos */
+.estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:radial-gradient(120% 60% at 50% 100%,#141416 0%,#060607 55%,#030303 100%);overflow:hidden;isolation:isolate}
+.riel{position:absolute;top:0;left:12%;right:12%;height:6px;background:#1a1a1d;border-bottom:1px solid #26262a}
+.foco{position:absolute;top:6px;width:46px;height:30px;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 0;z-index:3}
+.foco::before{content:"";position:absolute;inset:0;background:linear-gradient(#2c2c31,#0c0c0e);border-radius:3px 3px 10px 10px;border:1px solid #333}
+.foco::after{content:"";position:absolute;left:8px;right:8px;bottom:-3px;height:6px;border-radius:50%;background:#2a2a2a;transition:background .15s,box-shadow .15s}
+.haz{position:absolute;top:30px;left:0;width:min(70vw,900px);height:120%;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 0;background:conic-gradient(at 50% 0,transparent 0 166deg,rgba(255,255,255,.07) 172deg,rgba(255,255,255,.16) 180deg,rgba(255,255,255,.07) 188deg,transparent 194deg);filter:blur(5px);opacity:0;z-index:1;pointer-events:none}
+.charco{position:absolute;left:50%;bottom:6%;width:min(90vw,1200px);height:26%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.10),transparent 70%);opacity:0;z-index:0}
+.estudio .f1{left:26%;--r:-16deg}.estudio .f2{left:50%}.estudio .f3{left:74%;--r:16deg}
+.on1 .haz.f1,.on2 .haz.f2,.on3 .haz.f3{animation:prende .5s steps(1) forwards}
+.on1 .foco.f1::after,.on2 .foco.f2::after,.on3 .foco.f3::after{background:#fff;box-shadow:0 0 18px 6px rgba(255,255,255,.55)}
+@keyframes prende{0%{opacity:0}10%{opacity:.8}20%{opacity:.1}35%{opacity:1}45%{opacity:.4}60%,100%{opacity:1}}
+.on3 .charco{opacity:1;transition:opacity 1.2s}
+.escena{position:absolute;inset:0;display:grid;place-items:center;z-index:2;padding-inline:var(--gut)}
+.marco{position:relative;width:min(80vw,1040px);padding:clamp(28px,4vw,56px) clamp(24px,4vw,64px) clamp(44px,6vw,80px)}
+.palabra{position:relative;width:100%;aspect-ratio:1800/516}
+.palabra i{position:absolute;inset:0;-webkit-mask:url(img/brand/stance-palabra.png) center/contain no-repeat;mask:url(img/brand/stance-palabra.png) center/contain no-repeat}
+.palabra .base{background:#18181b}
+.palabra .luz{background:linear-gradient(180deg,#fff 0%,#f1f1f2 38%,#a7a7ad 78%,#6d6d73 100%);opacity:0;transition:opacity .25s}
+.palabra .brillo{background:radial-gradient(40% 70% at var(--bx,50%) 0%,rgba(255,255,255,.95),transparent 70%);mix-blend-mode:overlay;opacity:0;transition:opacity .4s}
+.on1 .palabra .luz{opacity:.45}.on2 .palabra .luz{opacity:.8}.on3 .palabra .luz{opacity:1}.on3 .palabra .brillo{opacity:1}
+.reflejo{position:absolute;left:0;right:0;top:100%;aspect-ratio:1800/516;transform:scaleY(-1);opacity:0;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);mask-image:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);transition:opacity 1s}
+.reflejo i{position:absolute;inset:0;-webkit-mask:url(img/brand/stance-palabra.png) center/contain no-repeat;mask:url(img/brand/stance-palabra.png) center/contain no-repeat;background:#bdbdc2}
+.on3 .reflejo{opacity:.32}
+.esq{position:absolute;width:clamp(22px,3.4vw,46px);height:clamp(22px,3.4vw,46px);border:clamp(4px,.55vw,7px) solid var(--rojo);opacity:.25;transition:opacity .4s,filter .4s}
 .esq.a{top:0;left:0;border-right:0;border-bottom:0}.esq.b{top:0;right:0;border-left:0;border-bottom:0}.esq.c{bottom:0;left:0;border-right:0;border-top:0}.esq.d{bottom:0;right:0;border-left:0;border-top:0}
-.cruz{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:28px;height:28px}
-.dato{position:absolute;left:30px;bottom:30px;font:600 13px/1.3 "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.7);padding:8px 12px}
+.cruz{position:absolute;left:50%;bottom:clamp(6px,1.4vw,20px);width:clamp(18px,2.4vw,32px);transform:translateX(-50%);opacity:.25;transition:opacity .4s,filter .4s}
+.on3 .esq,.on3 .cruz{opacity:1;filter:drop-shadow(0 0 10px rgba(227,25,27,.55))}
+.polvo{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;z-index:2;animation:polvo var(--d) linear var(--de) infinite}
+@keyframes polvo{0%{transform:translate(0,0);opacity:0}20%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate(var(--x),-120px);opacity:0}}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
@@ -68,16 +84,16 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 .cinta b{color:var(--rojo)}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
-/* servicios: el recorrido por la pared del taller */
-.serv-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px}
+/* servicios */
+.serv-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px;padding-inline:var(--gut)}
 .rail{overflow:hidden}
 .track{display:flex;gap:18px;padding-inline:var(--gut);width:max-content}
-.est{position:relative;width:min(400px,78vw);height:min(520px,58vh);border:1px solid var(--line);background:#000;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit;flex:none;scroll-snap-align:start}
+.est{position:relative;width:min(400px,78vw);height:min(520px,58vh);min-height:380px;border:1px solid var(--line);background:#000;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit;flex:none;scroll-snap-align:start}
 .est:nth-child(odd){border-radius:0 28px 0 0}
 .est img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:opacity .4s,transform .6s}
 .est:hover img{opacity:.6;transform:scale(1.04)}
-.est .cartel{position:absolute;top:0;left:0;right:0;background:#000;padding:16px 20px;font:700 22px/1 "Chakra Petch",sans-serif;text-transform:uppercase;border-bottom:2px solid var(--rojo)}
 .est::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000 70%)}
+.est .cartel{position:absolute;top:0;left:0;right:0;background:#000;padding:16px 20px;font:700 22px/1 "Chakra Petch",sans-serif;text-transform:uppercase;border-bottom:2px solid var(--rojo);z-index:1}
 .est .pie{position:absolute;left:20px;right:20px;bottom:20px;z-index:1}
 .est .pie ul{list-style:none;margin:0 0 16px;padding:0;font-size:16px}
 .est .pie li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.14)}
@@ -89,7 +105,6 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 .rail.nativo{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail.nativo::-webkit-scrollbar{display:none}
 
-/* ficha del servicio: su catálogo, pasado a web */
 dialog{width:min(720px,100vw);max-height:100svh;margin:0 0 0 auto;height:100svh;padding:0;border:0;border-left:2px solid var(--rojo);background:#0b0b0c;color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 .ficha{padding:28px clamp(20px,5vw,48px) 40px}
@@ -105,46 +120,35 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .sv li b{color:var(--rojo2)}
 .sv .btn{margin-top:20px}
 
-/* pulido: medidor atado al scroll */
-.pulido{position:relative;height:260vh;background:var(--panel)}
-.pul-in{position:sticky;top:60px;height:calc(100svh - 60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-inline:var(--gut);max-width:1400px;margin-inline:auto}
-.pct{font:700 clamp(96px,16vw,220px)/.9 "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-.pct small{font-size:.4em;color:var(--rojo)}
-.escala{position:relative;height:44px;margin:24px 0 12px;background:repeating-linear-gradient(90deg,#3a3a3e 0 1px,transparent 1px 10%)}
-.escala .zona{position:absolute;top:0;bottom:0;background:rgba(227,25,27,.22);border-inline:1px solid var(--rojo);font:600 12px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;white-space:nowrap}
-.escala .aguja{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
-.panel-pintura{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:0 40px 0 0;overflow:hidden}
-.panel-pintura svg{position:absolute;inset:0;width:100%;height:100%}
-
-/* polarizado y PPF */
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 72px;align-items:center}
-.demo + .demo{margin-top:clamp(72px,10vw,140px)}
-.demo.inv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.demo.inv .demo-fig{order:-1}
+/* PPF 3D */
+.ppf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 64px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.r[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.chip[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .specs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .specs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.specs li span{color:var(--dim)}
-.specs li b{text-align:right}
-.demo-fig{position:relative;aspect-ratio:16/11}
-.demo-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.specs li span{color:var(--dim);flex:none}
+.specs li b{text-align:right;font-weight:600}
+.lienzo{position:relative;aspect-ratio:16/10;background:radial-gradient(60% 55% at 50% 62%,#202024,#0a0a0b 75%);border:1px solid var(--line);border-radius:0 40px 0 0;overflow:hidden}
+.lienzo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.lienzo .estado{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font:600 13px/1.4 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px}
+.lienzo .giro{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--dim)}
 
-/* trabajos: el piso del taller */
-.piso{background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/64px 64px;border-block:6px solid var(--rojo)}
-.piso .wrap{position:relative}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 24px}
-.galeria{position:relative;columns:3 300px;column-gap:14px}
-.galeria figure{margin:0 0 14px;break-inside:avoid;position:relative;background:#000;overflow:hidden}
-.galeria figure:nth-child(3n){border-radius:0 24px 0 0}
-.galeria img{width:100%;height:auto}
-.galeria figcaption{position:absolute;left:0;bottom:0;background:#000;padding:8px 12px;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.lampara{position:absolute;left:0;top:0;width:220px;height:220px;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:overlay;z-index:3}
-.galeria:hover .lampara{opacity:1}
-.nota{font-size:14px;color:var(--dim);margin-top:10px}
-.piso .nota{background:#000;display:inline-block;padding:6px 10px}
+/* trabajos: el caminito */
+.piso-borde{border-block:6px solid var(--rojo);background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/64px 64px}
+.caja-negra{background:#000;display:inline-block;padding:20px 24px 24px}
+.camino{position:relative;margin-top:32px;background:rgba(0,0,0,.82);border:1px solid #000}
+.camino svg{display:block;width:100%;height:auto}
+.camino .parada{cursor:pointer}
+.camino .parada text{font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;fill:#d9d9dc;paint-order:stroke;stroke:#000;stroke-width:5px;text-transform:uppercase}
+.camino .parada.on text{fill:#fff}
+.camino .parada circle{fill:#0a0a0b;stroke:#f4f3f0;stroke-width:2;transition:fill .15s}
+.camino .parada.on circle{fill:var(--rojo);stroke:var(--rojo)}
+.flota{position:absolute;left:0;top:0;width:min(360px,40vw);aspect-ratio:4/3;pointer-events:none;opacity:0;transition:opacity .2s;z-index:4;background:#000;border:1px solid #333}
+.flota.ver{opacity:1}
+.flota img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s ease-out}
+.flota img.on{opacity:1}
+.flota span{position:absolute;left:0;bottom:0;background:#000;padding:7px 10px;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 
 /* preguntas */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px}
@@ -156,167 +160,126 @@ summary::after{content:"+";font:500 28px/1 "Chakra Petch",sans-serif;color:var(-
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 
-/* turno + contacto */
+/* turnos: asistente paso a paso */
 .turno{background:#000}
-.turno .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 72px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-label.full,.full{grid-column:1/-1}
-input,select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #3a3a3f;padding:12px;min-height:50px;border-radius:0;letter-spacing:0;text-transform:none}
-.msg{grid-column:1/-1;background:var(--panel);border-left:3px solid var(--rojo);padding:14px 16px;white-space:pre-line;font-size:16px}
+.turno-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px 72px;align-items:start}
 .datos{display:grid;gap:22px;margin-top:32px}
 .datos div b{display:block;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+.wiz{background:var(--panel);border:1px solid var(--line);border-radius:0 32px 0 0;padding:clamp(20px,3vw,36px)}
+.progreso{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 28px;padding:0}
+.progreso li{font:600 12px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6d6d73;border-top:3px solid #2e2e32;padding-top:8px}
+.progreso li.hecho{color:var(--dim);border-color:#8d8d92;cursor:pointer}
+.progreso li.ahora{color:var(--ink);border-color:var(--rojo)}
+.wiz h3{font:700 clamp(22px,2.6vw,30px)/1.1 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.wiz .sub{color:var(--dim);margin:0 0 22px}
+.grupo{margin:0 0 22px;border:0;padding:0}
+.grupo legend,.campo>span{display:block;font:600 13px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;padding:0}
+.opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.opcion{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:12px 14px;border:1px solid #3a3a3f;background:#0d0d0f;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion b{font-weight:600;font-size:16px;line-height:1.25}
+.opcion small{color:var(--dim);font-size:14px;line-height:1.3}
+.opcion:has(input:checked){border-color:var(--rojo);background:#1c0b0b;box-shadow:inset 3px 0 0 var(--rojo)}
+.opcion:has(input:focus-visible){outline:2px solid var(--rojo);outline-offset:2px}
+.opcion:has(input:disabled){opacity:.35;cursor:not-allowed}
+.opcion svg{width:44px;height:28px;margin-bottom:4px}
+.campo{display:block;margin:0 0 20px}
+.campo input,.campo select,.campo textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:#0d0d0f;border:1px solid #3a3a3f;padding:12px 14px;min-height:52px;border-radius:0}
+.campo textarea{min-height:96px;resize:vertical}
+.campo .ayuda{display:block;font-size:14px;color:var(--dim);margin-top:6px}
+.campo.mal input,.campo.mal select,.grupo.mal .opciones{outline:2px solid var(--rojo2);outline-offset:2px}
+.error{display:block;color:var(--rojo2);font-size:15px;font-weight:600;margin-top:8px}
+.fila2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 14px}
+.botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.resumen{margin:0 0 20px;border-top:1px solid var(--line)}
+.resumen div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.resumen dt{color:var(--dim);font-size:15px}
+.resumen dd{margin:0;font-weight:600}
+.resumen button{background:none;border:0;color:var(--rojo2);font:600 14px Barlow,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.msg{background:#0d0d0f;border-left:3px solid var(--rojo);padding:14px 16px;white-space:pre-line;font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
+.listo{border:1px solid #2f6b3a;background:#0f1d12;padding:14px 16px;margin-top:16px}
+
 footer{border-top:6px solid var(--rojo);background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/40px 40px;padding:40px var(--gut) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .caja{background:#000;padding:12px 16px;font-size:14px;color:var(--dim)}
 footer img{height:56px;width:auto}
 
 @media(max-width:900px){
   nav ul{display:none}
-  .hero{height:auto}
-  .hero-in{position:relative;top:0;height:auto;grid-template-columns:minmax(0,1fr);padding-block:28px 56px}
-  .visor{height:min(70vw,460px)}
-  .pulido{height:auto}
-  .pul-in{position:relative;top:0;height:auto;grid-template-columns:minmax(0,1fr);padding-block:64px}
-  .demo,.demo.inv,.faq,.turno .wrap{grid-template-columns:minmax(0,1fr)}
-  .demo.inv .demo-fig{order:0}
+  .ppf,.faq,.turno-grid{grid-template-columns:minmax(0,1fr)}
+  .marco{width:92vw}
+  .estudio{height:78svh;min-height:440px}
+  .ppf-txt{display:contents}
+  .ppf .rot{order:1}.ppf h2{order:2}.ppf-fig{order:3}.ppf-lead{order:4}.ppf .chips{order:5}.ppf .specs{order:6}.ppf-cta{order:7}
+  .ppf{gap:0}.ppf-fig{margin:20px 0 4px}
+  .lienzo{aspect-ratio:1/1}
+  .flota{position:sticky;top:70px;display:block;width:100%;opacity:1;margin-bottom:12px}
 }
-@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.hero h1 span{-webkit-text-stroke-width:1px}}
-@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.est img,.btn{transition:none}.hero,.pulido{height:auto}.hero-in,.pul-in{position:relative;top:0;height:auto;padding-block:56px}}
+@media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.cinta div,.polvo{animation:none}.est img,.btn,.flota img{transition:none}.on1 .haz.f1,.on2 .haz.f2,.on3 .haz.f3{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 
 <nav>
   <a class="logo" href="#inicio" aria-label="Stance Estética Vehicular, inicio"><img src="img/brand/logo-stance.png" alt="Stance Estética Vehicular" width="110" height="40"></a>
-  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
-  <a class="btn rojo" href="#contacto">Agendar</a>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#turno">Turnos</a></li></ul>
+  <a class="btn rojo" href="#turno">Agendar</a>
 </nav>
 
-<section class="hero" id="inicio">
-  <div class="hero-in">
-    <div class="hero-txt" id="heroTxt">
-      <p class="rot">San Juan · Estética vehicular</p>
-      <h1 class="disp">Detalles que brillan.<span>Cuidados que impresionan.</span></h1>
-      <p class="lead">Pulidos, tratamientos cerámicos, PPF, polarizados e interiores. Tu auto entra al taller, sale para mirarlo dos veces.</p>
-      <div class="ctas"><a class="btn rojo" id="ctaHero" href="https://wa.me/5492645885063">Agendar ahora</a><a class="btn" href="#servicios">Ver catálogo</a></div>
-    </div>
-    <div class="visor" id="visor">
-      <div class="foto"><img src="img/trabajos/15.webp" alt="VW Amarok azul recién tratada en el taller de Stance, con el reflejo de las luces hexagonales en el capot" fetchpriority="high"></div>
+<header class="estudio" id="inicio" aria-label="Stance Estética Vehicular">
+  <div class="riel" aria-hidden="true"></div>
+  <span class="foco f1" aria-hidden="true"></span><span class="foco f2" aria-hidden="true"></span><span class="foco f3" aria-hidden="true"></span>
+  <span class="haz f1" aria-hidden="true"></span><span class="haz f2" aria-hidden="true"></span><span class="haz f3" aria-hidden="true"></span>
+  <span class="charco" aria-hidden="true"></span>
+  <div id="polvo" aria-hidden="true"></div>
+  <div class="escena">
+    <div class="marco" id="marco">
+      <h1 class="palabra" id="palabra"><span hidden>Stance Estética Vehicular</span><i class="base"></i><i class="luz"></i><i class="brillo"></i><span class="reflejo" aria-hidden="true"><i></i></span></h1>
       <span class="esq a"></span><span class="esq b"></span><span class="esq c"></span><span class="esq d"></span>
       <svg class="cruz" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5L23 23M23 5L5 23" stroke="#e3191b" stroke-width="7"/></svg>
-      <span class="dato">VW Amarok · recién salida</span>
     </div>
   </div>
-</section>
+</header>
 
 <div class="cinta" aria-label="Marcas que pasaron por el taller"><div id="cinta"></div></div>
 
 <section id="servicios" style="padding-block:clamp(56px,8vw,120px)">
-  <div class="wrap serv-head" style="padding-inline:var(--gut);box-sizing:content-box">
-    <div><p class="rot">Catálogo</p><h2 class="disp">Elegí la estación.</h2></div>
-    <div><p class="lead" style="margin:0 0 16px">Nueve estaciones, como en el taller. Tocá una para ver qué incluye cada servicio, paso por paso.</p>
-    <div class="rail-nav"><button id="prev" aria-label="Estación anterior">←</button><button id="next" aria-label="Estación siguiente">→</button></div></div>
+  <div class="wrap serv-head" style="box-sizing:content-box">
+    <h2 class="disp">Nuestros servicios.</h2>
+    <div class="rail-nav"><button id="prev" aria-label="Servicio anterior">←</button><button id="next" aria-label="Servicio siguiente">→</button></div>
   </div>
-  <div class="rail" id="rail"><div class="track" id="track"></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Servicios, deslizá para ver más"><div class="track" id="track"></div></div>
 </section>
 
-<section class="pulido" id="pulido">
-  <div class="pul-in">
-    <div>
-      <p class="rot">Pulidos</p>
-      <h2 class="disp" style="font-size:clamp(28px,3.6vw,46px)">Cuánto rayón sacamos.</h2>
-      <div class="pct" aria-live="off"><span id="pct">0</span><small>%</small></div>
-      <div class="escala" aria-hidden="true">
-        <span class="zona" style="left:60%;width:20%">Media</span>
-        <span class="zona" style="left:90%;width:10%">Alta</span>
-        <span class="aguja" id="aguja" style="left:0"></span>
+<section class="band" id="ppf" style="padding-top:0">
+  <div class="wrap ppf">
+    <div class="ppf-txt">
+      <p class="rot">PPF · New Shield</p>
+      <h2 class="disp">Armá tu kit de protección.</h2>
+      <p class="lead ppf-lead" style="margin-top:18px">Película de 175 micrones que se regenera: las rayas superficiales desaparecen solas. Protección de 10 años.</p>
+      <div class="chips" role="group" aria-label="Kit de PPF" id="kits"></div>
+      <ul class="specs" id="specsKit"></ul>
+      <p class="ppf-cta" style="margin-top:22px"><a class="btn rojo" href="#turno" id="kitTurno">Agendar este kit</a></p>
+    </div>
+    <div class="ppf-fig">
+      <div class="lienzo" id="lienzo">
+        <canvas id="auto3d" aria-label="Auto en 3D con las zonas que cubre el kit elegido, en rojo"></canvas>
+        <div class="estado" id="estado3d">Cargando el auto 3D…</div>
+        <span class="giro" id="giro" hidden>Arrastrá para girarlo</span>
       </div>
-      <p class="lead" id="pulTxt">Bajá despacio: así se va limpiando un capot bajo nuestras luces. La corrección media saca entre el 60 y el 80 % de los rayones superficiales; la alta, entre el 90 y el 100 %.</p>
-    </div>
-    <div class="panel-pintura">
-      <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-label="Capot negro bajo luces hexagonales, de rayado a espejado">
-        <defs>
-          <linearGradient id="pintura" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26262a"/><stop offset=".5" stop-color="#060607"/><stop offset="1" stop-color="#1b1b1e"/></linearGradient>
-          <filter id="neblina"><feGaussianBlur stdDeviation="5"/></filter>
-        </defs>
-        <rect width="800" height="640" fill="url(#pintura)"/>
-        <g id="hexBlur" filter="url(#neblina)" opacity="1"></g>
-        <g id="hexNitido" opacity="0"></g>
-        <g id="rayas"></g>
-      </svg>
+      <p class="nota">En rojo, lo que cubre el kit. Modelo 3D de muestra.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="demos">
+<section class="band piso-borde" id="trabajos">
   <div class="wrap">
-    <div class="demo">
-      <div>
-        <p class="rot">Polarizados</p>
-        <h2 class="disp">Probá el tono antes de venir.</h2>
-        <div class="chips" role="group" aria-label="Tono del polarizado" id="tonos"></div>
-        <div class="chips" role="group" aria-label="Película" id="pelis" style="margin-top:-8px"></div>
-        <ul class="specs" id="specsPol"></ul>
-        <p class="nota">Consultá disponibilidad de tonalidades al momento de agendar.</p>
-      </div>
-      <div class="demo-fig">
-        <svg viewBox="0 0 800 550" aria-label="Vista desde adentro del auto hacia las sierras de San Juan, con el polarizado elegido">
-          <defs>
-            <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd6"/><stop offset="1" stop-color="#cfe6f5"/></linearGradient>
-            <clipPath id="vidrio"><path d="M70 430V210Q70 120 160 112L540 86Q610 82 660 130L780 290V430Z"/></clipPath>
-          </defs>
-          <rect width="800" height="550" fill="#0d0d0f"/>
-          <g clip-path="url(#vidrio)">
-            <rect width="800" height="550" fill="url(#cielo)"/>
-            <circle cx="620" cy="150" r="34" fill="#fff8d8"/>
-            <path d="M80 380L200 250L270 300L380 190L470 270L560 210L700 320L800 280L800 550L0 550Z" fill="#8a6b52"/>
-            <path d="M0 420L150 330L260 380L360 320L520 390L640 340L800 400L800 550L0 550Z" fill="#6b4f3b"/>
-            <path d="M0 470L800 450L800 550L0 550Z" fill="#c9a77d"/>
-            <g fill="#3f5f3a"><circle cx="200" cy="455" r="18"/><circle cx="230" cy="450" r="12"/><circle cx="560" cy="448" r="20"/></g>
-            <rect id="tinte" width="800" height="550" fill="#050608" opacity="0"/>
-            <path d="M210 120L330 112L180 400Z" fill="#fff" opacity=".08"/>
-          </g>
-          <path d="M70 430V210Q70 120 160 112L540 86Q610 82 660 130L780 290V430Z" fill="none" stroke="#000" stroke-width="26" stroke-linejoin="round"/>
-          <path d="M0 430H800V550H0Z" fill="#17171a"/>
-          <path d="M0 444H800" stroke="#e3191b" stroke-width="3"/>
-          <rect x="560" y="480" width="150" height="16" rx="8" fill="#2b2b2e"/>
-          <path d="M430 108L470 430" stroke="#000" stroke-width="20"/>
-        </svg>
-      </div>
+    <div class="caja-negra"><p class="rot">Trabajos</p><h2 class="disp">Salidos del taller.</h2></div>
+    <div class="camino" id="camino">
+      <div class="flota" id="flota" aria-live="polite"></div>
+      <svg id="caminoSvg" role="list" aria-label="Recorrido por los trabajos de Stance"></svg>
     </div>
-
-    <div class="demo inv">
-      <div>
-        <p class="rot">PPF · New Shield</p>
-        <h2 class="disp">Armá tu kit de protección.</h2>
-        <p class="lead">Película de 175 micrones que se regenera: las rayas superficiales desaparecen solas. Protección de 10 años.</p>
-        <div class="chips" role="group" aria-label="Kit de PPF" id="kits"></div>
-        <ul class="specs" id="specsKit"></ul>
-      </div>
-      <div class="demo-fig" style="aspect-ratio:500/220">
-        <svg viewBox="10 150 500 220" aria-label="Auto visto desde arriba con las zonas que cubre el kit elegido">
-          <g transform="rotate(-90 260 260)">
-            <rect x="180" y="40" width="160" height="440" rx="62" fill="#1d1d20" stroke="#3a3a3f" stroke-width="2"/>
-            <g id="zonas" fill="#e3191b" fill-opacity="0" stroke="#e3191b" stroke-opacity="0" stroke-width="2"></g>
-            <path d="M198 175Q260 150 322 175L314 225Q260 212 206 225Z" fill="#0a0a0b"/>
-            <path d="M206 360Q260 372 314 360L320 395Q260 412 200 395Z" fill="#0a0a0b"/>
-            <rect x="206" y="228" width="108" height="130" fill="#26262a"/>
-          </g>
-          <text x="40" y="364" fill="#a3a3a8" font-family="Barlow Semi Condensed" font-size="13" letter-spacing="2">← FRENTE</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band piso" id="trabajos">
-  <div class="wrap">
-    <div style="background:#000;display:inline-block;padding:20px 24px 24px"><p class="rot">Trabajos</p><h2 class="disp">Salidos del taller.</h2></div>
-    <div class="filtros" role="group" aria-label="Filtrar trabajos" id="filtros"></div>
-    <div class="galeria" id="galeria">
-      <svg class="lampara" id="lampara" viewBox="0 0 220 220" aria-hidden="true"><path d="M110 14L193 62V158L110 206L27 158V62Z" fill="none" stroke="#fff" stroke-width="7"/></svg>
-    </div>
-    <p class="nota">Modelos identificados por foto. Pasá el mouse: llevás una de nuestras luces encima.</p>
+    <p class="nota" style="background:#000;display:inline-block;padding:6px 10px" id="caminoNota">Pasá el mouse por el camino: cada parada es un auto que salió del taller.</p>
   </div>
 </section>
 
@@ -327,32 +290,31 @@ footer img{height:56px;width:auto}
   </div>
 </section>
 
-<section class="band turno" id="contacto">
-  <div class="wrap">
+<section class="band turno" id="turno">
+  <div class="wrap turno-grid">
     <div>
       <p class="rot">Turnos</p>
       <h2 class="disp">Agendá tu turno.</h2>
-      <p class="lead" style="margin-top:20px">Completá los datos y se arma el mensaje para WhatsApp. Te respondemos con día y presupuesto según el tamaño de tu vehículo.</p>
+      <p class="lead" style="margin-top:20px">Cinco pasos cortos. Al final se abre WhatsApp con tu pedido escrito y ordenado: solo tocás enviar.</p>
       <div class="datos">
         <div><b>Dónde</b>Monseñor Orzali, J5425 San Juan<br><a href="https://www.google.com/maps/search/?api=1&query=Monse%C3%B1or+Orzali+J5425+San+Juan">Abrir en Google Maps</a></div>
         <div><b>Horario</b>Lunes a viernes de 9 a 13 y de 16 a 20 h<br>Sábados de 9 a 13 h</div>
         <div><b>Contacto</b>WhatsApp 0264 588-5063<br><a href="https://www.instagram.com/stance_estetica_vehicular/">@stance_estetica_vehicular</a></div>
       </div>
     </div>
-    <form id="form">
-      <label>Tu nombre<input id="f-nombre" autocomplete="given-name" value="Martín"></label>
-      <label>Tu vehículo<input id="f-auto" value="Toyota Corolla 2018"></label>
-      <label class="full">Servicio<select id="f-serv"></select></label>
-      <label class="full">Cuándo te queda bien<input id="f-dia" value="La semana que viene, a la mañana"></label>
-      <div class="msg" id="msg"></div>
-      <div class="full"><a class="btn rojo" id="wa" href="https://wa.me/5492645885063">Enviar por WhatsApp</a></div>
-    </form>
+    <div class="wiz" id="wiz">
+      <ol class="progreso" id="progreso"></ol>
+      <form id="wizForm" novalidate>
+        <div id="pasoWiz"></div>
+        <div class="botones"><button type="button" class="btn" id="atras">Atrás</button><button type="submit" class="btn rojo" id="seguir">Siguiente</button></div>
+      </form>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="caja"><img src="img/brand/logo-stance.png" alt="Stance Estética Vehicular" width="154" height="56"></div>
-  <div class="caja">Boceto de 888 Studio. Horarios y respuestas de ejemplo, a confirmar con Stance.</div>
+  <div class="caja">Boceto de 888 Studio. Horarios y respuestas de ejemplo, a confirmar con Stance.<br>Modelo 3D: «Ferrari 458 Italia» de vicent091036 (Sketchfab).</div>
 </footer>
 
 <dialog id="ficha" aria-labelledby="fichaTit"><div class="ficha" id="fichaIn"></div></dialog>
@@ -362,12 +324,21 @@ footer img{height:56px;width:auto}
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-const NS='http://www.w3.org/2000/svg', WA='5492645885063', $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg',WA='5492645885063',$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grande=matchMedia('(min-width: 901px)').matches;
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 
-/* catálogo real de Stance (de su PDF), por estación */
+/* ---------- estudio: los focos se prenden de a uno ---------- */
+const est=$('inicio');
+const pol=$('polvo');
+if(!quieto){let h='';for(let i=0;i<26;i++){const x=20+Math.random()*60,y=30+Math.random()*55;h+=`<span class="polvo" style="left:${x}%;top:${y}%;--d:${6+Math.random()*8}s;--de:${-Math.random()*10}s;--o:${(.15+Math.random()*.35).toFixed(2)};--x:${(Math.random()*60-30).toFixed(0)}px"></span>`;}pol.innerHTML=h;}
+if(quieto)est.classList.add('on1','on2','on3');
+else{[[300,'on1'],[850,'on2'],[1450,'on3']].forEach(([t,c])=>setTimeout(()=>est.classList.add(c),t));}
+est.addEventListener('pointermove',e=>{const r=$('palabra').getBoundingClientRect();$('palabra').style.setProperty('--bx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');});
+
+/* ---------- catálogo real de Stance ---------- */
 const P=['Lavado premium'];
 const CAT=[
  {id:'lavados',n:'Lavados',img:'14',res:['Lavado premium','Lavado de motor'],sv:[
@@ -396,130 +367,265 @@ const CAT=[
  {id:'motos',n:'Motos',img:'03',res:['Limpieza completa','Pulido 90–100 %','Sellado acrílico o cerámico'],sv:[
   {n:'Motos',t:'Sellado acrílico (6 a 8 meses) o cerámico (12 o 24 meses)',g:{Limpieza:['Lavado exterior con espuma activa','Detallado de tablero, faros y guiños','Limpieza de plásticos, gomas, ruedas y cadena','Limpieza de la suspensión, el asiento y el escape','Sellador de plásticos negros opacos'],Procesos:['Descontaminación de pintura','Pulido corrección alta (<b>90/100 %</b>)','Pulido abrillantador','Preparación de superficie'],Protección:['Sellado acrílico: 6 a 8 meses','o sellado cerámico: 12 o 24 meses']}}]}
 ];
+const SERV=CAT.flatMap(c=>c.sv.map(s=>({...s,cat:c.id,catN:c.n})));
 
 $('track').innerHTML=CAT.map((c,i)=>`<button class="est" data-i="${i}" aria-label="Ver ${esc(c.n)}"><img src="img/trabajos/${c.img}.webp" alt="" loading="lazy"><span class="cartel">${esc(c.n)}</span><span class="pie"><ul>${c.res.map(r=>`<li>${r}</li>`).join('')}</ul><span class="ver">Ver qué incluye →</span></span></button>`).join('');
 
 const dlg=$('ficha');
 const abrir=i=>{const c=CAT[i];
- $('fichaIn').innerHTML=`<div class="ficha-top"><img src="img/brand/logo-stance.png" alt="" style="height:44px;width:auto"><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div><p class="rot">Catálogo</p><h3 class="disp" id="fichaTit">${esc(c.n)}</h3>`+
- c.sv.map(s=>`<div class="sv"><h4>${esc(s.n)}</h4><p class="tag">${esc(s.t)}</p>${Object.entries(s.g).map(([k,v])=>`<p class="rot c">${esc(k)}</p><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<a class="btn rojo" href="${wa('Hola Stance! Quiero agendar: '+s.n+'.')}">Agendar ahora</a></div>`).join('');
+ $('fichaIn').innerHTML=`<div class="ficha-top"><img src="img/brand/logo-stance.png" alt="" style="height:44px;width:auto"><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div><p class="rot">Nuestros servicios</p><h3 class="disp" id="fichaTit">${esc(c.n)}</h3>`+
+ c.sv.map(s=>`<div class="sv"><h4>${esc(s.n)}</h4><p class="tag">${esc(s.t)}</p>${Object.entries(s.g).map(([k,v])=>`<p class="rot c">${esc(k)}</p><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button class="btn rojo" data-agendar="${esc(s.n)}">Agendar este servicio</button></div>`).join('');
  $('cerrar').onclick=()=>dlg.close();
  dlg.showModal();dlg.scrollTop=0;
 };
 $('track').addEventListener('click',e=>{const b=e.target.closest('.est');if(b)abrir(+b.dataset.i);});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('[data-agendar]');if(a){dlg.close();agendar(a.dataset.agendar);}});
 
-/* cinta de marcas (sacadas de las fotos de trabajos) */
 const marcas=['Porsche','Volkswagen','Toyota','Peugeot','Ford','Fiat','Honda','BMW','Audi','Chevrolet','Yamaha'];
 $('cinta').innerHTML=[...marcas,...marcas].map(m=>`<span>${m}</span><b>×</b>`).join('');
 
-/* galería */
-const T=[['01','Porsche Cayenne','suv'],['15','VW Amarok','suv'],['08','Toyota Corolla','auto'],['03','Yamaha FZ','motos'],['14','Peugeot 208','auto'],['10','Honda HR-V','suv'],['12','Fiat 128','auto'],['17','Fiat Cronos','auto'],['02','Moto de agua','motos'],['19','Audi A5 Sportback','auto'],['07','Toyota Hilux','suv'],['18','BMW Serie 3','auto'],['09','VW Passat CC','auto'],['16','Ford Territory','suv'],['05','Ford Focus','auto'],['06','Peugeot 208','auto'],['11','Fiat Toro','suv'],['04','Fiat Argo','auto'],['13','Chevrolet Corsa','auto']];
-const F=[['todos','Todos'],['auto','Autos'],['suv','SUV y camionetas'],['motos','Motos y náutica']];
-$('galeria').insertAdjacentHTML('beforeend',T.map(t=>`<figure data-t="${t[2]}"><img src="img/trabajos/${t[0]}.webp" alt="${esc(t[1])} en el taller de Stance" loading="lazy"><figcaption>${esc(t[1])}</figcaption></figure>`).join(''));
-$('filtros').innerHTML=F.map((f,i)=>`<button class="chip r" data-f="${f[0]}" aria-pressed="${i===0}">${f[1]}</button>`).join('');
-$('filtros').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
- $('filtros').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('#galeria figure').forEach(f=>f.hidden=!(b.dataset.f==='todos'||f.dataset.t===b.dataset.f));
- if(window.ScrollTrigger)ScrollTrigger.refresh();});
-const gal=$('galeria'),lam=$('lampara');
-gal.addEventListener('pointermove',e=>{const r=gal.getBoundingClientRect();lam.style.transform=`translate(${e.clientX-r.left-110}px,${e.clientY-r.top-110}px)`;});
-
-/* polarizado */
-const tonos=[['0','Nada',0],['30','Claro',.5],['15','Intermedio',.7],['5','Presidencial',.88]];
-const pelis={solarpro:['SolarPro',[['Bloqueo de infrarrojos (calor)','80 %'],['Bloqueo UV y UVB','70 %'],['Garantía','4 años']]],nano:['Nano Carbon',[['Bloqueo de infrarrojos (calor)','hasta 90 %'],['Protección UV','más del 90 %'],['Garantía','5 años']]]};
-let tono=2,peli='nano';
-const pintarPol=()=>{
- $('tonos').innerHTML=tonos.map((t,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===tono}">${t[0]} % · ${t[1]}</button>`).join('');
- $('pelis').innerHTML=Object.entries(pelis).map(([k,v])=>`<button class="chip r" data-p="${k}" aria-pressed="${k===peli}">${v[0]}</button>`).join('');
- $('tinte').setAttribute('opacity',tonos[tono][2]);
- $('specsPol').innerHTML=[['Pasa la luz',tonos[tono][0]+' %'],...pelis[peli][1]].map(s=>`<li><span>${s[0]}</span><b>${s[1]}</b></li>`).join('');};
-$('tonos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){tono=+b.dataset.i;pintarPol();}});
-$('pelis').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){peli=b.dataset.p;pintarPol();}});
-pintarPol();
-
-/* PPF: zonas del auto visto de arriba (frente hacia arriba antes de rotar) */
-const Z={
- patente:'M232 34h56v12h-56zM232 474h56v12h-56z',
- zocalos:'M180 232h8v120h-8zM332 232h8v120h-8zM210 470h100v6h-100z',
- combustible:'M332 380h8v20h-8z',
- manijas:'M176 250h6v14h-6zM338 250h6v14h-6zM176 318h6v14h-6zM338 318h6v14h-6z',
- paragolpe:'M188 40Q260 30 332 40Q338 62 340 84H180Q182 62 188 40Z',
- capot:'M190 88H330L322 172Q260 150 198 172Z',
- guardabarros:'M180 88h14v110h-14zM326 88h14v110h-14z',
- opticas:'M196 52h34v16h-34zM290 52h34v16h-34z',
- completo:'M242 40H278Q340 40 340 102V418Q340 480 278 480H242Q180 480 180 418V102Q180 40 242 40Z'};
-$('zonas').innerHTML=Object.entries(Z).map(([k,d])=>`<path data-z="${k}" d="${d}"/>`).join('');
-const KITS=[['seguridad','Seguridad',['patente','zocalos','combustible','manijas'],'Patentes, zócalos de puerta y baúl, tapa de combustible y bajo manijas'],['frontal','Frontal',['paragolpe','capot','guardabarros','opticas'],'Paragolpe delantero, capot, guardabarros delanteros y ópticas'],['completo','Completo',['completo'],'El vehículo completo']];
+/* ---------- PPF: kits ---------- */
+const KITS=[
+ {id:'seguridad',n:'Seguridad',cubre:'Patentes, zócalos de puerta y baúl, tapa de combustible y bajo manijas',cam:[4.4,1.3,1.2],cajas:[[[-.36,.25,-2.4],[.36,.52,-2.0]],[[-.36,.35,1.95],[.36,.68,2.4]],[[-1.25,.08,-.78],[-.82,.44,.98]],[[.82,.08,-.78],[1.25,.44,.98]],[[-1.25,.68,.02],[-.84,.88,.48]],[[.84,.68,.02],[1.25,.88,.48]],[[.8,.76,.55],[1.25,1.0,.88]]]},
+ {id:'frontal',n:'Frontal',cubre:'Paragolpe delantero, capot, guardabarros delanteros y ópticas',cam:[-3.3,1.5,-4.2],cajas:[[[-1.25,.05,-2.45],[1.25,1.03,-.72]]]},
+ {id:'completo',n:'Completo',cubre:'El vehículo completo',cam:[3.8,2.4,-3.9],cajas:[[[-3,-1,-3],[3,3,3]]]}];
 let kit=1;
 const pintarKit=()=>{
- $('kits').innerHTML=KITS.map((k,i)=>`<button class="chip r" data-i="${i}" aria-pressed="${i===kit}">Kit ${k[1]}</button>`).join('');
- $('zonas').querySelectorAll('path').forEach(p=>{const on=KITS[kit][2].includes(p.dataset.z);p.setAttribute('fill-opacity',on?.55:0);p.setAttribute('stroke-opacity',on?1:0);});
- $('specsKit').innerHTML=[['Cubre',KITS[kit][3]],['Espesor','175 micrones'],['Marca','New Shield'],['Antes de aplicar','Descontaminado y pulido medio']].map(s=>`<li><span>${s[0]}</span><b>${s[1]}</b></li>`).join('');};
+ $('kits').innerHTML=KITS.map((k,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===kit}">Kit ${k.n}</button>`).join('');
+ $('specsKit').innerHTML=[['Cubre',KITS[kit].cubre],['Película','New Shield, 175 micrones'],['Protección','10 años, regenerativa'],['Antes de aplicar','Descontaminado y pulido medio']].map(s=>`<li><span>${s[0]}</span><b>${s[1]}</b></li>`).join('');
+ if(window.__auto)window.__auto.kit(KITS[kit]);};
 $('kits').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){kit=+b.dataset.i;pintarKit();}});
+$('kitTurno').addEventListener('click',e=>{e.preventDefault();agendar('Aplicación de PPF',KITS[kit].n);});
 pintarKit();
 
-/* pulido: panal de luces + rayas */
-const hex=(cx,cy,r,sy)=>{let d='';for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)*sy).toFixed(1);}return d+'Z';};
-let dh='';const r=78,w=Math.sqrt(3)*r;for(let j=0;j<6;j++)for(let i=-1;i<8;i++)dh+=hex(i*w+(j%2?w/2:0)-40,60+j*r*1.5*.62,r,.62);
-['hexBlur','hexNitido'].forEach(id=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',dh);p.setAttribute('fill','none');p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','6');p.setAttribute('transform','rotate(-6 400 320)');$(id).appendChild(p);});
-let s=11,rnd=()=>(s=s*16807%2147483647)/2147483647,ry='';
-for(let i=0;i<320;i++){const cx=400+rnd()*600-300,cy=320+rnd()*500-250,rr=30+rnd()*240,a=rnd()*6.28,b=a+.2+rnd()*.5;ry+=`M${(cx+rr*Math.cos(a)).toFixed(1)} ${(cy+rr*Math.sin(a)).toFixed(1)}A${rr.toFixed(1)} ${rr.toFixed(1)} 0 0 1 ${(cx+rr*Math.cos(b)).toFixed(1)} ${(cy+rr*Math.sin(b)).toFixed(1)}`;}
-const rp=document.createElementNS(NS,'path');rp.setAttribute('d',ry);rp.setAttribute('fill','none');rp.setAttribute('stroke','#fff');rp.setAttribute('stroke-width','1.2');$('rayas').appendChild(rp);
-const pulir=p=>{p=Math.max(0,Math.min(1,p));const v=Math.round(p*100);$('pct').textContent=v;$('aguja').style.left=`calc(${v}% - 1.5px)`;
- $('rayas').setAttribute('opacity',(.5*(1-p)).toFixed(3));$('hexBlur').setAttribute('opacity',(1-p).toFixed(3));$('hexNitido').setAttribute('opacity',p.toFixed(3));};
+/* ---------- PPF: auto 3D (se carga recién cuando te acercás) ---------- */
+const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
+const iniciar3D=async()=>{
+ try{
+  await cargar(T3+'build/three.min.js');
+  await Promise.all(['examples/js/loaders/GLTFLoader.js','examples/js/controls/OrbitControls.js','examples/js/environments/RoomEnvironment.js','examples/js/libs/meshopt_decoder.js'].map(f=>cargar(T3+f)));
+  const T=window.THREE,cv=$('auto3d'),box=$('lienzo');
+  const ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setClearColor(0x000000,0);
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
+  const esc3=new T.Scene();
+  const pm=new T.PMREMGenerator(ren);esc3.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+  const cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(...KITS[kit].cam);cam.position.multiplyScalar($("lienzo").clientWidth<600?1.2:1.12);
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.set(0,.45,0);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.minPolarAngle=.6;ctl.maxPolarAngle=1.42;ctl.autoRotate=!quieto;ctl.autoRotateSpeed=.7;
+  const sc=document.createElement('canvas');sc.width=sc.height=256;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(.6,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,256,256);
+  const piso=new T.Mesh(new T.PlaneGeometry(3.2,6.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,toneMapped:false}));piso.rotation.x=-Math.PI/2;piso.position.y=.003;esc3.add(piso);
+  const U={uMin:{value:Array.from({length:10},()=>new T.Vector3())},uMax:{value:Array.from({length:10},()=>new T.Vector3())},uN:{value:0},uT:{value:0},uMix:{value:0}};
+  const parchar=m=>{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 uMin[10];uniform vec3 uMax[10];uniform int uN;uniform float uT;uniform float uMix;').replace('#include <dithering_fragment>',`#include <dithering_fragment>
+    float k=0.0;
+    for(int i=0;i<10;i++){if(i>=uN)break;vec3 d=max(uMin[i]-vWP,vWP-uMax[i]);float o=max(max(d.x,d.y),d.z);k=max(k,1.0-smoothstep(-0.015,0.015,o));}
+    float scan=0.5+0.5*sin(vWP.z*9.0+vWP.y*4.0-uT*2.2);
+    vec3 rojo=vec3(0.89,0.10,0.11);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,rojo*(0.55+0.45*scan)+gl_FragColor.rgb*0.25,k*uMix*0.8);`);};m.needsUpdate=true;};
+  const L=new T.GLTFLoader();L.setMeshoptDecoder(window.MeshoptDecoder);
+  const g=await new Promise((ok,no)=>L.load('models/auto-ppf.glb',ok,undefined,no));
+  const carro=new T.MeshPhysicalMaterial({color:0x1b1c20,metalness:.9,roughness:.38,clearcoat:1,clearcoatRoughness:.04});
+  parchar(carro);
+  const vidrio=new T.MeshPhysicalMaterial({color:0x0c0d10,metalness:.1,roughness:.02,clearcoat:1,transparent:true,opacity:.78});
+  g.scene.traverse(o=>{if(!o.isMesh||!o.material)return;if(o.material.name==='Body_Color')o.material=carro;else if(o.material.name==='Glass_Gray')o.material=vidrio;});
+  esc3.add(g.scene);
+  $('estado3d').hidden=true;$('giro').hidden=false;
+  const tam=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<520?40:30;cam.updateProjectionMatrix();};
+  new ResizeObserver(tam).observe(box);tam();
+  let destino=null,hasta=0,mezcla=0,objetivo=1,visible=true;
+  const fijar=k=>{U.uN.value=k.cajas.length;k.cajas.forEach((c,i)=>{U.uMin.value[i].set(...c[0]);U.uMax.value[i].set(...c[1]);});
+   destino=new T.Vector3(...k.cam).multiplyScalar(box.clientWidth<600?1.2:1.12);hasta=performance.now()+1600;mezcla=0;ctl.autoRotate=false;};
+  window.__auto={kit:fijar};fijar(KITS[kit]);
+  cv.addEventListener('pointerdown',()=>{destino=null;});
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0}).observe(box);
+  const clk=new T.Clock();
+  const loop=()=>{requestAnimationFrame(loop);if(!visible)return;const dt=clk.getDelta();
+   if(!quieto)U.uT.value+=dt;
+   mezcla+=(objetivo-mezcla)*Math.min(1,dt*3);U.uMix.value=quieto?1:mezcla;
+   if(destino){cam.position.lerp(destino,quieto?1:Math.min(1,dt*2.6));if(performance.now()>hasta){destino=null;ctl.autoRotate=!quieto;}}
+   ctl.update();ren.render(esc3,cam);};
+  loop();
+ }catch(err){$('estado3d').textContent='No pudimos mostrar el auto 3D en este dispositivo. Los kits igual se pueden agendar.';}
+};
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();iniciar3D();}},{rootMargin:'400px'}).observe($('lienzo'));
 
-/* FAQ (respuestas genéricas, a confirmar con Stance) */
+/* ---------- trabajos: caminito en S espejada ---------- */
+const TR=[['15','VW Amarok'],['01','Porsche Cayenne'],['08','Toyota Corolla'],['03','Yamaha FZ'],['14','Peugeot 208'],['10','Honda HR-V'],['12','Fiat 128'],['17','Fiat Cronos'],['02','Moto de agua'],['19','Audi A5 Sportback'],['07','Toyota Hilux'],['18','BMW Serie 3'],['09','VW Passat CC'],['16','Ford Territory'],['05','Ford Focus'],['06','Peugeot 208'],['11','Fiat Toro'],['04','Fiat Argo'],['13','Chevrolet Corsa']];
+const flota=$('flota'),svgC=$('caminoSvg'),cam0=$('camino');
+flota.innerHTML=TR.map((t,i)=>`<img src="img/trabajos/${t[0]}.webp" alt="${esc(t[1])} en el taller de Stance" loading="lazy" data-i="${i}">`).join('')+'<span id="flotaTxt"></span>';
+let activo=-1;
+const activar=i=>{if(i===activo)return;activo=i;
+ flota.querySelectorAll('img').forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
+ $('flotaTxt').textContent=String(i+1).padStart(2,'0')+' · '+TR[i][1];
+ svgC.querySelectorAll('.parada').forEach((p,j)=>p.classList.toggle('on',j===i));
+ if(window.__autito)window.__autito(i);};
+const armarCamino=()=>{
+ const vert=!grande;
+ let W,H,d;
+ if(!vert){W=1200;H=720;d='M70 90H960C1140 90 1140 360 960 360H240C60 360 60 630 240 630H1130';}
+ else{W=400;H=TR.length*96+80;const fil=[];let y=50;d=`M40 ${y}`;let der=true;while(y<H-120){const y2=y+190;d+=der?`H300C380 ${y} 380 ${y2} 300 ${y2}`:`H100C20 ${y} 20 ${y2} 100 ${y2}`;y=y2;der=!der;}d+=der?'H360':'H40';H=y+60;}
+ svgC.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svgC.innerHTML=`<path d="${d}" fill="none" stroke="#1d1d20" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2e2e33" stroke-width="40" stroke-linecap="round"/><path id="ruta" d="${d}" fill="none" stroke="#f4f3f0" stroke-opacity=".55" stroke-width="2" stroke-dasharray="14 12"/><g id="paradas"></g><g id="autito"><rect x="-13" y="-7" width="26" height="14" rx="4" fill="#e3191b"/><rect x="2" y="-5" width="7" height="10" rx="2" fill="#0a0a0b" opacity=".7"/></g>`;
+ const ruta=$('ruta'),Lt=ruta.getTotalLength(),n=TR.length;
+ const pts=TR.map((t,i)=>{const l=Lt*(.025+.95*i/(n-1));const p=ruta.getPointAtLength(l),q=ruta.getPointAtLength(Math.min(Lt,l+1));return{l,x:p.x,y:p.y,a:Math.atan2(q.y-p.y,q.x-p.x)};});
+ $('paradas').innerHTML=pts.map((p,i)=>{const nx=-Math.sin(p.a),ny=Math.cos(p.a),s=i%2?1:-1;let s2=s;if(Math.abs(nx)>.5)s2=Math.sign(nx*(W/2-p.x))||1;const lx=p.x+nx*s2*38,ly=p.y+ny*s2*38+5;const anc=Math.abs(nx)>.5?(nx*s2>0?'start':'end'):'middle';
+  return `<g class="parada" role="listitem" tabindex="0" data-i="${i}" aria-label="${esc(TR[i][1])}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="10"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}">${String(i+1).padStart(2,'0')} ${esc(TR[i][1])}</text></g>`;}).join('');
+ let lAct=pts[0].l,lObj=pts[0].l;const auto=$('autito');
+ const mover=()=>{lAct+=(lObj-lAct)*(quieto?1:.12);const p=ruta.getPointAtLength(lAct),q=ruta.getPointAtLength(Math.min(Lt,lAct+1));auto.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI).toFixed(1)})`);if(Math.abs(lObj-lAct)>.5)requestAnimationFrame(mover);};
+ window.__autito=i=>{lObj=pts[i].l;requestAnimationFrame(mover);};mover();
+ return{pts,W,H,vert};
+};
+const C=armarCamino();
+activar(0);
+svgC.addEventListener('focusin',e=>{const g=e.target.closest('.parada');if(g)activar(+g.dataset.i);});
+svgC.addEventListener('click',e=>{const g=e.target.closest('.parada');if(g)activar(+g.dataset.i);});
+if(!C.vert){
+ let fx=0,fy=0,tx=0,ty=0,corre=false;
+ const seguir=()=>{fx+=(tx-fx)*.18;fy+=(ty-fy)*.18;flota.style.transform=`translate(${fx.toFixed(1)}px,${fy.toFixed(1)}px)`;if(corre)requestAnimationFrame(seguir);};
+ cam0.addEventListener('pointerenter',()=>{corre=true;requestAnimationFrame(seguir);});
+ cam0.addEventListener('pointerleave',()=>{corre=false;flota.classList.remove('ver');});
+ cam0.addEventListener('pointermove',e=>{const r=svgC.getBoundingClientRect(),k=C.W/r.width;const x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
+  let best=-1,bd=1e9;C.pts.forEach((p,i)=>{const dd=(p.x-x)**2+(p.y-y)**2;if(dd<bd){bd=dd;best=i;}});
+  if(bd<(110*110)){activar(best);flota.classList.add('ver');}else flota.classList.remove('ver');
+  const cr=cam0.getBoundingClientRect(),fw=flota.offsetWidth,fh=flota.offsetHeight;
+  tx=Math.min(cr.width-fw-10,Math.max(10,e.clientX-cr.left+28));ty=Math.min(cr.height-fh-10,Math.max(10,e.clientY-cr.top-fh-24));
+  if(!fx&&!fy){fx=tx;fy=ty;}});
+}else{
+ $('caminoNota').textContent='Bajá por el camino: la foto de arriba cambia en cada parada. También podés tocar una.';
+ const ver=()=>{const r=svgC.getBoundingClientRect(),k=r.width/C.W,c=innerHeight*.62;let best=0,bd=1e9;C.pts.forEach((p,i)=>{const d=Math.abs(r.top+p.y*k-c);if(d<bd){bd=d;best=i;}});activar(best);};
+ addEventListener('scroll',ver,{passive:true});ver();
+}
+
+/* ---------- preguntas frecuentes (a confirmar con Stance) ---------- */
 const FAQ=[
  ['¿Cuánto tiempo tengo que dejar el auto?','Un lavado premium se hace en el día. Los pulidos y tratamientos cerámicos llevan entre uno y dos días, porque el cerámico necesita curar. El PPF completo puede llevar hasta tres días. Al agendar te confirmamos el tiempo exacto.'],
  ['¿Qué diferencia hay entre el acrílico y el cerámico?','El acrílico (3D Poxy) protege entre 6 y 8 meses. El cerámico forma una capa más dura y repelente al agua: 1 año con Mr. Fix o 2 años con CarPro. Los dos llevan antes un pulido de corrección alta.'],
  ['¿Pulido medio o alto?','La corrección media saca entre el 60 y el 80 % de los rayones superficiales y es ideal para un auto cuidado o para vender. La alta saca entre el 90 y el 100 % y es la base de todos nuestros tratamientos.'],
  ['¿El PPF se nota en la pintura?','No. Es una película transparente de 175 micrones que se regenera sola con el calor: las rayas superficiales desaparecen. Usamos New Shield, con 10 años de protección.'],
  ['¿Qué tono de polarizado puedo poner?','Trabajamos con 30 % (claro), 15 % (intermedio) y 5 % (presidencial). Te asesoramos sobre lo que permite la ley de tránsito para cada vidrio antes de colocarlo.'],
- ['¿Cuánto sale?','Depende del tamaño del vehículo y del estado de la pintura. Mandanos una foto por WhatsApp y te pasamos el presupuesto.'],
+ ['¿Cuánto sale?','Depende del tamaño del vehículo y del estado de la pintura. Pedí tu turno y te pasamos el presupuesto por WhatsApp; si querés, mandanos una foto del auto.'],
  ['¿Cómo cuido el auto después de un tratamiento?','Esperá 7 días antes del primer lavado y evitá el lavadero automático con rodillos. Te recomendamos un lavado de mantenimiento cada 15 a 30 días.'],
  ['¿También trabajan motos y motos de agua?','Sí. Tenemos un servicio completo para motos y también tratamos motos de agua.'],
  ['¿Cómo puedo pagar?','Efectivo, transferencia y tarjetas. Te confirmamos las opciones al agendar.']];
 $('faq').innerHTML=FAQ.map((f,i)=>`<details${i===0?' open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 
-/* turno */
-$('f-serv').innerHTML=CAT.flatMap(c=>c.sv.map(s=>`<option>${esc(s.n)}</option>`)).join('');
-$('f-serv').value='Tratamiento cerámico · 1 año';
-const ids=['f-nombre','f-auto','f-serv','f-dia'].map($);
-const armar=()=>{const [n,au,se,di]=ids.map(e=>e.value.trim());const t=`Hola Stance! Soy ${n||'...'}.\nTengo un ${au||'...'} y quiero agendar: ${se}.\n¿Tienen lugar ${di||'pronto'}?`;$('msg').textContent=t;$('wa').href=wa(t);};
-ids.forEach(e=>e.addEventListener('input',armar));armar();
-$('form').addEventListener('submit',e=>e.preventDefault());
+/* ---------- turnos: asistente a prueba de errores ---------- */
+const PASOS=['Servicio','Vehículo','Día','Tus datos','Revisar'];
+const TIPOS=[['auto','Auto','M4 20h36M8 20l4-8h16l6 8M10 26a3 3 0 100-.1M34 26a3 3 0 100-.1'],['suv','SUV o camioneta','M3 21h38M5 21l2-9h22l8 9M11 26a3 3 0 100-.1M33 26a3 3 0 100-.1M29 12v9'],['moto','Moto','M10 22a5 5 0 100-.1M34 22a5 5 0 100-.1M10 22l8-9h8l8 9M24 13l-2-4h-5'],['agua','Moto de agua','M4 20q20 6 36-6M8 18l6-6h10l6 5M2 24q6 3 12 0t12 0 12 0']];
+const MARCAS={
+ auto:['Audi','BMW','BYD','Chery','Chevrolet','Citroën','DS','Fiat','Ford','Honda','Hyundai','Jeep','Kia','Mercedes-Benz','Mitsubishi','Nissan','Peugeot','Porsche','RAM','Renault','Subaru','Suzuki','Toyota','Volkswagen','Volvo'],
+ moto:['Bajaj','Benelli','BMW','Corven','Ducati','Gilera','Harley-Davidson','Honda','Kawasaki','KTM','Motomel','Royal Enfield','Suzuki','Triumph','Yamaha','Zanella'],
+ agua:['Kawasaki','Sea-Doo','Yamaha']};
+MARCAS.suv=MARCAS.auto;
+const EJ={auto:'Ej: Corolla, 208, Cronos',suv:'Ej: Hilux, Amarok, Territory',moto:'Ej: FZ 25, Tornado, XR 150',agua:'Ej: Spark, GTI 130'};
+const EXTRAS={'Aplicación de PPF':{t:'¿Qué kit?',o:['Kit seguridad','Kit frontal','Kit completo','No sé, quiero que me asesoren']},'Polarizado SolarPro':{t:'¿Qué tono?',o:['30 % · claro','15 % · intermedio','5 % · presidencial','Lo decido en el taller']},'Polarizado Nano Carbon':{t:'¿Qué tono?',o:['30 % · claro','15 % · intermedio','5 % · presidencial','Lo decido en el taller']}};
+const VACIO={cat:'',serv:'',extra:'',tipo:'',marca:'',marcaOtra:'',modelo:'',anio:'',fecha:'',franja:'',nombre:'',coment:''};
+let E={...VACIO},paso=0,errores={};
+try{const g=JSON.parse(localStorage.getItem('stance-turno')||'null');if(g&&typeof g==='object')E={...VACIO,...g};}catch(e){}
+const guardar=()=>{try{localStorage.setItem('stance-turno',JSON.stringify(E));}catch(e){}};
+const esMoto=()=>E.serv==='Motos';
+const dias=(()=>{const out=[],hoy=new Date();for(let i=1;out.length<12&&i<30;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i);if(d.getDay()!==0)out.push(d);}return out;})();
+const fDia=d=>d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fechaSel=()=>dias.find(d=>iso(d)===E.fecha);
+const marcaFinal=()=>E.marca==='Otra'?E.marcaOtra.trim():E.marca;
+const vehiculo=()=>{const t=TIPOS.find(x=>x[0]===E.tipo);return [t?t[1]:'',[marcaFinal(),E.modelo.trim(),E.anio&&E.anio!=='No sé'?E.anio:''].filter(Boolean).join(' ')].filter(Boolean).join(' · ');};
+const franjaTxt={manana:'a la mañana (9 a 13 h)',tarde:'a la tarde (16 a 20 h)'};
+const mensaje=()=>{const f=fechaSel();return ['*Pedido de turno desde la web*','','Servicio: '+E.serv+(E.extra?' ('+E.extra+')':''),'Vehículo: '+vehiculo(),'Preferencia: '+(f?fDia(f):'')+', '+(franjaTxt[E.franja]||''),'Nombre: '+E.nombre.trim()].concat(E.coment.trim()?['Comentario: '+E.coment.trim()]:[]).join('\n');};
 
-/* riel de servicios: botones y flechas */
+const opcion=(name,val,tit,sub,checked,extra='')=>`<label class="opcion"><input type="radio" name="${name}" value="${esc(val)}"${checked?' checked':''}${extra}>${sub&&sub.startsWith('<svg')?sub:''}<b>${esc(tit)}</b>${sub&&!sub.startsWith('<svg')?`<small>${esc(sub)}</small>`:''}</label>`;
+const err=k=>errores[k]?`<span class="error" id="err-${k}">${esc(errores[k])}</span>`:'';
+const RENDER=[
+ ()=>{const cat=E.cat||'';const lista=cat?SERV.filter(s=>s.cat===cat):[];
+  return `<h3>¿Qué le hacemos?</h3><p class="sub">Elegí primero el tipo de servicio y después el servicio.</p>
+  <fieldset class="grupo${errores.cat?' mal':''}"><legend>Tipo de servicio</legend><div class="opciones">${CAT.map(c=>opcion('cat',c.id,c.n,'',c.id===cat)).join('')}</div>${err('cat')}</fieldset>
+  ${cat?`<fieldset class="grupo${errores.serv?' mal':''}"><legend>Servicio</legend><div class="opciones">${lista.map(s=>opcion('serv',s.n,s.n,s.t,s.n===E.serv)).join('')}</div>${err('serv')}</fieldset>`:''}
+  ${EXTRAS[E.serv]&&lista.some(s=>s.n===E.serv)?`<fieldset class="grupo${errores.extra?' mal':''}"><legend>${EXTRAS[E.serv].t}</legend><div class="opciones">${EXTRAS[E.serv].o.map(o=>opcion('extra',o,o,'',o===E.extra)).join('')}</div>${err('extra')}</fieldset>`:''}`;},
+ ()=>{const tipos=TIPOS.filter(t=>esMoto()?['moto','agua'].includes(t[0]):['auto','suv'].includes(t[0]));const lista=MARCAS[E.tipo]||[];
+  return `<h3>¿Qué vehículo traés?</h3><p class="sub">Con esto calculamos el presupuesto: no es lo mismo un auto que una camioneta.</p>
+  <fieldset class="grupo${errores.tipo?' mal':''}"><legend>Tipo de vehículo</legend><div class="opciones">${tipos.map(t=>opcion('tipo',t[0],t[1],`<svg viewBox="0 0 44 30" aria-hidden="true"><path d="${t[2]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,t[0]===E.tipo)).join('')}</div>${err('tipo')}</fieldset>
+  ${E.tipo?`<div class="fila2"><label class="campo${errores.marca?' mal':''}"><span>Marca</span><select name="marca" id="w-marca"><option value="">Elegí la marca</option>${lista.map(m=>`<option${m===E.marca?' selected':''}>${esc(m)}</option>`).join('')}<option value="Otra"${E.marca==='Otra'?' selected':''}>Otra marca</option></select>${err('marca')}</label>
+  <label class="campo"><span>Año (opcional)</span><select name="anio" id="w-anio"><option value="">Elegí el año</option><option${E.anio==='No sé'?' selected':''}>No sé</option>${Array.from({length:2027-1960},(_,i)=>2026-i).map(a=>`<option${String(a)===E.anio?' selected':''}>${a}</option>`).join('')}</select></label></div>
+  ${E.marca==='Otra'?`<label class="campo${errores.marcaOtra?' mal':''}"><span>¿Qué marca?</span><input name="marcaOtra" id="w-marcaOtra" value="${esc(E.marcaOtra)}" autocomplete="off" maxlength="30">${err('marcaOtra')}</label>`:''}
+  <label class="campo${errores.modelo?' mal':''}"><span>Modelo</span><input name="modelo" id="w-modelo" value="${esc(E.modelo)}" placeholder="${EJ[E.tipo]}" autocomplete="off" maxlength="40"><span class="ayuda">Solo el modelo del vehículo. Tu nombre lo pedimos más adelante.</span>${err('modelo')}</label>`:''}`;},
+ ()=>{const f=fechaSel(),sab=f&&f.getDay()===6;
+  return `<h3>¿Cuándo te queda bien?</h3><p class="sub">Elegí el día y la franja que preferís. Stance te confirma el turno por WhatsApp.</p>
+  <fieldset class="grupo${errores.fecha?' mal':''}"><legend>Día</legend><div class="opciones" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))">${dias.map(d=>opcion('fecha',iso(d),d.toLocaleDateString('es-AR',{weekday:'long'}),d.toLocaleDateString('es-AR',{day:'numeric',month:'long'}),iso(d)===E.fecha)).join('')}</div>${err('fecha')}</fieldset>
+  <fieldset class="grupo${errores.franja?' mal':''}"><legend>Franja horaria</legend><div class="opciones">${opcion('franja','manana','Mañana','9 a 13 h',E.franja==='manana')}${opcion('franja','tarde','Tarde',sab?'Los sábados no abrimos a la tarde':'16 a 20 h',E.franja==='tarde'&&!sab,sab?' disabled':'')}</div>${err('franja')}</fieldset>`;},
+ ()=>`<h3>¿Con quién hablamos?</h3><p class="sub">Solo tu nombre: el teléfono nos llega con tu WhatsApp.</p>
+  <label class="campo${errores.nombre?' mal':''}"><span>Tu nombre y apellido</span><input name="nombre" id="w-nombre" value="${esc(E.nombre)}" autocomplete="name" placeholder="Ej: Martín Gómez" maxlength="50">${err('nombre')}</label>
+  <label class="campo"><span>¿Algo que tengamos que saber? (opcional)</span><textarea name="coment" id="w-coment" maxlength="300" placeholder="Ej: tiene un rayón en la puerta del acompañante">${esc(E.coment)}</textarea></label>`,
+ ()=>`<h3>Revisá tu pedido</h3><p class="sub">Si algo está mal, tocá “Cambiar”. Cuando esté todo bien, enviá.</p>
+  <dl class="resumen">${[['Servicio',E.serv+(E.extra?' · '+E.extra:''),0],['Vehículo',vehiculo(),1],['Día',(fechaSel()?fDia(fechaSel()):'')+', '+(franjaTxt[E.franja]||''),2],['Nombre',E.nombre.trim(),3]].concat(E.coment.trim()?[['Comentario',E.coment.trim(),3]]:[]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-ir="${r[2]}">Cambiar</button></div>`).join('')}</dl>
+  <p class="campo" style="margin:0 0 8px"><span style="font:600 13px/1.2 'Barlow Semi Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Así le llega a Stance</span></p>
+  <div class="msg">${esc(mensaje())}</div>
+  <div id="listo"></div>`];
+
+const VALIDAR=[
+ ()=>{const e={};if(!E.cat)e.cat='Elegí el tipo de servicio.';else if(!E.serv||!SERV.some(s=>s.n===E.serv&&s.cat===E.cat))e.serv='Elegí un servicio de la lista.';else if(EXTRAS[E.serv]&&!E.extra)e.extra='Elegí una opción. Si no sabés, marcá la última.';return e;},
+ ()=>{const e={};const m=E.modelo.trim();
+  if(!E.tipo)e.tipo='Elegí qué tipo de vehículo traés.';
+  else{if(!E.marca)e.marca='Elegí la marca.';
+   if(E.marca==='Otra'&&E.marcaOtra.trim().length<2)e.marcaOtra='Escribí la marca.';
+   if(m.length<2)e.modelo='Escribí el modelo. Ej: '+EJ[E.tipo].replace('Ej: ','');
+   else if(m.toLowerCase()===marcaFinal().toLowerCase())e.modelo='Ya elegiste la marca: acá va solo el modelo.';
+   else if(/@|^\+?\d[\d\s-]{6,}$/.test(m))e.modelo='Eso parece un mail o un teléfono. Acá va el modelo del vehículo.';
+   else if(E.nombre&&m.toLowerCase()===E.nombre.trim().toLowerCase())e.modelo='Eso parece tu nombre. Acá va el modelo del vehículo.';}
+  return e;},
+ ()=>{const e={};const f=fechaSel();if(!f)e.fecha='Elegí un día.';if(!E.franja)e.franja='Elegí mañana o tarde.';else if(f&&f.getDay()===6&&E.franja==='tarde')e.franja='Los sábados solo abrimos a la mañana.';return e;},
+ ()=>{const e={};const n=E.nombre.trim();if(n.replace(/[^a-záéíóúñü]/gi,'').length<2)e.nombre='Escribí tu nombre.';else if([E.modelo.trim().toLowerCase(),marcaFinal().toLowerCase()].includes(n.toLowerCase()))e.nombre='Eso es tu vehículo. Acá va tu nombre.';return e;},
+ ()=>({})];
+
+const pintar=(foco)=>{
+ if(paso===2&&E.fecha&&!fechaSel())E.fecha='';
+ $('progreso').innerHTML=PASOS.map((p,i)=>`<li class="${i<paso?'hecho':i===paso?'ahora':''}"${i<paso?` data-ir="${i}" role="button" tabindex="0"`:''}${i===paso?' aria-current="step"':''}>${i+1}. ${p}</li>`).join('');
+ $('pasoWiz').innerHTML=RENDER[paso]();
+ $('atras').hidden=paso===0;
+ $('seguir').textContent=paso===4?'Enviar por WhatsApp':'Siguiente';
+ if(foco){const k=Object.keys(errores)[0];const el=k&&($('w-'+k)||document.querySelector(`#pasoWiz [name="${k}"]`));(el||$('pasoWiz').querySelector('h3')).focus?.({preventScroll:false});}
+};
+$('wizForm').addEventListener('change',e=>{const t=e.target;if(!t.name)return;E[t.name]=t.value;
+ if(t.name==='cat'){if(!SERV.some(s=>s.n===E.serv&&s.cat===E.cat)){E.serv='';E.extra='';}}
+ if(t.name==='serv'){E.extra='';if(esMoto()!==['moto','agua'].includes(E.tipo)){E.tipo='';E.marca='';}}
+ if(t.name==='tipo'){if(!(MARCAS[E.tipo]||[]).includes(E.marca))E.marca='';}
+ delete errores[t.name];guardar();
+ if(['cat','serv','tipo','marca','fecha'].includes(t.name))pintar();});
+$('wizForm').addEventListener('input',e=>{const t=e.target;if(t.name&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&t.type!=='radio'){E[t.name]=t.value;guardar();}});
+$('wizForm').addEventListener('submit',e=>{e.preventDefault();
+ errores=VALIDAR[paso]();
+ if(Object.keys(errores).length){pintar(true);return;}
+ if(paso<4){paso++;pintar();$('wiz').scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'});return;}
+ const a=document.createElement('a');a.href=wa(mensaje());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ $('listo').innerHTML=`<div class="listo"><b>Listo.</b> Se abrió WhatsApp con tu pedido: solo tocá enviar. Si no se abrió, <a href="${wa(mensaje())}" target="_blank" rel="noopener">tocá acá</a> o escribinos al 0264 588-5063.</div>`;});
+$('atras').addEventListener('click',()=>{if(paso>0){paso--;errores={};pintar();}});
+$('wiz').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){paso=+b.dataset.ir;errores={};pintar();}});
+$('progreso').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.ir){e.preventDefault();e.target.click();}});
+const agendar=(serv,extra)=>{const s=SERV.find(x=>x.n===serv);if(!s)return;E.cat=s.cat;E.serv=s.n;E.extra=extra?(EXTRAS[serv]?.o.find(o=>o.toLowerCase().includes(extra.toLowerCase()))||''):'';
+ if(esMoto()!==['moto','agua'].includes(E.tipo)){E.tipo='';E.marca='';}
+ errores={};paso=(EXTRAS[serv]&&!E.extra)?0:1;guardar();pintar();
+ $('turno').scrollIntoView({behavior:quieto?'auto':'smooth'});};
+pintar();
+
+/* ---------- riel de servicios ---------- */
 const rail=$('rail'),track=$('track');
 let modoPin=false,stRail=null;
-const paso=d=>{const anchoEst=track.children[0].getBoundingClientRect().width+18;
+const pasoRail=d=>{const anchoEst=track.children[0].getBoundingClientRect().width+18;
  if(modoPin&&stRail){const y=stRail.start+(stRail.end-stRail.start)*Math.max(0,Math.min(1,stRail.progress+d*anchoEst/(track.scrollWidth-innerWidth)));scrollTo({top:y,behavior:quieto?'auto':'smooth'});}
  else rail.scrollBy({left:d*anchoEst,behavior:quieto?'auto':'smooth'});};
-$('prev').onclick=()=>paso(-1);$('next').onclick=()=>paso(1);
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();paso(1);}if(e.key==='ArrowLeft'){e.preventDefault();paso(-1);}});
+$('prev').onclick=()=>pasoRail(-1);$('next').onclick=()=>pasoRail(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pasoRail(1);}if(e.key==='ArrowLeft'){e.preventDefault();pasoRail(-1);}});
 
-pulir(0);
-/* movimiento: Lenis + GSAP (si cargaron y no hay reduced motion) */
-const grande=matchMedia('(min-width: 901px)').matches;
+/* ---------- movimiento: Lenis + GSAP ---------- */
 if(!quieto&&window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  if(window.Lenis){const lenis=new Lenis({wheelMultiplier:.8});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+ gsap.to('#marco',{yPercent:-12,scale:.94,opacity:.25,ease:'none',scrollTrigger:{trigger:'#inicio',start:'top top',end:'bottom top',scrub:.5}});
  if(grande){
-  /* el visor del logo se abre a pantalla completa */
-  gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom bottom',scrub:.6}})
-   .to('#heroTxt',{opacity:0,x:-80,ease:'none',duration:.45},0)
-   .to('#visor',{scale:1.3,x:()=>-innerWidth*.22,ease:'none',duration:1},0);
-  /* recorrido horizontal por las estaciones */
   const tw=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#servicios',start:'top 60px',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.5,invalidateOnRefresh:true}});
   stRail=tw.scrollTrigger;modoPin=true;
-  ScrollTrigger.create({trigger:'.pulido',start:'top top',end:'bottom bottom',onUpdate:st=>pulir(st.progress*1.15)});
- }else{rail.classList.add('nativo');ScrollTrigger.create({trigger:'.pulido',start:'top 70%',end:'bottom 40%',onUpdate:st=>pulir(st.progress*1.1)});}
-}else{
- rail.classList.add('nativo');
- if(quieto)pulir(1);else{const f=()=>{const r=$('pulido').getBoundingClientRect();pulir((innerHeight*.7-r.top)/(r.height*.8));};addEventListener('scroll',f,{passive:true});f();}
-}
-if(quieto)pulir(1);
+ }else rail.classList.add('nativo');
+}else rail.classList.add('nativo');
 }
 </script>
 </body>
