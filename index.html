@@ -7,7 +7,7 @@
 <meta name="description" content="Estética vehicular en San Juan: pulidos, tratamientos cerámicos, PPF, polarizados, interiores y motos. Agendá tu turno por WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,600&family=Barlow+Semi+Condensed:wght@500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: la web de un taller sanjuanino con nivel de estudio. Directo, sin vueltas
    IDEA el propio taller de Stance: estudio negro, focos, piso a cuadros con borde rojo, el visor [ × ] del logo
@@ -53,6 +53,9 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 .estudio canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
 .estudio.encendido canvas{opacity:1}
 .estudio::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
+.estudio::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.sub-cine{position:absolute;left:0;top:0;z-index:2;margin:0;white-space:nowrap;font:italic 600 clamp(18px,2.3vw,34px)/1 Barlow,sans-serif;letter-spacing:.03em;color:var(--rojo);text-shadow:0 0 18px rgba(227,25,27,.35);opacity:0;pointer-events:none;will-change:transform}
+.sin3d .sub-cine{position:static}
 .plano{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:700 clamp(64px,17vw,240px)/1 'Chakra Petch',sans-serif;letter-spacing:.02em;color:#ededee;text-shadow:0 -1px 0 #fff,0 18px 40px rgba(0,0,0,.8)}
 .plano small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .estudio:not(.sin3d) .plano{width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);inset:auto}
@@ -214,6 +217,7 @@ footer img{height:56px;width:auto}
 
 <header class="estudio" id="inicio" aria-label="Stance Estética Vehicular">
   <div class="cine-w" id="cineW"><canvas id="cine" aria-hidden="true"></canvas></div>
+  <p class="sub-cine" id="subCine" aria-hidden="true">Estética vehicular</p>
   <h1 class="plano">STANCE<small> Estética Vehicular</small></h1>
 </header>
 
@@ -314,33 +318,41 @@ const tres=cargar(T3+'build/three.min.js');
 const FUENTE={"glyphs":{"S":{"ha":637,"o":"m 50 108 l 50 208 l 184 208 l 184 149 l 217 116 l 424 116 l 458 150 l 458 266 l 425 299 l 160 299 l 52 407 l 52 592 l 160 700 l 476 700 l 584 592 l 584 491 l 450 491 l 450 551 l 417 584 l 219 584 l 186 551 l 186 448 l 219 415 l 484 415 l 592 307 l 592 110 l 482 0 l 158 0"},"T":{"ha":584,"o":"m 224 585 l 15 585 l 15 700 l 569 700 l 569 585 l 360 585 l 360 0 l 224 0"},"A":{"ha":646,"o":"m 261 700 l 385 700 l 641 0 l 503 0 l 446 155 l 200 155 l 143 0 l 5 0 m 416 267 l 323 533 l 321 533 l 231 267"},"N":{"ha":697,"o":"m 65 700 l 187 700 l 499 225 l 501 225 l 501 700 l 632 700 l 632 0 l 510 0 l 198 474 l 196 474 l 196 0 l 65 0"},"C":{"ha":655,"o":"m 55 115 l 55 585 l 170 700 l 512 700 l 625 587 l 625 480 l 489 480 l 489 537 l 442 584 l 242 584 l 191 533 l 191 167 l 242 116 l 442 116 l 489 163 l 489 220 l 625 220 l 625 113 l 512 0 l 170 0"},"E":{"ha":606,"o":"m 65 700 l 571 700 l 571 585 l 201 585 l 201 408 l 542 408 l 542 295 l 201 295 l 201 115 l 571 115 l 571 0 l 65 0"}},"resolution":1000,"familyName":"ChakraPetch","ascender":992,"descender":-308,"underlinePosition":-100,"underlineThickness":50,"boundingBox":{"xMin":0,"yMin":-308,"xMax":1000,"yMax":992}};
 const iniciarCine=async()=>{
  try{
-  await tres;await cargar(T3+'examples/js/loaders/FontLoader.js');
+  await tres;await Promise.all(['examples/js/loaders/FontLoader.js','examples/js/environments/RoomEnvironment.js'].map(f=>cargar(T3+f)));
   const T=window.THREE,cv=$('cine');
   const ren=new T.WebGLRenderer({canvas:cv,antialias:true});
-  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
+  ren.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.5),2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
   ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.setClearColor(0x030303,1);
   const sc=new T.Scene();sc.fog=new T.Fog(0x030303,8,19);
 
   /* lo que se refleja en las letras: el techo de hexágonos del taller */
-  const techo=new T.Scene();techo.background=new T.Color(0x040404);
+  const techo=new T.RoomEnvironment();
   const hexG=new T.RingGeometry(.5,.62,6),hexM=new T.MeshBasicMaterial({side:T.DoubleSide});hexM.color.setScalar(2.4);
   for(let i=-5;i<=5;i++)for(let j=-4;j<=4;j++){const h=new T.Mesh(hexG,hexM);h.rotation.x=Math.PI/2;h.position.set(i*1.25+(j%2?.62:0),5,j*1.08);techo.add(h);}
   for(let i=-3;i<=3;i++)for(let j=0;j<3;j++){const h=new T.Mesh(hexG,hexM);h.position.set(i*1.25+(j%2?.62:0),1.2+j*1.08,7);techo.add(h);}
-  const pm=new T.PMREMGenerator(ren);sc.environment=pm.fromScene(techo,.015).texture;pm.dispose();
+  const pm=new T.PMREMGenerator(ren);sc.environment=pm.fromScene(techo,.04).texture;pm.dispose();
 
   /* las letras: bloques con profundidad y terminación de auto recién encerado */
   const f=new T.Font(FUENTE),TAM=1.45,HUECO=.11;
-  const cara=new T.MeshPhysicalMaterial({color:0xececee,roughness:.3,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.9});
-  const lado=cara.clone();lado.color.set(0x9d9da3);
+  /* una superficie apenas irregular, para que no parezca hecha por un programa */
+  const rc=document.createElement('canvas');rc.width=rc.height=256;const r2=rc.getContext('2d');const im=r2.createImageData(256,256);
+  for(let i=0;i<im.data.length;i+=4){const v=118+Math.random()*20;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}r2.putImageData(im,0,0);r2.filter='blur(1.2px)';r2.drawImage(rc,0,0);
+  const rug=new T.CanvasTexture(rc);rug.wrapS=rug.wrapT=T.RepeatWrapping;rug.repeat.set(2.5,2.5);
+  const cara=new T.MeshPhysicalMaterial({color:0xdcdad5,roughness:.4,roughnessMap:rug,bumpMap:rug,bumpScale:.0025,clearcoat:.55,clearcoatRoughness:.2,envMapIntensity:.16});
+  const lado=cara;
   const letras=new T.Group();let x=0;
   for(const ch of 'STANCE'){
-   const g=new T.ExtrudeGeometry(f.generateShapes(ch,TAM),{depth:.55,curveSegments:2,bevelEnabled:true,bevelThickness:.03,bevelSize:.022,bevelSegments:2});
+   const g=new T.ExtrudeGeometry(f.generateShapes(ch,TAM),{depth:.55,curveSegments:4,bevelEnabled:true,bevelThickness:.045,bevelSize:.028,bevelSegments:5});
    const m=new T.Mesh(g,[cara,lado]);m.position.x=x;m.castShadow=m.receiveShadow=true;letras.add(m);
    x+=FUENTE.glyphs[ch].ha/FUENTE.resolution*TAM+HUECO;}
-  const ancho=x-HUECO;letras.position.set(-ancho/2,.022,-.275);sc.add(letras);
+  const ancho=x-HUECO;letras.position.set(-ancho/2,.028,-.275);sc.add(letras);
+  /* sombra de apoyo: oscurece el piso justo donde tocan las letras */
+  const sc2=document.createElement('canvas');sc2.width=512;sc2.height=128;const s2=sc2.getContext('2d');s2.filter='blur(14px)';s2.fillStyle='rgba(0,0,0,.95)';s2.fillRect(36,40,440,48);
+  const apoyo=new T.Mesh(new T.PlaneGeometry(ancho+.9,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc2),transparent:true,depthWrite:false,opacity:.85}));
+  apoyo.rotation.x=-Math.PI/2;apoyo.position.set(0,.009,0);apoyo.renderOrder=2;sc.add(apoyo);
 
   /* piso liso y oscuro, con una nube de luz blanca tenue debajo de la palabra */
-  const piso=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:0x060607,roughness:.95,envMapIntensity:.1}));
+  const piso=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:0x060607,roughness:.95,envMapIntensity:.02}));
   piso.rotation.x=-Math.PI/2;piso.receiveShadow=true;sc.add(piso);
   const nc=document.createElement('canvas');nc.width=512;nc.height=256;const n2=nc.getContext('2d');n2.filter='blur(18px)';
   for(let i=0;i<46;i++){const r=Math.sqrt(Math.random()),a=Math.random()*Math.PI*2,x=256+Math.cos(a)*r*170,y=128+Math.sin(a)*r*70,rad=30+Math.random()*60;
@@ -373,25 +385,27 @@ const iniciarCine=async()=>{
   medir();
 
   /* el arranque: las luces suben de a una y la cámara se acerca despacio */
-  const FIN={cielo:.16,reflector:1.9,contra:1.3,nube:.9,halo:.08,polvo:.4};
+  const FIN={cielo:.16,reflector:1.9,contra:1.3,nube:.55,halo:.08,polvo:.4};
   const tramo=(t,a,d)=>{const k=Math.min(1,Math.max(0,(t-a)/d));return k*k*(3-2*k);};
   const luces=t=>{cielo.intensity=FIN.cielo*tramo(t,.2,2);reflector.intensity=FIN.reflector*tramo(t,.5,1.8);contra.intensity=FIN.contra*tramo(t,1.4,1.4);
    nubeM.opacity=FIN.nube*tramo(t,.9,2.2);
-   halo.material.opacity=FIN.halo*tramo(t,1,2.5);polvoM.opacity=FIN.polvo*tramo(t,1.5,2);};
+   halo.material.opacity=FIN.halo*tramo(t,1,2.5);sub.style.opacity=tramo(t,3,1.4);polvoM.opacity=FIN.polvo*tramo(t,1.5,2);};
   let mx=0,my=0,sx=0,sy=0;
   est.addEventListener('pointermove',e=>{const r=est.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
   est.addEventListener('pointerleave',()=>{mx=my=0;});
+  const sub=$('subCine'),pSub=new T.Vector3();
+  const ubicarSub=()=>{pSub.set(0,0,.6).project(cam);sub.style.transform=`translate(${((pSub.x+1)/2*est.clientWidth).toFixed(1)}px,${((1-pSub.y)/2*est.clientHeight+14).toFixed(1)}px) translateX(-50%)`;};
   const reloj=new T.Clock();let visible=true,corre=false;
   const cuadro=()=>{const t=reloj.getElapsedTime();
    luces(t);const k=tramo(t,0,5);
    sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
    ubicar(dist*(1.32-.32*k),AZ+Math.sin(t*.12)*.015+sx*.05,EL+.07*(1-k)+sy*.03,sx*2.2,-sy*.8);
    const pa=pg.attributes.position.array;for(let i=0;i<N;i++){pa[i*3+1]+=.0016+Math.sin(t+i)*.0006;pa[i*3]+=Math.cos(t*.3+i)*.0006;if(pa[i*3+1]>4.2)pa[i*3+1]=0;}pg.attributes.position.needsUpdate=true;
-   ren.render(sc,cam);};
+   ubicarSub();ren.render(sc,cam);};
   const bucle=()=>{if(!visible){corre=false;return;}cuadro();requestAnimationFrame(bucle);};
-  if(quieto){luces(99);ubicar(dist,AZ,EL);ren.render(sc,cam);}
+  if(quieto){luces(99);ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);}
   else{new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!corre){corre=true;requestAnimationFrame(bucle);}}).observe(est);}
-  new ResizeObserver(()=>{medir();if(quieto){ubicar(dist,AZ,EL);ren.render(sc,cam);}}).observe(est);
+  new ResizeObserver(()=>{medir();if(quieto){ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);}}).observe(est);
   requestAnimationFrame(()=>est.classList.add('encendido'));
  }catch(err){est.classList.add('sin3d');}
 };
