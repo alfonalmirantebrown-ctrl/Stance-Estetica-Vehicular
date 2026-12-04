@@ -424,7 +424,8 @@ const iniciar3D=async()=>{
     vec3 rojo=vec3(0.89,0.10,0.11);
     gl_FragColor.rgb=mix(gl_FragColor.rgb,rojo*(0.55+0.45*scan)+gl_FragColor.rgb*0.25,k*uMix*0.8);`);};m.needsUpdate=true;};
   const L=new T.GLTFLoader();L.setMeshoptDecoder(window.MeshoptDecoder);
-  const g=await new Promise((ok,no)=>L.load('models/auto-ppf.glb',ok,undefined,no));
+  /* en la vista previa de Claude el .glb se sirve con otro nombre */
+  const g=await new Promise((ok,no)=>L.load('models/auto-ppf.glb',ok,undefined,()=>L.load('models/auto-ppf-glb.webm',ok,undefined,no)));
   const carro=new T.MeshPhysicalMaterial({color:0x1b1c20,metalness:.9,roughness:.38,clearcoat:1,clearcoatRoughness:.04});
   parchar(carro);
   const vidrio=new T.MeshPhysicalMaterial({color:0x0c0d10,metalness:.1,roughness:.02,clearcoat:1,transparent:true,opacity:.78});
