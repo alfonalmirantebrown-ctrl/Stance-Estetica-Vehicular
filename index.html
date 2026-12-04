@@ -88,8 +88,22 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 .serv-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px;padding-inline:var(--gut)}
 .rail{overflow:hidden}
 .track{display:flex;gap:18px;padding-inline:var(--gut);width:max-content}
-.est{position:relative;width:min(400px,78vw);height:min(520px,58vh);min-height:380px;border:1px solid var(--line);background:#000;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit;flex:none;scroll-snap-align:start}
-.est:nth-child(odd){border-radius:0 28px 0 0}
+.est-w{display:flex;flex:none;height:min(520px,58vh);min-height:380px;scroll-snap-align:start}
+.est{position:relative;width:min(400px,78vw);height:100%;border:1px solid var(--line);background:#000;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit;flex:none;transition:border-radius .3s}
+.est-w:nth-child(odd) .est{border-radius:0 28px 0 0}
+.est-w.abierta .est{border-radius:0;border-color:var(--rojo)}
+.solapa{position:relative;width:0;height:100%;overflow:hidden;background:#0d0d0f;border-block:1px solid var(--line);transition:width .55s cubic-bezier(.2,.75,.2,1),border-color .3s}
+.est-w.abierta .solapa{width:min(540px,84vw);border:1px solid var(--rojo);border-left:0;border-radius:0 28px 0 0}
+.solapa-in{width:min(540px,84vw);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px 28px;opacity:0;transform:translateX(-24px);transition:opacity .3s,transform .45s cubic-bezier(.2,.75,.2,1)}
+.est-w.abierta .solapa-in{opacity:1;transform:none;transition-delay:.15s}
+.solapa-top{position:sticky;top:-18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d0d0f;margin:-18px -24px 0;padding:14px 24px 10px;border-bottom:1px solid var(--line)}
+.solapa-top .rot{margin:0}
+.cerrar-sol{width:44px;height:44px;flex:none;border:1px solid var(--line);background:#000;color:var(--ink);font-size:20px;cursor:pointer}
+.cerrar-sol:hover{border-color:var(--rojo);color:var(--rojo2)}
+.solapa .sv:first-of-type{border-top:0;margin-top:6px}
+.est .cierra{display:none}
+.est-w.abierta .est .abre{display:none}
+.est-w.abierta .est .cierra{display:inline;color:var(--rojo2)}
 .est img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:opacity .4s,transform .6s}
 .est:hover img{opacity:.6;transform:scale(1.04)}
 .est::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000 70%)}
@@ -105,12 +119,6 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px}
 .rail.nativo{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail.nativo::-webkit-scrollbar{display:none}
 
-dialog{width:min(720px,100vw);max-height:100svh;margin:0 0 0 auto;height:100svh;padding:0;border:0;border-left:2px solid var(--rojo);background:#0b0b0c;color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-.ficha{padding:28px clamp(20px,5vw,48px) 40px}
-.ficha-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
-.cerrar{width:46px;height:46px;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
-.ficha h3{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
 .sv{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
 .sv h4{font:700 22px/1.1 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 6px}
 .sv .tag{color:var(--rojo2);font-weight:600;margin:0 0 18px}
@@ -215,7 +223,7 @@ footer img{height:56px;width:auto}
   .flota{position:sticky;top:70px;display:block;width:100%;opacity:1;margin-bottom:12px}
 }
 @media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.cinta div,.polvo{animation:none}.est img,.btn,.flota img{transition:none}.on1 .haz.f1,.on2 .haz.f2,.on3 .haz.f3{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.cinta div,.polvo{animation:none}.est img,.btn,.flota img,.solapa,.solapa-in{transition:none}.on1 .haz.f1,.on2 .haz.f2,.on3 .haz.f3{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -317,7 +325,6 @@ footer img{height:56px;width:auto}
   <div class="caja">Boceto de 888 Studio. Horarios y respuestas de ejemplo, a confirmar con Stance.<br>Modelo 3D: «Ferrari 458 Italia» de vicent091036 (Sketchfab).</div>
 </footer>
 
-<dialog id="ficha" aria-labelledby="fichaTit"><div class="ficha" id="fichaIn"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -369,17 +376,21 @@ const CAT=[
 ];
 const SERV=CAT.flatMap(c=>c.sv.map(s=>({...s,cat:c.id,catN:c.n})));
 
-$('track').innerHTML=CAT.map((c,i)=>`<button class="est" data-i="${i}" aria-label="Ver ${esc(c.n)}"><img src="img/trabajos/${c.img}.webp" alt="" loading="lazy"><span class="cartel">${esc(c.n)}</span><span class="pie"><ul>${c.res.map(r=>`<li>${r}</li>`).join('')}</ul><span class="ver">Ver qué incluye →</span></span></button>`).join('');
-
-const dlg=$('ficha');
-const abrir=i=>{const c=CAT[i];
- $('fichaIn').innerHTML=`<div class="ficha-top"><img src="img/brand/logo-stance.png" alt="" style="height:44px;width:auto"><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div><p class="rot">Nuestros servicios</p><h3 class="disp" id="fichaTit">${esc(c.n)}</h3>`+
- c.sv.map(s=>`<div class="sv"><h4>${esc(s.n)}</h4><p class="tag">${esc(s.t)}</p>${Object.entries(s.g).map(([k,v])=>`<p class="rot c">${esc(k)}</p><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button class="btn rojo" data-agendar="${esc(s.n)}">Agendar este servicio</button></div>`).join('');
- $('cerrar').onclick=()=>dlg.close();
- dlg.showModal();dlg.scrollTop=0;
-};
-$('track').addEventListener('click',e=>{const b=e.target.closest('.est');if(b)abrir(+b.dataset.i);});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('[data-agendar]');if(a){dlg.close();agendar(a.dataset.agendar);}});
+const contenido=c=>c.sv.map(s=>`<div class="sv"><h4>${esc(s.n)}</h4><p class="tag">${esc(s.t)}</p>${Object.entries(s.g).map(([k,v])=>`<p class="rot c">${esc(k)}</p><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button class="btn rojo" type="button" data-agendar="${esc(s.n)}">Agendar este servicio</button></div>`).join('');
+$('track').innerHTML=CAT.map((c,i)=>`<div class="est-w" data-i="${i}"><button class="est" type="button" aria-expanded="false" aria-controls="sol-${i}"><img src="img/trabajos/${c.img}.webp" alt="" loading="lazy"><span class="cartel">${esc(c.n)}</span><span class="pie"><ul>${c.res.map(r=>`<li>${r}</li>`).join('')}</ul><span class="ver"><span class="abre">Ver qué incluye →</span><span class="cierra">← Cerrar</span></span></span></button><div class="solapa" id="sol-${i}" role="region" aria-label="${esc(c.n)}: qué incluye" inert><div class="solapa-in" data-lenis-prevent><div class="solapa-top"><p class="rot">${esc(c.n)}</p><button class="cerrar-sol" type="button" aria-label="Cerrar ${esc(c.n)}">←</button></div>${contenido(c)}</div></div></div>`).join('');
+let abierta=-1;const pista=$('track');
+const acomodar=w=>{if(window.ScrollTrigger)ScrollTrigger.refresh();
+ if(modoPin&&stRail){const total=pista.scrollWidth-innerWidth;if(total<=0)return;const gut=parseFloat(getComputedStyle(pista).paddingLeft)||16;
+  const pr=Math.max(0,Math.min(1,(w.offsetLeft-gut)/total));scrollTo({top:stRail.start+(stRail.end-stRail.start)*pr,behavior:quieto?'auto':'smooth'});}
+ else w.scrollIntoView({behavior:quieto?'auto':'smooth',inline:w.offsetWidth>innerWidth?'end':'start',block:'nearest'});};
+const solapa=i=>{const ws=[...pista.children];
+ ws.forEach((w,j)=>{const on=j===i&&abierta!==i;w.classList.toggle('abierta',on);w.querySelector('.est').setAttribute('aria-expanded',on);const sol=w.querySelector('.solapa');sol.inert=!on;if(on)sol.querySelector('.solapa-in').scrollTop=0;});
+ abierta=abierta===i?-1:i;
+ const w=ws[i];setTimeout(()=>{if(abierta===i)acomodar(w);else if(window.ScrollTrigger)ScrollTrigger.refresh();},quieto?0:560);};
+pista.addEventListener('click',e=>{const ag=e.target.closest('[data-agendar]');if(ag){const i=abierta;if(i>-1)solapa(i);agendar(ag.dataset.agendar);return;}
+ const w=e.target.closest('.est-w');if(!w)return;
+ if(e.target.closest('.est')||e.target.closest('.cerrar-sol'))solapa(+w.dataset.i);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&abierta>-1){const i=abierta;solapa(i);pista.children[i].querySelector('.est').focus();}});
 
 const marcas=['Porsche','Volkswagen','Toyota','Peugeot','Ford','Fiat','Honda','BMW','Audi','Chevrolet','Yamaha'];
 $('cinta').innerHTML=[...marcas,...marcas].map(m=>`<span>${m}</span><b>×</b>`).join('');

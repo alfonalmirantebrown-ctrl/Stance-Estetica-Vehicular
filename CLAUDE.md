@@ -25,7 +25,7 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 1. **Hero = estudio fotográfico** (pedido de Joaquín): fondo negro, 3 focos colgados de un riel que se prenden de a uno con parpadeo, haces de luz, polvo en el aire y la palabra STANCE sola (`img/brand/stance-palabra.png`, máscara recortada del logo), con las esquinas rojas del visor y la ×. Nada más: sin foto, sin texto, sin botones. La luz de las letras sigue un poco al mouse.
 2. Cinta con las marcas que pasaron por el taller.
-3. **"Nuestros servicios."** (antes "Elegí la estación"; el párrafo explicativo se sacó, pedido de Joaquín). Scroll horizontal fijado en computadora y deslizable en celular: a Joaquín le gusta, no tocarlo. Cada servicio abre su ficha con el catálogo real y "Agendar este servicio", que lleva al asistente de turnos con el servicio ya elegido.
+3. **"Nuestros servicios."** (antes "Elegí la estación"; el párrafo explicativo se sacó, pedido de Joaquín). Scroll horizontal fijado en computadora y deslizable en celular: a Joaquín le gusta, no tocarlo. Cada tarjeta se abre como una **solapa hacia la derecha** (pedido de Joaquín, reemplaza al panel lateral): la tarjeta se ensancha, muestra el catálogo real con "Agendar este servicio" (lleva al asistente de turnos con el servicio ya elegido) y se cierra con la flechita ← (o Escape). En celular la solapa se corre sola a la vista.
 4. **Kits de PPF con un auto 3D real** (pedido de Joaquín: los kits salen del catálogo de Stance, se quedan). `models/auto-ppf.glb` = «Ferrari 458 Italia» de vicent091036 (Sketchfab, el que usan los ejemplos de three.js; **revisar la licencia y el crédito antes de publicar**, o reemplazarlo por un auto más del público de Stance). Se pasó de Draco a meshopt (2,5 MB). three.js r147 (UMD) por CDN, se carga recién cuando te acercás a la sección. Las zonas de cada kit se pintan en rojo con un shader por cajas en coordenadas del modelo (frente = −Z): ver `KITS` en `index.html`. La cámara viaja a la vista de cada kit.
 5. **Trabajos en un caminito**: una ruta con forma de S espejada y achatada; cada parada es un trabajo. En computadora, al pasar el mouse cerca de una parada aparece la foto flotando junto al cursor y cambia con un fundido rápido (0,22 s); un autito rojo maneja por la ruta hasta la parada. En celular la ruta es vertical y la foto queda fija arriba, cambiando según la parada que pasa por el medio de la pantalla.
 6. Preguntas frecuentes (9).
@@ -35,6 +35,9 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Pendientes
 
+- [ ] **Hero:** Joaquín tiene otra idea y todavía no la pudo explicar; no rehacerlo hasta que la defina.
+- [ ] **Trabajos:** Joaquín va a mandar inspiración; no tocar la sección hasta verla.
+
 - [ ] Que Joaquín y el cliente revisen el boceto 2
 - [ ] Confirmar horarios, formas de pago, respuestas de las preguntas frecuentes y modelos de la galería
 - [ ] Fotos de interiores, ópticas y antes/después reales (hoy las estaciones usan fotos de trabajos generales)
@@ -43,6 +46,7 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Bitácora
 
+- 2026-12-04 · Servicios: la ficha ahora es una solapa que se abre hacia la derecha desde la tarjeta, con flechita para cerrar.
 - 2026-12-04 · Boceto 3: hero tipo estudio con focos, "Nuestros servicios", kits de PPF en un auto 3D, trabajos en un caminito en S y turnos paso a paso. Fuera el medidor de pulido y el simulador de polarizado.
 - 2026-12-04 · Boceto 2: web real con el catálogo, las fotos y la identidad de Stance (taller, logo, San Juan), demos interactivas y preguntas frecuentes.
 - 2026-12-01 · Boceto 1 y referencias de otros talleres de detailing (`REFERENCIAS.md`).
