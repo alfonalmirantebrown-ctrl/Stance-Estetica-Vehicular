@@ -37,6 +37,11 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 - **Sacado por pedido de Joaquín (no volver a poner):** foto de la camioneta en el hero, focos/reflectores dibujados en el hero, medidor de pulido ("Cuánto rayón sacamos"), simulador de polarizado ("Probá el tono antes de venir"), párrafo de "Elegí la estación".
 - `prefers-reduced-motion`: hero con las luces prendidas de entrada y sin polvo, sin Lenis ni scroll fijado, auto 3D quieto.
 
+## Skills
+
+- **impeccable** (github.com/pbakaus/impeccable, Apache 2.0) en `.claude/skills/impeccable` (+ sus agentes en `.claude/agents/`). Comandos: `/impeccable critique`, `audit`, `polish`, etc. El programa que usa se baja solo a `~/.impeccable` (no va al repo). Los hooks automáticos NO están activados. Sus sugerencias no pisan decisiones de Joaquín (ej. los rótulos copiados del catálogo).
+- Análisis guardados en `.impeccable/critique/` (el primero: 28/36, 0 bloqueantes, 4 importantes).
+
 ## Pendientes
 
 - [ ] **Hero:** el mensaje de Joaquín se cortó en "Que haya luces de…": preguntarle cómo seguía.
@@ -50,6 +55,7 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 
 ## Bitácora
 
+- 2026-12-04 · Instalada la skill impeccable y primer análisis de la web (28/36).
 - 2026-12-04 · Hero: "Estética vehicular" más cursiva, letras que suben una por una al scrollear. Nav: "Agendar" sin rectángulo.
 - 2026-12-04 · Hero: nube más tenue, "Estética vehicular" en rojo y cursiva debajo, letras más reales (cantos redondeados, sombra de apoyo, grano).
 - 2026-12-04 · Hero: palabra centrada, sin luces rojas, piso con nube de luz blanca y la luz sale del que mira, como un reflector.
