@@ -6,6 +6,15 @@
 <title>Stance Estética Vehicular</title>
 <meta name="description" content="Estética vehicular en San Juan: pulidos, tratamientos cerámicos, PPF, polarizados, interiores y motos. Agendá tu turno por WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stance Estética Vehicular · San Juan">
+<meta property="og:description" content="Pulidos, cerámicos, PPF, polarizados e interiores en San Juan. Agendá tu turno por WhatsApp.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/brand/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,700&family=Barlow+Semi+Condensed:wght@500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +24,7 @@
    COLOUR negro taller, blanco, rojo Stance #e3191b; grises del piso #1c1c1e / #2b2b2e
    TYPE Chakra Petch 700 (esquinas cortadas como el logo) + Barlow; rótulos en Barlow Semi Condensed espaciada, como su catálogo
    LAYOUT estudio a pantalla completa; después bandas a lo ancho; en celular todo en una columna */
-:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#2a2a2d;--ink:#f4f3f0;--dim:#a3a3a8;--rojo:#e3191b;--rojo2:#ff3a33;--c1:#1c1c1e;--c2:#2b2b2e;--gut:max(5vw,16px)}
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#2a2a2d;--ink:#f4f3f0;--dim:#a3a3a8;--rojo:#e3191b;--rojo2:#ff3a33;--rojo-txt:#ff4d45;--c1:#1c1c1e;--c2:#2b2b2e;--gut:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -26,7 +35,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin-inline:auto}
 .disp{font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1;margin:0}
 h2.disp{font-size:clamp(32px,5vw,64px)}
-.rot{display:flex;align-items:center;gap:14px;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--rojo);margin:0 0 18px}
+.rot{display:flex;align-items:center;gap:14px;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--rojo-txt);margin:0 0 18px}
 .rot::before,.rot::after{content:"";height:1px;background:var(--rojo);flex:1;max-width:80px}
 .rot.c{justify-content:center}
 .rot.c::before,.rot.c::after{max-width:none}
@@ -34,10 +43,11 @@ h2.disp{font-size:clamp(32px,5vw,64px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font:600 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer;transition:background .2s,color .2s,transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.rojo{background:var(--rojo);border-color:var(--rojo);color:#fff;border-radius:4px}
-.btn.rojo:hover{background:var(--rojo2);border-color:var(--rojo2)}
+.btn.rojo:hover{background:#c8141a;border-color:#c8141a}
 .btn:not(.rojo):hover{background:var(--ink);color:var(--bg)}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+::selection{background:var(--rojo);color:#fff}
 .nota{font-size:14px;color:var(--dim);margin-top:10px}
 
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gut);padding-top:calc(10px + env(safe-area-inset-top,0px));background:#000;border-bottom:1px solid var(--line)}
@@ -45,21 +55,21 @@ nav .logo img{height:40px;width:auto}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
 nav ul a{text-decoration:none;color:var(--dim)}
 nav ul a:hover{color:var(--ink)}
-nav .nav-agendar{font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--rojo);padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
-nav .nav-agendar:hover{color:var(--rojo2);background-size:100% 1px}
+nav .nav-agendar{font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--rojo-txt);padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
+nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 
 /* estudio: STANCE en 3D, como el arranque de una película */
 .estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:#030303;overflow:hidden;isolation:isolate}
 .cine-w{position:absolute;inset:0}
 .estudio canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
-.estudio.encendido canvas{opacity:1}
+.estudio.encendido.luz canvas{opacity:1}
 .estudio::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
 .estudio::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
-.sub-cine{position:absolute;left:0;top:0;z-index:2;margin:0;white-space:nowrap;font:italic 700 clamp(20px,2.5vw,36px)/1 Barlow,sans-serif;letter-spacing:.02em;color:var(--rojo);text-shadow:0 0 18px rgba(227,25,27,.35);opacity:0;pointer-events:none;will-change:transform}
+.sub-cine{position:absolute;left:0;top:0;z-index:2;margin:0;white-space:nowrap;font:italic 700 clamp(22px,2.5vw,36px)/1 Barlow,sans-serif;letter-spacing:.02em;color:var(--rojo);opacity:0;pointer-events:none;will-change:transform}
 .sin3d .sub-cine{position:static}
-.plano{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:700 clamp(64px,17vw,240px)/1 'Chakra Petch',sans-serif;letter-spacing:.02em;color:#ededee;text-shadow:0 -1px 0 #fff,0 18px 40px rgba(0,0,0,.8)}
+.plano{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;font:700 clamp(56px,13vw,200px)/1 'Chakra Petch',sans-serif;letter-spacing:.02em;color:#d9d7d2;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
+.estudio.luz .plano{opacity:0}
 .plano small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.estudio:not(.sin3d) .plano{width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);inset:auto}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
@@ -99,7 +109,7 @@ nav .nav-agendar:hover{color:var(--rojo2);background-size:100% 1px}
 .rail-nav{display:flex;gap:10px}
 .rail-nav button{width:50px;height:50px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .rail-nav button:hover{border-color:var(--ink)}
-.rail.nativo{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail.nativo{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
 .rail.nativo::-webkit-scrollbar{display:none}
 
 .sv{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
@@ -155,7 +165,7 @@ details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 .turno{background:#000}
 .turno-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px 72px;align-items:start}
 .datos{display:grid;gap:22px;margin-top:32px}
-.datos div b{display:block;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+.datos div b{display:block;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo-txt);margin-bottom:8px}
 .wiz{background:var(--panel);border:1px solid var(--line);border-radius:0 32px 0 0;padding:clamp(20px,3vw,36px)}
 .progreso{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 28px;padding:0}
 .progreso li{font:600 12px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6d6d73;border-top:3px solid #2e2e32;padding-top:8px}
@@ -170,7 +180,7 @@ details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 .opcion input{position:absolute;opacity:0;pointer-events:none}
 .opcion b{font-weight:600;font-size:16px;line-height:1.25}
 .opcion small{color:var(--dim);font-size:14px;line-height:1.3}
-.opcion:has(input:checked){border-color:var(--rojo);background:#1c0b0b;box-shadow:inset 3px 0 0 var(--rojo)}
+.opcion:has(input:checked){border-color:var(--rojo);background:#1c0b0b}
 .opcion:has(input:focus-visible){outline:2px solid var(--rojo);outline-offset:2px}
 .opcion:has(input:disabled){opacity:.35;cursor:not-allowed}
 .opcion svg{width:44px;height:28px;margin-bottom:4px}
@@ -192,12 +202,21 @@ details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 
 footer{border-top:6px solid var(--rojo);background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/40px 40px;padding:40px var(--gut) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .caja{background:#000;padding:12px 16px;font-size:14px;color:var(--dim)}
+.pie-nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 28px;background:#000;padding:14px 16px;font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pie-nav a{color:var(--ink);text-decoration:none;padding:6px 0}.pie-nav a:hover{color:var(--rojo-txt)}
+.barra-movil{display:none}
+@media(max-width:900px){
+  .barra-movil{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+  .barra-movil.ver{transform:none}
+  .barra-movil .btn{min-height:48px;padding:0 12px;font-size:14px;letter-spacing:.16em}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
 footer img{height:56px;width:auto}
 
 @media(max-width:900px){
   nav ul{display:none}
   .ppf,.faq,.turno-grid{grid-template-columns:minmax(0,1fr)}
-  .estudio{height:78svh;min-height:440px}
+  .estudio{height:70svh;min-height:440px}
   .ppf-txt{display:contents}
   .ppf .rot{order:1}.ppf h2{order:2}.ppf-fig{order:3}.ppf-lead{order:4}.ppf .chips{order:5}.ppf .specs{order:6}.ppf-cta{order:7}
   .ppf{gap:0}.ppf-fig{margin:20px 0 4px}
@@ -235,7 +254,6 @@ footer img{height:56px;width:auto}
 <section class="band" id="ppf" style="padding-top:0">
   <div class="wrap ppf">
     <div class="ppf-txt">
-      <p class="rot">PPF · New Shield</p>
       <h2 class="disp">Armá tu kit de protección.</h2>
       <p class="lead ppf-lead" style="margin-top:18px">Película de 175 micrones que se regenera: las rayas superficiales desaparecen solas. Protección de 10 años.</p>
       <div class="chips" role="group" aria-label="Kit de PPF" id="kits"></div>
@@ -255,7 +273,7 @@ footer img{height:56px;width:auto}
 
 <section class="band piso-borde" id="trabajos">
   <div class="wrap">
-    <div class="caja-negra"><p class="rot">Trabajos</p><h2 class="disp">Salidos del taller.</h2></div>
+    <div class="caja-negra"><h2 class="disp">Salidos del taller.</h2></div>
     <div class="camino" id="camino">
       <div class="flota" id="flota" aria-live="polite"></div>
       <svg id="caminoSvg" role="list" aria-label="Recorrido por los trabajos de Stance"></svg>
@@ -266,7 +284,7 @@ footer img{height:56px;width:auto}
 
 <section class="band" id="preguntas">
   <div class="wrap faq">
-    <div><p class="rot">Preguntas frecuentes</p><h2 class="disp">Lo que nos preguntan siempre.</h2><p class="lead" style="margin-top:20px">¿No está tu duda? Escribinos por WhatsApp y te respondemos.</p></div>
+    <div><h2 class="disp">Lo que nos preguntan siempre.</h2><p class="lead" style="margin-top:20px">¿No está tu duda? Escribinos por WhatsApp y te respondemos.</p></div>
     <div id="faq"></div>
   </div>
 </section>
@@ -274,7 +292,6 @@ footer img{height:56px;width:auto}
 <section class="band turno" id="turno">
   <div class="wrap turno-grid">
     <div>
-      <p class="rot">Turnos</p>
       <h2 class="disp">Agendá tu turno.</h2>
       <p class="lead" style="margin-top:20px">Cinco pasos cortos. Al final se abre WhatsApp con tu pedido escrito y ordenado: solo tocás enviar.</p>
       <div class="datos">
@@ -294,9 +311,15 @@ footer img{height:56px;width:auto}
 </section>
 
 <footer>
+  <nav class="pie-nav" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#preguntas">Preguntas</a><a href="#turno">Turnos</a></nav>
   <div class="caja"><img src="img/brand/logo-stance.png" alt="Stance Estética Vehicular" width="154" height="56"></div>
   <div class="caja">Boceto de 888 Studio. Horarios y respuestas de ejemplo, a confirmar con Stance.<br>Modelo 3D: «Ferrari 458 Italia» de vicent091036 (Sketchfab).</div>
 </footer>
+
+<div class="barra-movil" id="barraMovil" aria-hidden="true">
+  <a class="btn rojo" href="#turno" tabindex="-1">Agendar turno</a>
+  <a class="btn" id="barraWa" href="https://wa.me/5492645885063" target="_blank" rel="noopener" tabindex="-1">WhatsApp</a>
+</div>
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -309,6 +332,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const grande=matchMedia('(min-width: 901px)').matches;
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+/* celular: barra fija abajo con Agendar y WhatsApp, aparece después del hero y se esconde en Turnos */
+{const b=$('barraMovil'),en={hero:true,turno:false};$('barraWa').href=wa('Hola Stance, quería hacer una consulta.');
+ const pintarBarra=()=>{const v=!en.hero&&!en.turno;b.classList.toggle('ver',v);b.setAttribute('aria-hidden',!v);b.querySelectorAll('a').forEach(a=>a.tabIndex=v?0:-1);};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{en[e.target.id==='inicio'?'hero':'turno']=e.isIntersecting;});pintarBarra();},{threshold:0});
+ io.observe($('inicio'));io.observe($('turno'));}
 
 /* ---------- estudio: STANCE en 3D, como el arranque de una película ---------- */
 const est=$('inicio');
@@ -380,7 +408,7 @@ const iniciarCine=async()=>{
   const cam=new T.PerspectiveCamera(30,1,.1,60),mira=new T.Vector3(0,.55,0);
   let dist=10;const AZ=0,EL=.2;
   const medir=()=>{const w=est.clientWidth,h=est.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?40:30;cam.updateProjectionMatrix();
-   const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);dist=Math.max(8.5,(ancho*(w<700?1.1:1.45)/2)/Math.tan(hf/2)+.8);sc.fog.near=dist-2;sc.fog.far=dist+10;reflector.shadow.camera.far=dist+14;reflector.shadow.camera.updateProjectionMatrix();};
+   const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);dist=Math.max(8.5,(ancho*(w<700?1.03:1.45)/2)/Math.tan(hf/2)+.8);sc.fog.near=dist-2;sc.fog.far=dist+10;reflector.shadow.camera.far=dist+14;reflector.shadow.camera.updateProjectionMatrix();};
   const ubicar=(d,az,el,ax=0,ay=0)=>{cam.position.set(Math.sin(az)*Math.cos(el)*d,.55+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(mira);
    reflector.position.set(cam.position.x,cam.position.y+1.3,cam.position.z-.5);reflector.target.position.set(ax,.55+ay,0);};
   medir();
@@ -396,10 +424,12 @@ const iniciarCine=async()=>{
   est.addEventListener('pointerleave',()=>{mx=my=0;});
   const sub=$('subCine'),pSub=new T.Vector3();
   const ubicarSub=()=>{pSub.set(0,0,.6).project(cam);sub.style.transform=`translate(${((pSub.x+1)/2*est.clientWidth).toFixed(1)}px,${((1-pSub.y)/2*est.clientHeight+14).toFixed(1)}px) translateX(-50%) skewX(-12deg)`;};
+  let visto=false;try{visto=sessionStorage.getItem('stance-intro')==='1';sessionStorage.setItem('stance-intro','1');}catch(e){}
+  const T0=visto?3.6:0; /* si ya la viste en esta visita, la intro arranca casi terminada */
   const reloj=new T.Clock();let visible=true,corre=false;
   /* al bajar, las letras se van para arriba una por una */
   let sp=0;const LS=[...letras.children];
-  const cuadro=()=>{const t=reloj.getElapsedTime();
+  const cuadro=()=>{const t=reloj.getElapsedTime()+T0;if(t>.9&&!est.classList.contains('luz'))est.classList.add('luz');
    luces(t);
    const pr=Math.min(1,Math.max(0,-est.getBoundingClientRect().top/est.clientHeight));sp+=(pr-sp)*.18;
    LS.forEach((l,i)=>{const e=tramo(sp,.03+i*.055,.5);l.position.y=e*e*5.5;l.rotation.x=-e*.35;});apoyo.material.opacity=.85*(1-tramo(sp,.02,.3));
@@ -409,7 +439,7 @@ const iniciarCine=async()=>{
    const pa=pg.attributes.position.array;for(let i=0;i<N;i++){pa[i*3+1]+=.0016+Math.sin(t+i)*.0006;pa[i*3]+=Math.cos(t*.3+i)*.0006;if(pa[i*3+1]>4.2)pa[i*3+1]=0;}pg.attributes.position.needsUpdate=true;
    ubicarSub();ren.render(sc,cam);};
   const bucle=()=>{if(!visible){corre=false;return;}cuadro();requestAnimationFrame(bucle);};
-  if(quieto){luces(99);ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);}
+  if(quieto){luces(99);ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);est.classList.add('luz');}
   else{new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!corre){corre=true;requestAnimationFrame(bucle);}}).observe(est);}
   new ResizeObserver(()=>{medir();if(quieto){ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);}}).observe(est);
   requestAnimationFrame(()=>est.classList.add('encendido'));
