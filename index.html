@@ -16,7 +16,7 @@
 <link rel="icon" href="img/brand/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/brand/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: la web de un taller sanjuanino con nivel de estudio. Directo, sin vueltas
    IDEA el propio taller de Stance: estudio negro, focos, piso a cuadros con borde rojo, el visor [ × ] del logo
@@ -61,10 +61,10 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 /* portada: STANCE solo, prolijo, y "Estética vehicular" que se escribe en rojo */
 .estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:#030303;display:grid;place-items:center;overflow:hidden}
 .portada-in{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.marca{font:800 expanded clamp(60px,14.5vw,232px)/.9 Archivo,sans-serif;letter-spacing:-.02em;color:#f4f3f0}
-.firma{margin-top:clamp(12px,1.6vw,26px);min-height:1.2em;font:italic 500 clamp(20px,2.3vw,34px)/1.2 Archivo,sans-serif;letter-spacing:.01em;color:var(--rojo)}
-.firma.escribiendo::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.12em;background:var(--rojo);transform:skewX(-12deg);animation:cursor .9s steps(1) infinite}
-@keyframes cursor{50%{opacity:0}}
+.marca{display:block;font:800 expanded clamp(60px,14.5vw,232px)/.9 Archivo,sans-serif;letter-spacing:-.02em;color:#f4f3f0;perspective:1200px;transform-style:preserve-3d}
+.marca span{display:inline-block;transform-style:preserve-3d}
+.firma{margin-top:clamp(10px,1.4vw,22px);font:400 clamp(30px,3.6vw,56px)/1.25 Yellowtail,cursive;color:var(--rojo);padding:0 .25em;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat}
+.firma.escrita{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 2.2s cubic-bezier(.45,.05,.35,1),mask-position 2.2s cubic-bezier(.45,.05,.35,1)}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
@@ -215,7 +215,7 @@ footer img{height:56px;width:auto}
   .lienzo{aspect-ratio:1/1}
 }
 @media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.firma::after{animation:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
+@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.firma{-webkit-mask:none;mask:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
 </style>
 </head>
 <body>
@@ -324,10 +324,17 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  io.observe($('inicio'));io.observe($('turno'));}
 
 /* ---------- portada: STANCE y abajo se escribe "Estética vehicular" ---------- */
-{const f=$('firma'),txt=f.textContent;
- if(!quieto){f.textContent='';f.classList.add('escribiendo');let i=0;
-  const sig=()=>{if(i<txt.length){f.textContent=txt.slice(0,++i);setTimeout(sig,txt[i-1]===' '?170:70+Math.random()*90);}else setTimeout(()=>f.classList.remove('escribiendo'),1400);};
-  setTimeout(sig,700);}}
+{const m=document.querySelector('.marca'),f=$('firma');
+ m.innerHTML=[...m.textContent].map(c=>`<span>${c}</span>`).join('');m.setAttribute('aria-label','STANCE');
+ /* STANCE apenas curvada hacia el que mira: las letras se apoyan en un cilindro grande que lo envuelve */
+ const curvar=()=>{const ls=[...m.children];ls.forEach(l=>l.style.transform='');
+  const r=m.getBoundingClientRect(),cx=r.left+r.width/2,R=r.width*1.55;
+  ls.forEach(l=>{const b=l.getBoundingClientRect(),x=b.left+b.width/2-cx,a=x/R;
+   l.style.transform=`translate3d(${R*Math.sin(a)-x}px,0,${R*(1-Math.cos(a))}px) rotateY(${-a}rad)`;});};
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(curvar);addEventListener('resize',curvar);
+ /* "Estética vehicular" en cursiva roja que se escribe de izquierda a derecha */
+ if(quieto)f.classList.add('escrita');
+ else (document.fonts?document.fonts.load('40px Yellowtail'):Promise.resolve()).then(()=>setTimeout(()=>f.classList.add('escrita'),600));}
 const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
 const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const tres=cargar(T3+'build/three.min.js');
