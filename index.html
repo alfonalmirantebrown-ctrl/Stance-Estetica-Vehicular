@@ -63,8 +63,9 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .portada-in{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .marca{display:block;font:800 expanded clamp(60px,14.5vw,232px)/.9 Archivo,sans-serif;letter-spacing:-.02em;color:#f4f3f0;perspective:1200px;transform-style:preserve-3d}
 .marca span{display:inline-block;transform-style:preserve-3d}
-.firma{margin-top:clamp(10px,1.4vw,22px);font:400 clamp(30px,3.6vw,56px)/1.25 Yellowtail,cursive;color:var(--rojo);padding:0 .25em;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat}
-.firma.escrita{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 2.2s cubic-bezier(.45,.05,.35,1),mask-position 2.2s cubic-bezier(.45,.05,.35,1)}
+.firma{position:relative;display:inline-block;margin-top:clamp(10px,1.4vw,22px);font:400 clamp(30px,3.6vw,56px)/1.25 Yellowtail,cursive;color:var(--rojo);padding:0 .25em}
+.firma-txt{display:inline-block;padding:0 .1em;-webkit-mask:linear-gradient(90deg,#000 47%,transparent 51%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 47%,transparent 51%) 100% 0/220% 100% no-repeat}
+.auto{position:absolute;left:0;bottom:.12em;width:1.05em;height:auto;opacity:0;pointer-events:none;will-change:transform}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
@@ -215,7 +216,7 @@ footer img{height:56px;width:auto}
   .lienzo{aspect-ratio:1/1}
 }
 @media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.firma{-webkit-mask:none;mask:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
+@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.firma-txt{-webkit-mask:none;mask:none}.auto{display:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
 </style>
 </head>
 <body>
@@ -227,7 +228,7 @@ footer img{height:56px;width:auto}
 </nav>
 
 <header class="estudio" id="inicio">
-  <h1 class="portada-in"><span class="marca">STANCE</span> <span class="firma" id="firma">Estética vehicular</span></h1>
+  <h1 class="portada-in"><span class="marca">STANCE</span> <span class="firma" id="firma"><span class="firma-txt">Estética vehicular</span><svg class="auto" viewBox="0 0 60 24" aria-hidden="true"><path fill="#e3191b" d="M2 18v-5q1-3.5 7-4l9-.6 7-5.4q2-1.4 6-1.4h8q4 0 7 3.6l3 3.2q8 .8 9 4.4V18z"/><path fill="#0b0b0c" d="M21 8.6l5.4-4.2q1.4-.9 3.6-.9H31v5.1zM33 3.5h6q3 0 5 2.5l2 2.6H33z"/><circle cx="15" cy="18.5" r="4.6" fill="#0b0b0c"/><circle cx="15" cy="18.5" r="1.8" fill="#bbb"/><circle cx="46" cy="18.5" r="4.6" fill="#0b0b0c"/><circle cx="46" cy="18.5" r="1.8" fill="#bbb"/><rect x="55" y="11" width="3" height="2" fill="#ffd9a0"/></svg></span></h1>
 </header>
 
 <div class="cinta" aria-label="Marcas que pasaron por el taller"><div id="cinta"></div></div>
@@ -328,13 +329,21 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  m.innerHTML=[...m.textContent].map(c=>`<span>${c}</span>`).join('');m.setAttribute('aria-label','STANCE');
  /* STANCE apenas curvada hacia el que mira: las letras se apoyan en un cilindro grande que lo envuelve */
  const curvar=()=>{const ls=[...m.children];ls.forEach(l=>l.style.transform='');
-  const r=m.getBoundingClientRect(),cx=r.left+r.width/2,R=r.width*1.55;
+  const r=m.getBoundingClientRect(),cx=r.left+r.width/2,R=r.width*1.05;
   ls.forEach(l=>{const b=l.getBoundingClientRect(),x=b.left+b.width/2-cx,a=x/R;
    l.style.transform=`translate3d(${R*Math.sin(a)-x}px,0,${R*(1-Math.cos(a))}px) rotateY(${-a}rad)`;});};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(curvar);addEventListener('resize',curvar);
  /* "Estética vehicular" en cursiva roja que se escribe de izquierda a derecha */
- if(quieto)f.classList.add('escrita');
- else (document.fonts?document.fonts.load('40px Yellowtail'):Promise.resolve()).then(()=>setTimeout(()=>f.classList.add('escrita'),600));}
+ /* un autito rojo pasa por abajo y deja la frase escrita de rastro */
+ if(!quieto){const t=f.querySelector('.firma-txt'),car=f.querySelector('.auto'),D=4200,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const go=()=>{const W=t.offsetWidth,cw=car.getBoundingClientRect().width||40,x0=t.offsetLeft;let t0;
+   const fr=now=>{t0??=now;const k=Math.min(1,(now-t0)/D),e=ease(k),edge=-.1+1.2*e;
+    t.style.maskPosition=t.style.webkitMaskPosition=`${(1-e)*100}% 0`;
+    car.style.transform=`translateX(${x0+(edge+.045)*W-cw*.25}px) translateY(${Math.sin(now/45)*.6}px)`;
+    car.style.opacity=Math.min(1,k*8,(1-k)*6);
+    if(k<1)requestAnimationFrame(fr);else car.style.opacity=0;};
+   requestAnimationFrame(fr);};
+  (document.fonts?document.fonts.load('40px Yellowtail'):Promise.resolve()).then(()=>setTimeout(go,700));}}
 const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
 const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const tres=cargar(T3+'build/three.min.js');
