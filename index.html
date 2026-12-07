@@ -16,31 +16,31 @@
 <link rel="icon" href="img/brand/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/brand/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,700&family=Barlow+Semi+Condensed:wght@500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: la web de un taller sanjuanino con nivel de estudio. Directo, sin vueltas
    IDEA el propio taller de Stance: estudio negro, focos, piso a cuadros con borde rojo, el visor [ × ] del logo
    PICTURE STANCE en letras 3D sobre el piso del taller, como el arranque de una película; el auto 3D con las zonas de PPF; el caminito de trabajos
    COLOUR negro taller, blanco, rojo Stance #e3191b; grises del piso #1c1c1e / #2b2b2e
-   TYPE Chakra Petch 700 (esquinas cortadas como el logo) + Barlow; rótulos en Barlow Semi Condensed espaciada, como su catálogo
+   TYPE Archivo (una sola familia con ancho variable): expandida 800 para títulos, normal para texto, semicondensada espaciada para etiquetas
    LAYOUT estudio a pantalla completa; después bandas a lo ancho; en celular todo en una columna */
 :root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#2a2a2d;--ink:#f4f3f0;--dim:#a3a3a8;--rojo:#e3191b;--rojo2:#ff3a33;--rojo-txt:#ff4d45;--c1:#1c1c1e;--c2:#2b2b2e;--gut:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 [hidden]{display:none!important}
 .band{padding-block:clamp(56px,8vw,120px);padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
-.disp{font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1;margin:0}
-h2.disp{font-size:clamp(32px,5vw,64px)}
-.rot{display:flex;align-items:center;gap:14px;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--rojo-txt);margin:0 0 18px}
+.disp{font-family:Archivo,sans-serif;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;line-height:1;margin:0}
+h2.disp{font-size:clamp(28px,3.9vw,54px);overflow-wrap:break-word}
+.rot{display:flex;align-items:center;gap:14px;font:600 semi-condensed 13px/1 Archivo,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--rojo-txt);margin:0 0 18px}
 .rot::before,.rot::after{content:"";height:1px;background:var(--rojo);flex:1;max-width:80px}
 .rot.c{justify-content:center}
 .rot.c::before,.rot.c::after{max-width:none}
 .lead{color:var(--dim);max-width:46ch;font-size:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font:600 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font:600 semi-condensed 15px/1 Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer;transition:background .2s,color .2s,transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.rojo{background:var(--rojo);border-color:var(--rojo);color:#fff;border-radius:4px}
 .btn.rojo:hover{background:#c8141a;border-color:#c8141a}
@@ -52,28 +52,23 @@ h2.disp{font-size:clamp(32px,5vw,64px)}
 
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gut);padding-top:calc(10px + env(safe-area-inset-top,0px));background:#000;border-bottom:1px solid var(--line)}
 nav .logo img{height:40px;width:auto}
-nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 semi-condensed 14px/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 nav ul a{text-decoration:none;color:var(--dim)}
 nav ul a:hover{color:var(--ink)}
-nav .nav-agendar{font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--rojo-txt);padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
+nav .nav-agendar{font:600 semi-condensed 14px/1 Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--rojo-txt);padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
 nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 
-/* estudio: STANCE en 3D, como el arranque de una película */
-.estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:#030303;overflow:hidden;isolation:isolate}
-.cine-w{position:absolute;inset:0}
-.estudio canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
-.estudio.encendido.luz canvas{opacity:1}
-.estudio::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
-.estudio::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
-.sub-cine{position:absolute;left:0;top:0;z-index:2;margin:0;white-space:nowrap;font:italic 700 clamp(22px,2.5vw,36px)/1 Barlow,sans-serif;letter-spacing:.02em;color:var(--rojo);opacity:0;pointer-events:none;will-change:transform}
-.sin3d .sub-cine{position:static}
-.plano{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;font:700 clamp(56px,13vw,200px)/1 'Chakra Petch',sans-serif;letter-spacing:.02em;color:#d9d7d2;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
-.estudio.luz .plano{opacity:0}
-.plano small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* portada: STANCE solo, prolijo, y "Estética vehicular" que se escribe en rojo */
+.estudio{position:relative;height:calc(100svh - 61px);min-height:480px;max-height:1000px;background:#030303;display:grid;place-items:center;overflow:hidden}
+.portada-in{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.marca{font:800 expanded clamp(60px,14.5vw,232px)/.9 Archivo,sans-serif;letter-spacing:-.02em;color:#f4f3f0}
+.firma{margin-top:clamp(12px,1.6vw,26px);min-height:1.2em;font:italic 500 clamp(20px,2.3vw,34px)/1.2 Archivo,sans-serif;letter-spacing:.01em;color:var(--rojo)}
+.firma.escribiendo::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.12em;background:var(--rojo);transform:skewX(-12deg);animation:cursor .9s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
-.cinta div{display:flex;gap:56px;width:max-content;animation:cinta 40s linear infinite;font:700 20px/1 "Chakra Petch",sans-serif;text-transform:uppercase;color:#5d5d63}
+.cinta div{display:flex;gap:56px;width:max-content;animation:cinta 40s linear infinite;font:700 expanded 20px/1 Archivo,sans-serif;text-transform:uppercase;color:#5d5d63}
 .cinta b{color:var(--rojo)}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
@@ -100,12 +95,12 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .est img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:opacity .4s,transform .6s}
 .est:hover img{opacity:.6;transform:scale(1.04)}
 .est::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000 70%)}
-.est .cartel{position:absolute;top:0;left:0;right:0;background:#000;padding:16px 20px;font:700 22px/1 "Chakra Petch",sans-serif;text-transform:uppercase;border-bottom:2px solid var(--rojo);z-index:1}
+.est .cartel{position:absolute;top:0;left:0;right:0;background:#000;padding:16px 20px;font:700 expanded 22px/1 Archivo,sans-serif;text-transform:uppercase;border-bottom:2px solid var(--rojo);z-index:1}
 .est .pie{position:absolute;left:20px;right:20px;bottom:20px;z-index:1}
 .est .pie ul{list-style:none;margin:0 0 16px;padding:0;font-size:16px}
 .est .pie li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .est .pie em{font-style:normal;color:var(--rojo2);font-weight:600}
-.est .ver{font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.est .ver{font:600 semi-condensed 13px/1 Archivo,sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .rail-nav{display:flex;gap:10px}
 .rail-nav button{width:50px;height:50px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .rail-nav button:hover{border-color:var(--ink)}
@@ -113,7 +108,7 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .rail.nativo::-webkit-scrollbar{display:none}
 
 .sv{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
-.sv h4{font:700 22px/1.1 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.sv h4{font:700 expanded 22px/1.1 Archivo,sans-serif;text-transform:uppercase;margin:0 0 6px}
 .sv .tag{color:var(--rojo2);font-weight:600;margin:0 0 18px}
 .sv .rot{margin:20px 0 10px;font-size:12px}
 .sv ul{margin:0;padding-left:18px;color:#d6d6d9}
@@ -124,7 +119,7 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 /* PPF 3D */
 .ppf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 64px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:600 semi-condensed 14px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .specs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .specs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -132,7 +127,7 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .specs li b{text-align:right;font-weight:600}
 .lienzo{position:relative;aspect-ratio:16/10;background:radial-gradient(60% 55% at 50% 62%,#202024,#0a0a0b 75%);border:1px solid var(--line);border-radius:0 40px 0 0;overflow:hidden}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.lienzo .estado{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font:600 13px/1.4 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px}
+.lienzo .estado{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font:600 semi-condensed 13px/1.4 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px}
 .lienzo .giro{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--dim)}
 
 /* trabajos: el caminito */
@@ -152,9 +147,9 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px}
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:600 19px/1.3 Barlow,sans-serif}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:600 19px/1.3 Archivo,sans-serif}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:500 28px/1 "Chakra Petch",sans-serif;color:var(--rojo);transition:transform .25s}
+summary::after{content:"+";font:500 expanded 28px/1 Archivo,sans-serif;color:var(--rojo);transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 
@@ -162,16 +157,16 @@ details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 .turno{background:#000}
 .turno-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px 72px;align-items:start}
 .datos{display:grid;gap:22px;margin-top:32px}
-.datos div b{display:block;font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo-txt);margin-bottom:8px}
+.datos div b{display:block;font:600 semi-condensed 13px/1 Archivo,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo-txt);margin-bottom:8px}
 .wiz{background:var(--panel);border:1px solid var(--line);border-radius:0 32px 0 0;padding:clamp(20px,3vw,36px)}
 .progreso{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 28px;padding:0}
-.progreso li{font:600 12px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6d6d73;border-top:3px solid #2e2e32;padding-top:8px}
+.progreso li{font:600 semi-condensed 12px/1.2 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6d6d73;border-top:3px solid #2e2e32;padding-top:8px}
 .progreso li.hecho{color:var(--dim);border-color:#8d8d92;cursor:pointer}
 .progreso li.ahora{color:var(--ink);border-color:var(--rojo)}
-.wiz h3{font:700 clamp(22px,2.6vw,30px)/1.1 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.wiz h3{font:700 expanded clamp(22px,2.6vw,30px)/1.1 Archivo,sans-serif;text-transform:uppercase;margin:0 0 6px}
 .wiz .sub{color:var(--dim);margin:0 0 22px}
 .grupo{margin:0 0 22px;border:0;padding:0}
-.grupo legend,.campo>span{display:block;font:600 13px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;padding:0}
+.grupo legend,.campo>span{display:block;font:600 semi-condensed 13px/1.2 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;padding:0}
 .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
 .opcion{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:12px 14px;border:1px solid #3a3a3f;background:#0d0d0f;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
 .opcion input{position:absolute;opacity:0;pointer-events:none}
@@ -182,7 +177,7 @@ details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 .opcion:has(input:disabled){opacity:.35;cursor:not-allowed}
 .opcion svg{width:44px;height:28px;margin-bottom:4px}
 .campo{display:block;margin:0 0 20px}
-.campo input,.campo select,.campo textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:#0d0d0f;border:1px solid #3a3a3f;padding:12px 14px;min-height:52px;border-radius:0}
+.campo input,.campo select,.campo textarea{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:#0d0d0f;border:1px solid #3a3a3f;padding:12px 14px;min-height:52px;border-radius:0}
 .campo textarea{min-height:96px;resize:vertical}
 .campo .ayuda{display:block;font-size:14px;color:var(--dim);margin-top:6px}
 .campo.mal input,.campo.mal select,.grupo.mal .opciones{outline:2px solid var(--rojo2);outline-offset:2px}
@@ -193,13 +188,13 @@ details p{margin:0 0 22px;color:#cfcfd3;max-width:60ch}
 .resumen div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .resumen dt{color:var(--dim);font-size:15px}
 .resumen dd{margin:0;font-weight:600}
-.resumen button{background:none;border:0;color:var(--rojo2);font:600 14px Barlow,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.resumen button{background:none;border:0;color:var(--rojo2);font:600 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
 .msg{background:#0d0d0f;border-left:3px solid var(--rojo);padding:14px 16px;white-space:pre-line;font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
 .listo{border:1px solid #2f6b3a;background:#0f1d12;padding:14px 16px;margin-top:16px}
 
 footer{border-top:6px solid var(--rojo);background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/40px 40px;padding:40px var(--gut) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .caja{background:#000;padding:12px 16px;font-size:14px;color:var(--dim)}
-.pie-nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 28px;background:#000;padding:14px 16px;font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pie-nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 28px;background:#000;padding:14px 16px;font:600 semi-condensed 14px/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .pie-nav a{color:var(--ink);text-decoration:none;padding:6px 0}.pie-nav a:hover{color:var(--rojo-txt)}
 .barra-movil{display:none}
 @media(max-width:900px){
@@ -220,7 +215,7 @@ footer img{height:56px;width:auto}
   .lienzo{aspect-ratio:1/1}
 }
 @media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.estudio canvas{transition:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
+@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.firma::after{animation:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
 </style>
 </head>
 <body>
@@ -231,10 +226,8 @@ footer img{height:56px;width:auto}
   <a class="nav-agendar" href="#turno">Agendar</a>
 </nav>
 
-<header class="estudio" id="inicio" aria-label="Stance Estética Vehicular">
-  <div class="cine-w" id="cineW"><canvas id="cine" aria-hidden="true"></canvas></div>
-  <p class="sub-cine" id="subCine" aria-hidden="true">Estética vehicular</p>
-  <h1 class="plano">STANCE<small> Estética Vehicular</small></h1>
+<header class="estudio" id="inicio">
+  <h1 class="portada-in"><span class="marca">STANCE</span> <span class="firma" id="firma">Estética vehicular</span></h1>
 </header>
 
 <div class="cinta" aria-label="Marcas que pasaron por el taller"><div id="cinta"></div></div>
@@ -330,114 +323,14 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  const io=new IntersectionObserver(es=>{es.forEach(e=>{en[e.target.id==='inicio'?'hero':'turno']=e.isIntersecting;});pintarBarra();},{threshold:0});
  io.observe($('inicio'));io.observe($('turno'));}
 
-/* ---------- estudio: STANCE en 3D, como el arranque de una película ---------- */
-const est=$('inicio');
+/* ---------- portada: STANCE y abajo se escribe "Estética vehicular" ---------- */
+{const f=$('firma'),txt=f.textContent;
+ if(!quieto){f.textContent='';f.classList.add('escribiendo');let i=0;
+  const sig=()=>{if(i<txt.length){f.textContent=txt.slice(0,++i);setTimeout(sig,txt[i-1]===' '?170:70+Math.random()*90);}else setTimeout(()=>f.classList.remove('escribiendo'),1400);};
+  setTimeout(sig,700);}}
 const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
 const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const tres=cargar(T3+'build/three.min.js');
-/* contornos de S-T-A-N-C-E en Chakra Petch Bold (la letra de los títulos), sacados con fontTools */
-const FUENTE={"glyphs":{"S":{"ha":637,"o":"m 50 108 l 50 208 l 184 208 l 184 149 l 217 116 l 424 116 l 458 150 l 458 266 l 425 299 l 160 299 l 52 407 l 52 592 l 160 700 l 476 700 l 584 592 l 584 491 l 450 491 l 450 551 l 417 584 l 219 584 l 186 551 l 186 448 l 219 415 l 484 415 l 592 307 l 592 110 l 482 0 l 158 0"},"T":{"ha":584,"o":"m 224 585 l 15 585 l 15 700 l 569 700 l 569 585 l 360 585 l 360 0 l 224 0"},"A":{"ha":646,"o":"m 261 700 l 385 700 l 641 0 l 503 0 l 446 155 l 200 155 l 143 0 l 5 0 m 416 267 l 323 533 l 321 533 l 231 267"},"N":{"ha":697,"o":"m 65 700 l 187 700 l 499 225 l 501 225 l 501 700 l 632 700 l 632 0 l 510 0 l 198 474 l 196 474 l 196 0 l 65 0"},"C":{"ha":655,"o":"m 55 115 l 55 585 l 170 700 l 512 700 l 625 587 l 625 480 l 489 480 l 489 537 l 442 584 l 242 584 l 191 533 l 191 167 l 242 116 l 442 116 l 489 163 l 489 220 l 625 220 l 625 113 l 512 0 l 170 0"},"E":{"ha":606,"o":"m 65 700 l 571 700 l 571 585 l 201 585 l 201 408 l 542 408 l 542 295 l 201 295 l 201 115 l 571 115 l 571 0 l 65 0"}},"resolution":1000,"familyName":"ChakraPetch","ascender":992,"descender":-308,"underlinePosition":-100,"underlineThickness":50,"boundingBox":{"xMin":0,"yMin":-308,"xMax":1000,"yMax":992}};
-const iniciarCine=async()=>{
- try{
-  await tres;await Promise.all(['examples/js/loaders/FontLoader.js','examples/js/environments/RoomEnvironment.js'].map(f=>cargar(T3+f)));
-  const T=window.THREE,cv=$('cine');
-  const ren=new T.WebGLRenderer({canvas:cv,antialias:true});
-  ren.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.5),2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
-  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.setClearColor(0x030303,1);
-  const sc=new T.Scene();sc.fog=new T.Fog(0x030303,8,19);
-
-  /* lo que se refleja en las letras: el techo de hexágonos del taller */
-  const techo=new T.RoomEnvironment();
-  const hexG=new T.RingGeometry(.5,.62,6),hexM=new T.MeshBasicMaterial({side:T.DoubleSide});hexM.color.setScalar(2.4);
-  for(let i=-5;i<=5;i++)for(let j=-4;j<=4;j++){const h=new T.Mesh(hexG,hexM);h.rotation.x=Math.PI/2;h.position.set(i*1.25+(j%2?.62:0),5,j*1.08);techo.add(h);}
-  for(let i=-3;i<=3;i++)for(let j=0;j<3;j++){const h=new T.Mesh(hexG,hexM);h.position.set(i*1.25+(j%2?.62:0),1.2+j*1.08,7);techo.add(h);}
-  const pm=new T.PMREMGenerator(ren);sc.environment=pm.fromScene(techo,.04).texture;pm.dispose();
-
-  /* las letras: bloques con profundidad y terminación de auto recién encerado */
-  const f=new T.Font(FUENTE),TAM=1.45,HUECO=.11;
-  /* una superficie apenas irregular, para que no parezca hecha por un programa */
-  const rc=document.createElement('canvas');rc.width=rc.height=256;const r2=rc.getContext('2d');const im=r2.createImageData(256,256);
-  for(let i=0;i<im.data.length;i+=4){const v=118+Math.random()*20;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}r2.putImageData(im,0,0);r2.filter='blur(1.2px)';r2.drawImage(rc,0,0);
-  const rug=new T.CanvasTexture(rc);rug.wrapS=rug.wrapT=T.RepeatWrapping;rug.repeat.set(2.5,2.5);
-  const cara=new T.MeshPhysicalMaterial({color:0xdcdad5,roughness:.4,roughnessMap:rug,bumpMap:rug,bumpScale:.0025,clearcoat:.55,clearcoatRoughness:.2,envMapIntensity:.16});
-  const lado=cara;
-  const letras=new T.Group();let x=0;
-  for(const ch of 'STANCE'){
-   const g=new T.ExtrudeGeometry(f.generateShapes(ch,TAM),{depth:.55,curveSegments:4,bevelEnabled:true,bevelThickness:.045,bevelSize:.028,bevelSegments:5});
-   const m=new T.Mesh(g,[cara,lado]);m.position.x=x;m.castShadow=m.receiveShadow=true;letras.add(m);
-   x+=FUENTE.glyphs[ch].ha/FUENTE.resolution*TAM+HUECO;}
-  const ancho=x-HUECO;letras.position.set(-ancho/2,.028,-.275);sc.add(letras);
-  /* sombra de apoyo: oscurece el piso justo donde tocan las letras */
-  const sc2=document.createElement('canvas');sc2.width=512;sc2.height=128;const s2=sc2.getContext('2d');s2.filter='blur(14px)';s2.fillStyle='rgba(0,0,0,.95)';s2.fillRect(36,40,440,48);
-  const apoyo=new T.Mesh(new T.PlaneGeometry(ancho+.9,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc2),transparent:true,depthWrite:false,opacity:.85}));
-  apoyo.rotation.x=-Math.PI/2;apoyo.position.set(0,.009,0);apoyo.renderOrder=2;sc.add(apoyo);
-
-  /* piso liso y oscuro, con una nube de luz blanca tenue debajo de la palabra */
-  const piso=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:0x060607,roughness:.95,envMapIntensity:.02}));
-  piso.rotation.x=-Math.PI/2;piso.receiveShadow=true;sc.add(piso);
-  const nc=document.createElement('canvas');nc.width=512;nc.height=256;const n2=nc.getContext('2d');n2.filter='blur(18px)';
-  for(let i=0;i<46;i++){const r=Math.sqrt(Math.random()),a=Math.random()*Math.PI*2,x=256+Math.cos(a)*r*170,y=128+Math.sin(a)*r*70,rad=30+Math.random()*60;
-   const g=n2.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(255,255,255,${(.10+Math.random()*.12)*(1-r*.6)})`);g.addColorStop(1,'rgba(255,255,255,0)');n2.fillStyle=g;n2.fillRect(x-rad,y-rad,rad*2,rad*2);}
-  const nubeM=new T.MeshBasicMaterial({map:new T.CanvasTexture(nc),transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
-  const nube=new T.Mesh(new T.PlaneGeometry(13,6.5),nubeM);nube.rotation.x=-Math.PI/2;nube.position.set(0,.006,.2);sc.add(nube);
-
-  /* luces: sin aparatos. La principal sale de donde está el que mira, como si apuntara con un reflector */
-  const cielo=new T.HemisphereLight(0x9aa0b0,0x000000,0);sc.add(cielo);
-  const reflector=new T.SpotLight(0xfffaf3,0,40,.27,1,1);reflector.castShadow=true;reflector.shadow.mapSize.set(1024,1024);reflector.shadow.radius=6;reflector.shadow.bias=-.0005;reflector.shadow.camera.near=2;
-  sc.add(reflector,reflector.target);
-  const contra=new T.SpotLight(0xffffff,0,26,.5,1,1);contra.position.set(0,5.5,-6.5);contra.target.position.set(0,.6,0);sc.add(contra,contra.target);
-
-  /* un halo de luz en el aire y polvo flotando */
-  const gc=document.createElement('canvas');gc.width=gc.height=128;const g2=gc.getContext('2d');const gr=g2.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=gr;g2.fillRect(0,0,128,128);
-  const suave=new T.CanvasTexture(gc);
-  const halo=new T.Sprite(new T.SpriteMaterial({map:suave,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,fog:false}));halo.scale.set(15,7,1);halo.position.set(0,2.5,-3.2);sc.add(halo);
-  const N=quieto?0:260,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*8;pp[i*3+1]=Math.random()*4.2;pp[i*3+2]=(Math.random()-.5)*5;}
-  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
-  const polvoM=new T.PointsMaterial({map:suave,size:.035,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
-  const polvo=new T.Points(pg,polvoM);sc.add(polvo);
-
-  /* cámara: apenas en diagonal hacia abajo */
-  const cam=new T.PerspectiveCamera(30,1,.1,60),mira=new T.Vector3(0,.55,0);
-  let dist=10;const AZ=0,EL=.2;
-  const medir=()=>{const w=est.clientWidth,h=est.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?40:30;cam.updateProjectionMatrix();
-   const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);dist=Math.max(8.5,(ancho*(w<700?1.03:1.45)/2)/Math.tan(hf/2)+.8);sc.fog.near=dist-2;sc.fog.far=dist+10;reflector.shadow.camera.far=dist+14;reflector.shadow.camera.updateProjectionMatrix();};
-  const ubicar=(d,az,el,ax=0,ay=0)=>{cam.position.set(Math.sin(az)*Math.cos(el)*d,.55+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(mira);
-   reflector.position.set(cam.position.x,cam.position.y+1.3,cam.position.z-.5);reflector.target.position.set(ax,.55+ay,0);};
-  medir();
-
-  /* el arranque: las luces suben de a una y la cámara se acerca despacio */
-  const FIN={cielo:.16,reflector:1.9,contra:1.3,nube:.55,halo:.08,polvo:.4};
-  const tramo=(t,a,d)=>{const k=Math.min(1,Math.max(0,(t-a)/d));return k*k*(3-2*k);};
-  const luces=t=>{cielo.intensity=FIN.cielo*tramo(t,.2,2);reflector.intensity=FIN.reflector*tramo(t,.5,1.8);contra.intensity=FIN.contra*tramo(t,1.4,1.4);
-   nubeM.opacity=FIN.nube*tramo(t,.9,2.2);
-   halo.material.opacity=FIN.halo*tramo(t,1,2.5);polvoM.opacity=FIN.polvo*tramo(t,1.5,2);};
-  let mx=0,my=0,sx=0,sy=0;
-  est.addEventListener('pointermove',e=>{const r=est.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
-  est.addEventListener('pointerleave',()=>{mx=my=0;});
-  const sub=$('subCine'),pSub=new T.Vector3();
-  const ubicarSub=()=>{pSub.set(0,0,.6).project(cam);sub.style.transform=`translate(${((pSub.x+1)/2*est.clientWidth).toFixed(1)}px,${((1-pSub.y)/2*est.clientHeight+14).toFixed(1)}px) translateX(-50%) skewX(-12deg)`;};
-  let visto=false;try{visto=sessionStorage.getItem('stance-intro')==='1';sessionStorage.setItem('stance-intro','1');}catch(e){}
-  const T0=visto?3.6:0; /* si ya la viste en esta visita, la intro arranca casi terminada */
-  const reloj=new T.Clock();let visible=true,corre=false;
-  /* al bajar, las letras se van para arriba una por una */
-  let sp=0;const LS=[...letras.children];
-  const cuadro=()=>{const t=reloj.getElapsedTime()+T0;if(t>.9&&!est.classList.contains('luz'))est.classList.add('luz');
-   luces(t);
-   const pr=Math.min(1,Math.max(0,-est.getBoundingClientRect().top/est.clientHeight));sp+=(pr-sp)*.18;
-   LS.forEach((l,i)=>{const e=tramo(sp,.03+i*.055,.5);l.position.y=e*e*5.5;l.rotation.x=-e*.35;});apoyo.material.opacity=.85*(1-tramo(sp,.02,.3));
-   sub.style.opacity=(tramo(t,3,1.4)*(1-tramo(sp,0,.25))).toFixed(3);const k=tramo(t,0,5);
-   sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
-   ubicar(dist*(1.32-.32*k),AZ+Math.sin(t*.12)*.015+sx*.05,EL+.07*(1-k)+sy*.03,sx*2.2,-sy*.8);
-   const pa=pg.attributes.position.array;for(let i=0;i<N;i++){pa[i*3+1]+=.0016+Math.sin(t+i)*.0006;pa[i*3]+=Math.cos(t*.3+i)*.0006;if(pa[i*3+1]>4.2)pa[i*3+1]=0;}pg.attributes.position.needsUpdate=true;
-   ubicarSub();ren.render(sc,cam);};
-  const bucle=()=>{if(!visible){corre=false;return;}cuadro();requestAnimationFrame(bucle);};
-  if(quieto){luces(99);ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);est.classList.add('luz');}
-  else{new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!corre){corre=true;requestAnimationFrame(bucle);}}).observe(est);}
-  new ResizeObserver(()=>{medir();if(quieto){ubicar(dist,AZ,EL);ubicarSub();ren.render(sc,cam);}}).observe(est);
-  requestAnimationFrame(()=>est.classList.add('encendido'));
- }catch(err){est.classList.add('sin3d');}
-};
-iniciarCine();
 
 /* ---------- catálogo real de Stance ---------- */
 const P=['Lavado premium'];
@@ -635,7 +528,7 @@ const RENDER=[
   <label class="campo"><span>¿Algo que tengamos que saber? (opcional)</span><textarea name="coment" id="w-coment" maxlength="300" placeholder="Ej: tiene un rayón en la puerta del acompañante">${esc(E.coment)}</textarea></label>`,
  ()=>`<h3>Revisá tu pedido</h3><p class="sub">Si algo está mal, tocá “Cambiar”. Cuando esté todo bien, enviá.</p>
   <dl class="resumen">${[['Servicio',E.serv+(E.extra?' · '+E.extra:''),0],['Vehículo',vehiculo(),1],['Horario',franjaTxt[E.franja]||'',2],['Nombre',E.nombre.trim(),3]].concat(E.coment.trim()?[['Comentario',E.coment.trim(),3]]:[]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-ir="${r[2]}">Cambiar</button></div>`).join('')}</dl>
-  <p class="campo" style="margin:0 0 8px"><span style="font:600 13px/1.2 'Barlow Semi Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Así le llega a Stance</span></p>
+  <p class="campo" style="margin:0 0 8px"><span style="font:600 semi-condensed 13px/1.2 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Así le llega a Stance</span></p>
   <div class="msg">${esc(mensaje())}</div>
   <div id="listo"></div>`];
 
@@ -696,7 +589,7 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 if(!quieto&&window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  if(window.Lenis){const lenis=new Lenis({wheelMultiplier:.8});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
- gsap.to('#cineW',{opacity:.15,ease:'none',scrollTrigger:{trigger:'#inicio',start:'30% top',end:'bottom top',scrub:.5}});
+ gsap.to('.portada-in',{opacity:0,y:-60,ease:'none',scrollTrigger:{trigger:'#inicio',start:'top top',end:'bottom top',scrub:.5}});
  if(grande){
   const tw=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#servicios',start:'top 60px',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.5,invalidateOnRefresh:true}});
   stRail=tw.scrollTrigger;modoPin=true;
