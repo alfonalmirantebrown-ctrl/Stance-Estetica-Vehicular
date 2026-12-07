@@ -138,14 +138,15 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 /* trabajos: el caminito */
 .piso-borde{border-block:6px solid var(--rojo);background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/64px 64px}
 .caja-negra{background:#000;display:inline-block;padding:20px 24px 24px}
-.camino{position:relative;margin-top:32px;background:rgba(0,0,0,.82);border:1px solid #000}
-.camino svg{display:block;width:100%;height:auto}
-.camino{overflow:hidden}
-.collage{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
-.foto{position:absolute;aspect-ratio:4/3;opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.86);transition:opacity 1.9s ease-in,transform 1.9s ease-in;box-shadow:0 14px 28px rgba(0,0,0,.65)}
-.foto.on{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1);transition:opacity .28s ease-out,transform .5s cubic-bezier(.2,1.5,.4,1)}
-.foto img{display:block;width:100%;height:100%;object-fit:cover}
-.foto::after{content:"";position:absolute;top:-6px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6a5f,var(--rojo) 55%,#8c0b0d);box-shadow:0 3px 4px rgba(0,0,0,.6)}
+.viaje{position:relative;height:260vh;background:#050505}
+.viaje-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+.viaje h2{position:absolute;left:var(--gut);top:clamp(80px,12vh,120px);z-index:30;margin:0}
+.viaje ul{position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d}
+.viaje li{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+.viaje li img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.viaje.quieto{height:auto}.viaje.quieto .viaje-fijo{position:static;height:auto;perspective:none;padding:140px var(--gut) 60px}
+.viaje.quieto ul{position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;transform:none}
+.viaje.quieto li{position:static;opacity:1;width:auto!important;transform:none!important}
 
 /* preguntas */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px}
@@ -266,14 +267,10 @@ footer img{height:56px;width:auto}
   </div>
 </section>
 
-<section class="band piso-borde" id="trabajos">
-  <div class="wrap">
-    <div class="caja-negra"><h2 class="disp">Salidos del taller.</h2></div>
-    <div class="camino" id="camino">
-      <svg id="caminoSvg" aria-hidden="true"></svg>
-      <ul class="collage" id="collage" aria-label="Trabajos de Stance"></ul>
-    </div>
-    <p class="nota" style="background:#000;display:inline-block;padding:6px 10px" id="caminoNota">Pasá el mouse por el camino: van apareciendo los autos que salieron del taller.</p>
+<section class="viaje" id="trabajos">
+  <div class="viaje-fijo">
+    <h2 class="disp">Salidos del taller.</h2>
+    <ul id="viajeFotos" aria-label="Trabajos de Stance"></ul>
   </div>
 </section>
 
@@ -559,36 +556,28 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();inic
 
 /* ---------- trabajos: caminito en S espejada ---------- */
 const TR=[['15','VW Amarok'],['01','Porsche Cayenne'],['08','Toyota Corolla'],['03','Yamaha FZ'],['14','Peugeot 208'],['10','Honda HR-V'],['12','Fiat 128'],['17','Fiat Cronos'],['02','Moto de agua'],['19','Audi A5 Sportback'],['07','Toyota Hilux'],['18','BMW Serie 3'],['09','VW Passat CC'],['16','Ford Territory'],['05','Ford Focus'],['06','Peugeot 208'],['11','Fiat Toro'],['04','Fiat Argo'],['13','Chevrolet Corsa']];
-const svgC=$('caminoSvg'),cam0=$('camino'),col=$('collage');
-const armarCamino=()=>{
- const vert=!grande;
- let W,H,d;
- if(!vert){W=1200;H=760;d='M70 130H960C1140 130 1140 380 960 380H240C60 380 60 630 240 630H1130';}
- else{W=400;H=TR.length*96+80;let y=50;d=`M40 ${y}`;let der=true;while(y<H-120){const y2=y+190;d+=der?`H300C380 ${y} 380 ${y2} 300 ${y2}`:`H100C20 ${y} 20 ${y2} 100 ${y2}`;y=y2;der=!der;}d+=der?'H360':'H40';H=y+60;}
- svgC.setAttribute('viewBox',`0 0 ${W} ${H}`);
- svgC.innerHTML=`<path d="${d}" fill="none" stroke="#1d1d20" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2e2e33" stroke-width="40" stroke-linecap="round"/><path id="ruta" d="${d}" fill="none" stroke="#f4f3f0" stroke-opacity=".55" stroke-width="2" stroke-dasharray="14 12"/>`;
- const ruta=$('ruta'),Lt=ruta.getTotalLength(),n=TR.length;
- /* collage: cada foto sobre su punto del camino, corrida y torcida al azar (semilla fija) */
- let sem=11;const az=()=>{sem=(sem*9301+49297)%233280;return sem/233280;};
- const fw=vert?230:215,fh=fw*.75,jx=vert?70:50,jy=vert?30:55;
- const pts=TR.map((t,i)=>{const p=ruta.getPointAtLength(Lt*(.025+.95*i/(n-1)));
-  const x=Math.min(W-fw/2,Math.max(fw/2,p.x+(az()-.5)*2*jx)),y=Math.min(H-fh/2-6,Math.max(fh/2+8,p.y+(az()-.5)*2*jy));return{px:p.x,py:p.y,x,y,r:(az()-.5)*22};});
- col.innerHTML=pts.map((p,i)=>`<li class="foto" style="left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%;width:${(fw/W*100).toFixed(2)}%;--r:${p.r.toFixed(1)}deg;z-index:${1+(i*7)%TR.length}"><img src="img/trabajos/${TR[i][0]}.webp" alt="${esc(TR[i][1])} en el taller de Stance" loading="lazy"></li>`).join('');
- return{pts,W,H,vert};
-};
-const C=armarCamino();const fotos=[...col.children];
-if(quieto)fotos.forEach(f=>f.classList.add('on'));
-else if(!C.vert){
- /* computadora: la foto aparece cuando el cursor pasa cerca y se desvanece sola cuando se aleja */
- cam0.addEventListener('pointermove',e=>{const r=svgC.getBoundingClientRect(),k=C.W/r.width;const x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
-  C.pts.forEach((p,i)=>fotos[i].classList.toggle('on',Math.min((p.px-x)**2+(p.py-y)**2,(p.x-x)**2+(p.y-y)**2)<120*120));});
- cam0.addEventListener('pointerleave',()=>fotos.forEach(f=>f.classList.remove('on')));
-}else{
- /* celular: aparecen a medida que pasan por el medio de la pantalla y se desvanecen al seguir bajando */
- $('caminoNota').textContent='Bajá por el camino: van apareciendo los autos que salieron del taller.';
- const ver=()=>{const r=svgC.getBoundingClientRect(),k=r.width/C.W,c=innerHeight*.5,b=innerHeight*.2;C.pts.forEach((p,i)=>fotos[i].classList.toggle('on',Math.abs(r.top+p.y*k-c)<b));};
- addEventListener('scroll',ver,{passive:true});ver();
-}
+/* la cámara avanza de frente entre las fotos (perspectiva CSS), subiendo y bajando despacio; el scroll solo marca cuánto avanzó */
+{const sec=$('trabajos'),ul=$('viajeFotos'),n=TR.length;
+ ul.innerHTML=TR.map(t=>`<li><img src="img/trabajos/${t[0]}.webp" alt="${esc(t[1])} en el taller de Stance" loading="lazy"></li>`).join('');
+ const lis=[...ul.children];
+ if(quieto)sec.classList.add('quieto');
+ else{
+  let sem=5;const az=()=>{sem=(sem*9301+49297)%233280;return sem/233280;};
+  const P=lis.map((li,i)=>({z:i*420,lado:i%2?1:-1,ax:.25+az()*.6,ay:(az()-.5)*.8,w:.7+az()*.6}));
+  let W=0,H=0;const medir=()=>{W=innerWidth;H=innerHeight;const base=W<700?W*.78:Math.min(620,W*.4);P.forEach((p,i)=>{lis[i].style.width=(base*p.w).toFixed(0)+'px';lis[i].style.marginLeft=lis[i].style.marginTop='0';});};
+  medir();addEventListener('resize',medir);
+  const fin=(n-1)*420-500;let camZ=-500,obj=-500,visible=false,t0=performance.now();
+  const leer=()=>{const r=sec.getBoundingClientRect(),tot=r.height-H;const k=Math.min(1,Math.max(0,-r.top/tot));obj=-500+k*(fin+500);};
+  const cuadro=now=>{if(!visible)return;requestAnimationFrame(cuadro);leer();camZ+=(obj-camZ)*.07;
+   const t=(now-t0)/1000,by=Math.sin(t*.45)*H*.05+Math.sin(camZ/900)*H*.06,bx=Math.sin(t*.27)*W*.02;
+   lis.forEach((li,i)=>{const p=P[i],d=p.z-camZ;
+    if(d<-50||d>2600){li.style.opacity='0';return;}
+    const x=p.lado*p.ax*W*(W<700?.3:.36)-bx,y=p.ay*H*.5-by;
+    const op=Math.min(1,(2600-d)/1100)*Math.min(1,Math.max(0,(d+50)/350));
+    li.style.opacity=op.toFixed(3);li.style.zIndex=String(4000-Math.round(d));
+    li.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-d).toFixed(1)}px) translate(-50%,-50%)`;});};
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)requestAnimationFrame(cuadro);}).observe(sec);
+ }}
 
 /* ---------- preguntas frecuentes (a confirmar con Stance) ---------- */
 const FAQ=[
