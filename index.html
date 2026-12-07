@@ -138,10 +138,10 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 /* trabajos: el caminito */
 .piso-borde{border-block:6px solid var(--rojo);background:conic-gradient(var(--c2) 25%,var(--c1) 0 50%,var(--c2) 0 75%,var(--c1) 0) 0 0/64px 64px}
 .caja-negra{background:#000;display:inline-block;padding:20px 24px 24px}
-.viaje{position:relative;height:260vh;background:#050505}
+.viaje{position:relative;height:340vh;background:#050505}
 .viaje-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
-.viaje h2{position:absolute;left:var(--gut);top:clamp(80px,12vh,120px);z-index:30;margin:0}
-.viaje ul{position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d}
+.viaje h2{position:absolute;left:var(--gut);top:clamp(80px,12vh,120px);z-index:30;margin:0;transform:translateZ(0);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.viaje ul{position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d;z-index:1}
 .viaje li{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
 .viaje li img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .viaje.quieto{height:auto}.viaje.quieto .viaje-fijo{position:static;height:auto;perspective:none;padding:140px var(--gut) 60px}
@@ -563,19 +563,18 @@ const TR=[['15','VW Amarok'],['01','Porsche Cayenne'],['08','Toyota Corolla'],['
  if(quieto)sec.classList.add('quieto');
  else{
   let sem=5;const az=()=>{sem=(sem*9301+49297)%233280;return sem/233280;};
-  const P=lis.map((li,i)=>({z:i*420,lado:i%2?1:-1,ax:.25+az()*.6,ay:(az()-.5)*.8,w:.7+az()*.6}));
-  let W=0,H=0;const medir=()=>{W=innerWidth;H=innerHeight;const base=W<700?W*.78:Math.min(620,W*.4);P.forEach((p,i)=>{lis[i].style.width=(base*p.w).toFixed(0)+'px';lis[i].style.marginLeft=lis[i].style.marginTop='0';});};
+  /* línea de tiempo: cada foto un poco más a la derecha que la anterior, a distinta altura y distancia (profundidad) */
+  const P=lis.map((li,i)=>({u:i+(az()-.5)*.5,ay:(az()-.5)*1.25,z:-650+az()*850,w:.65+az()*.7}));
+  let W=0,H=0,paso=0;const medir=()=>{W=innerWidth;H=innerHeight;paso=W<700?W*.62:Math.max(300,W*.3);const base=W<700?W*.7:Math.min(560,W*.33);P.forEach((p,i)=>{lis[i].style.width=(base*p.w).toFixed(0)+'px';});};
   medir();addEventListener('resize',medir);
-  const fin=(n-1)*420-500;let camZ=-500,obj=-500,visible=false,t0=performance.now();
-  const leer=()=>{const r=sec.getBoundingClientRect(),tot=r.height-H;const k=Math.min(1,Math.max(0,-r.top/tot));obj=-500+k*(fin+500);};
-  const cuadro=now=>{if(!visible)return;requestAnimationFrame(cuadro);leer();camZ+=(obj-camZ)*.07;
-   const t=(now-t0)/1000,by=Math.sin(t*.45)*H*.05+Math.sin(camZ/900)*H*.06,bx=Math.sin(t*.27)*W*.02;
-   lis.forEach((li,i)=>{const p=P[i],d=p.z-camZ;
-    if(d<-50||d>2600){li.style.opacity='0';return;}
-    const x=p.lado*p.ax*W*(W<700?.3:.36)-bx,y=p.ay*H*.5-by;
-    const op=Math.min(1,(2600-d)/1100)*Math.min(1,Math.max(0,(d+50)/350));
-    li.style.opacity=op.toFixed(3);li.style.zIndex=String(4000-Math.round(d));
-    li.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-d).toFixed(1)}px) translate(-50%,-50%)`;});};
+  const ini=-.9,fin=n-.1;let cam=ini,obj=ini,visible=false,t0=performance.now();
+  const leer=()=>{const r=sec.getBoundingClientRect(),tot=r.height-H;const k=Math.min(1,Math.max(0,-r.top/tot));obj=ini+k*(fin-ini);};
+  const cuadro=now=>{if(!visible)return;requestAnimationFrame(cuadro);leer();cam+=(obj-cam)*.045;
+   const t=(now-t0)/1000,by=Math.sin(t*.4)*H*.045+Math.sin(cam*.9)*H*.05,bz=Math.sin(t*.3)*60;
+   lis.forEach((li,i)=>{const p=P[i],z=p.z+bz,f=900/(900-z),x=(p.u-cam)*paso,sx=x*f;
+    if(Math.abs(sx)>W*.85){li.style.opacity='0';return;}
+    li.style.opacity=Math.min(1,(W*.85-Math.abs(sx))/(W*.25)).toFixed(3);li.style.zIndex=String(1000+Math.round(z));
+    li.style.transform=`translate3d(${x.toFixed(1)}px,${(p.ay*H*.5/f-by).toFixed(1)}px,${z.toFixed(1)}px) translate(-50%,-50%)`;});};
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)requestAnimationFrame(cuadro);}).observe(sec);
  }}
 
