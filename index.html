@@ -567,15 +567,17 @@ const TR=[['15','VW Amarok'],['01','Porsche Cayenne'],['08','Toyota Corolla'],['
   const P=lis.map((li,i)=>({u:i+(az()-.5)*.25,ay:(az()-.5)*1.2,z:-600+az()*680,w:.7+az()*.5}));
   let W=0,H=0,paso=0;const medir=()=>{W=innerWidth;H=innerHeight;paso=W<700?W*.66:Math.max(320,W*.34);const base=W<700?W*.56:Math.min(420,W*.25);P.forEach((p,i)=>{lis[i].style.width=(base*p.w).toFixed(0)+'px';});};
   medir();addEventListener('resize',medir);
-  const ini=-.9,fin=n-.1;let cam=ini,obj=ini,visible=false,t0=performance.now();
+  const ini=-.9,fin=n-.1;let cam=ini,obj=ini,vel=0,antes=0,visible=false,t0=performance.now();
   const leer=()=>{const r=sec.getBoundingClientRect(),tot=r.height-H;const k=Math.min(1,Math.max(0,-r.top/tot));obj=ini+k*(fin-ini);};
-  const cuadro=now=>{if(!visible)return;requestAnimationFrame(cuadro);leer();cam+=(obj-cam)*.035;
-   const t=(now-t0)/1000,by=Math.sin(t*.4)*H*.045+Math.sin(cam*.9)*H*.05,bz=Math.sin(t*.3)*60;
+  /* resorte amortiguado: arranca y frena de a poco, igual en cualquier pantalla (no depende de los cuadros por segundo) */
+  const cuadro=now=>{if(!visible)return;requestAnimationFrame(cuadro);leer();const dt=Math.min(.05,antes?(now-antes)/1000:.016);antes=now;
+   const w=1.6;vel+=(w*w*(obj-cam)-2*w*vel)*dt;cam+=vel*dt;
+   const t=(now-t0)/1000,by=Math.sin(t*.22)*H*.04+Math.sin(cam*.55)*H*.045,bz=Math.sin(t*.17)*50;
    lis.forEach((li,i)=>{const p=P[i],z=p.z+bz,f=900/(900-z),x=(p.u-cam)*paso,sx=x*f;
     if(Math.abs(sx)>W*.85){li.style.opacity='0';return;}
     li.style.opacity=Math.min(1,(W*.85-Math.abs(sx))/(W*.25)).toFixed(3);li.style.zIndex=String(1000+Math.round(z));
     li.style.transform=`translate3d(${x.toFixed(1)}px,${(p.ay*H*.5/f-by).toFixed(1)}px,${z.toFixed(1)}px) translate(-50%,-50%)`;});};
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)requestAnimationFrame(cuadro);}).observe(sec);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;antes=0;if(visible)requestAnimationFrame(cuadro);}).observe(sec);
  }}
 
 /* ---------- preguntas frecuentes (a confirmar con Stance) ---------- */
