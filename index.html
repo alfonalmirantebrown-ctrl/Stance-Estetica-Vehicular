@@ -623,7 +623,7 @@ const FAQ=[
 $('faq').innerHTML=FAQ.map((f,i)=>`<details${i===0?' open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 
 /* ---------- turnos: asistente a prueba de errores ---------- */
-const PASOS=['Servicio','Vehículo','Día','Tus datos','Revisar'];
+const PASOS=['Servicio','Vehículo','Horario','Tus datos','Revisar'];
 const TIPOS=[['auto','Auto','M4 20h36M8 20l4-8h16l6 8M10 26a3 3 0 100-.1M34 26a3 3 0 100-.1'],['suv','SUV o camioneta','M3 21h38M5 21l2-9h22l8 9M11 26a3 3 0 100-.1M33 26a3 3 0 100-.1M29 12v9'],['moto','Moto','M10 22a5 5 0 100-.1M34 22a5 5 0 100-.1M10 22l8-9h8l8 9M24 13l-2-4h-5'],['agua','Moto de agua','M4 20q20 6 36-6M8 18l6-6h10l6 5M2 24q6 3 12 0t12 0 12 0']];
 const MARCAS={
  auto:['Audi','BMW','BYD','Chery','Chevrolet','Citroën','DS','Fiat','Ford','Honda','Hyundai','Jeep','Kia','Mercedes-Benz','Mitsubishi','Nissan','Peugeot','Porsche','RAM','Renault','Subaru','Suzuki','Toyota','Volkswagen','Volvo'],
@@ -632,19 +632,15 @@ const MARCAS={
 MARCAS.suv=MARCAS.auto;
 const EJ={auto:'Ej: Corolla, 208, Cronos',suv:'Ej: Hilux, Amarok, Territory',moto:'Ej: FZ 25, Tornado, XR 150',agua:'Ej: Spark, GTI 130'};
 const EXTRAS={'Aplicación de PPF':{t:'¿Qué kit?',o:['Kit seguridad','Kit frontal','Kit completo','No sé, quiero que me asesoren']},'Polarizado SolarPro':{t:'¿Qué tono?',o:['30 % · claro','15 % · intermedio','5 % · presidencial','Lo decido en el taller']},'Polarizado Nano Carbon':{t:'¿Qué tono?',o:['30 % · claro','15 % · intermedio','5 % · presidencial','Lo decido en el taller']}};
-const VACIO={cat:'',serv:'',extra:'',tipo:'',marca:'',marcaOtra:'',modelo:'',anio:'',fecha:'',franja:'',nombre:'',coment:''};
+const VACIO={cat:'',serv:'',extra:'',tipo:'',marca:'',marcaOtra:'',modelo:'',anio:'',franja:'',nombre:'',coment:''};
 let E={...VACIO},paso=0,errores={};
 try{const g=JSON.parse(localStorage.getItem('stance-turno')||'null');if(g&&typeof g==='object')E={...VACIO,...g};}catch(e){}
 const guardar=()=>{try{localStorage.setItem('stance-turno',JSON.stringify(E));}catch(e){}};
 const esMoto=()=>E.serv==='Motos';
-const dias=(()=>{const out=[],hoy=new Date();for(let i=1;out.length<12&&i<30;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i);if(d.getDay()!==0)out.push(d);}return out;})();
-const fDia=d=>d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fechaSel=()=>dias.find(d=>iso(d)===E.fecha);
 const marcaFinal=()=>E.marca==='Otra'?E.marcaOtra.trim():E.marca;
 const vehiculo=()=>{const t=TIPOS.find(x=>x[0]===E.tipo);return [t?t[1]:'',[marcaFinal(),E.modelo.trim(),E.anio&&E.anio!=='No sé'?E.anio:''].filter(Boolean).join(' ')].filter(Boolean).join(' · ');};
 const franjaTxt={manana:'a la mañana (9 a 13 h)',tarde:'a la tarde (16 a 20 h)'};
-const mensaje=()=>{const f=fechaSel();return ['*Pedido de turno desde la web*','','Servicio: '+E.serv+(E.extra?' ('+E.extra+')':''),'Vehículo: '+vehiculo(),'Preferencia: '+(f?fDia(f):'')+', '+(franjaTxt[E.franja]||''),'Nombre: '+E.nombre.trim()].concat(E.coment.trim()?['Comentario: '+E.coment.trim()]:[]).join('\n');};
+const mensaje=()=>['*Pedido de turno desde la web*','','Servicio: '+E.serv+(E.extra?' ('+E.extra+')':''),'Vehículo: '+vehiculo(),'Horario: '+(franjaTxt[E.franja]||''),'Nombre: '+E.nombre.trim()].concat(E.coment.trim()?['Comentario: '+E.coment.trim()]:[]).concat(['','¿Qué día puedo dejar el vehículo?']).join('\n');
 
 const opcion=(name,val,tit,sub,checked,extra='')=>`<label class="opcion"><input type="radio" name="${name}" value="${esc(val)}"${checked?' checked':''}${extra}>${sub&&sub.startsWith('<svg')?sub:''}<b>${esc(tit)}</b>${sub&&!sub.startsWith('<svg')?`<small>${esc(sub)}</small>`:''}</label>`;
 const err=k=>errores[k]?`<span class="error" id="err-${k}">${esc(errores[k])}</span>`:'';
@@ -661,15 +657,13 @@ const RENDER=[
   <label class="campo"><span>Año (opcional)</span><select name="anio" id="w-anio"><option value="">Elegí el año</option><option${E.anio==='No sé'?' selected':''}>No sé</option>${Array.from({length:2027-1960},(_,i)=>2026-i).map(a=>`<option${String(a)===E.anio?' selected':''}>${a}</option>`).join('')}</select></label></div>
   ${E.marca==='Otra'?`<label class="campo${errores.marcaOtra?' mal':''}"><span>¿Qué marca?</span><input name="marcaOtra" id="w-marcaOtra" value="${esc(E.marcaOtra)}" autocomplete="off" maxlength="30">${err('marcaOtra')}</label>`:''}
   <label class="campo${errores.modelo?' mal':''}"><span>Modelo</span><input name="modelo" id="w-modelo" value="${esc(E.modelo)}" placeholder="${EJ[E.tipo]}" autocomplete="off" maxlength="40"><span class="ayuda">Solo el modelo del vehículo. Tu nombre lo pedimos más adelante.</span>${err('modelo')}</label>`:''}`;},
- ()=>{const f=fechaSel(),sab=f&&f.getDay()===6;
-  return `<h3>¿Cuándo te queda bien?</h3><p class="sub">Elegí el día y la franja que preferís. Stance te confirma el turno por WhatsApp.</p>
-  <fieldset class="grupo${errores.fecha?' mal':''}"><legend>Día</legend><div class="opciones" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))">${dias.map(d=>opcion('fecha',iso(d),d.toLocaleDateString('es-AR',{weekday:'long'}),d.toLocaleDateString('es-AR',{day:'numeric',month:'long'}),iso(d)===E.fecha)).join('')}</div>${err('fecha')}</fieldset>
-  <fieldset class="grupo${errores.franja?' mal':''}"><legend>Franja horaria</legend><div class="opciones">${opcion('franja','manana','Mañana','9 a 13 h',E.franja==='manana')}${opcion('franja','tarde','Tarde',sab?'Los sábados no abrimos a la tarde':'16 a 20 h',E.franja==='tarde'&&!sab,sab?' disabled':'')}</div>${err('franja')}</fieldset>`;},
+ ()=>`<h3>¿En qué horario te queda bien?</h3><p class="sub">Elegí la franja que preferís. Stance te responde por WhatsApp qué día podés dejar el vehículo.</p>
+  <fieldset class="grupo${errores.franja?' mal':''}"><legend>Franja horaria</legend><div class="opciones">${opcion('franja','manana','Mañana','9 a 13 h',E.franja==='manana')}${opcion('franja','tarde','Tarde','16 a 20 h · sábados no',E.franja==='tarde')}</div>${err('franja')}</fieldset>`,
  ()=>`<h3>¿Con quién hablamos?</h3><p class="sub">Solo tu nombre: el teléfono nos llega con tu WhatsApp.</p>
   <label class="campo${errores.nombre?' mal':''}"><span>Tu nombre y apellido</span><input name="nombre" id="w-nombre" value="${esc(E.nombre)}" autocomplete="name" placeholder="Ej: Martín Gómez" maxlength="50">${err('nombre')}</label>
   <label class="campo"><span>¿Algo que tengamos que saber? (opcional)</span><textarea name="coment" id="w-coment" maxlength="300" placeholder="Ej: tiene un rayón en la puerta del acompañante">${esc(E.coment)}</textarea></label>`,
  ()=>`<h3>Revisá tu pedido</h3><p class="sub">Si algo está mal, tocá “Cambiar”. Cuando esté todo bien, enviá.</p>
-  <dl class="resumen">${[['Servicio',E.serv+(E.extra?' · '+E.extra:''),0],['Vehículo',vehiculo(),1],['Día',(fechaSel()?fDia(fechaSel()):'')+', '+(franjaTxt[E.franja]||''),2],['Nombre',E.nombre.trim(),3]].concat(E.coment.trim()?[['Comentario',E.coment.trim(),3]]:[]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-ir="${r[2]}">Cambiar</button></div>`).join('')}</dl>
+  <dl class="resumen">${[['Servicio',E.serv+(E.extra?' · '+E.extra:''),0],['Vehículo',vehiculo(),1],['Horario',franjaTxt[E.franja]||'',2],['Nombre',E.nombre.trim(),3]].concat(E.coment.trim()?[['Comentario',E.coment.trim(),3]]:[]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-ir="${r[2]}">Cambiar</button></div>`).join('')}</dl>
   <p class="campo" style="margin:0 0 8px"><span style="font:600 13px/1.2 'Barlow Semi Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Así le llega a Stance</span></p>
   <div class="msg">${esc(mensaje())}</div>
   <div id="listo"></div>`];
@@ -685,12 +679,11 @@ const VALIDAR=[
    else if(/@|^\+?\d[\d\s-]{6,}$/.test(m))e.modelo='Eso parece un mail o un teléfono. Acá va el modelo del vehículo.';
    else if(E.nombre&&m.toLowerCase()===E.nombre.trim().toLowerCase())e.modelo='Eso parece tu nombre. Acá va el modelo del vehículo.';}
   return e;},
- ()=>{const e={};const f=fechaSel();if(!f)e.fecha='Elegí un día.';if(!E.franja)e.franja='Elegí mañana o tarde.';else if(f&&f.getDay()===6&&E.franja==='tarde')e.franja='Los sábados solo abrimos a la mañana.';return e;},
+ ()=>(E.franja?{}:{franja:'Elegí mañana o tarde.'}),
  ()=>{const e={};const n=E.nombre.trim();if(n.replace(/[^a-záéíóúñü]/gi,'').length<2)e.nombre='Escribí tu nombre.';else if([E.modelo.trim().toLowerCase(),marcaFinal().toLowerCase()].includes(n.toLowerCase()))e.nombre='Eso es tu vehículo. Acá va tu nombre.';return e;},
  ()=>({})];
 
 const pintar=(foco)=>{
- if(paso===2&&E.fecha&&!fechaSel())E.fecha='';
  $('progreso').innerHTML=PASOS.map((p,i)=>`<li class="${i<paso?'hecho':i===paso?'ahora':''}"${i<paso?` data-ir="${i}" role="button" tabindex="0"`:''}${i===paso?' aria-current="step"':''}>${i+1}. ${p}</li>`).join('');
  $('pasoWiz').innerHTML=RENDER[paso]();
  $('atras').hidden=paso===0;
@@ -702,7 +695,7 @@ $('wizForm').addEventListener('change',e=>{const t=e.target;if(!t.name)return;E[
  if(t.name==='serv'){E.extra='';if(esMoto()!==['moto','agua'].includes(E.tipo)){E.tipo='';E.marca='';}}
  if(t.name==='tipo'){if(!(MARCAS[E.tipo]||[]).includes(E.marca))E.marca='';}
  delete errores[t.name];guardar();
- if(['cat','serv','tipo','marca','fecha'].includes(t.name))pintar();});
+ if(['cat','serv','tipo','marca'].includes(t.name))pintar();});
 $('wizForm').addEventListener('input',e=>{const t=e.target;if(t.name&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&t.type!=='radio'){E[t.name]=t.value;guardar();}});
 $('wizForm').addEventListener('submit',e=>{e.preventDefault();
  errores=VALIDAR[paso]();
