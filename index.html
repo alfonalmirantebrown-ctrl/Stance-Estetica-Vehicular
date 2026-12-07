@@ -313,7 +313,7 @@ footer img{height:56px;width:auto}
 <footer>
   <nav class="pie-nav" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#preguntas">Preguntas</a><a href="#turno">Turnos</a></nav>
   <div class="caja"><img src="img/brand/logo-stance.png" alt="Stance Estética Vehicular" width="154" height="56"></div>
-  <div class="caja">Boceto de 888 Studio. Horarios y respuestas de ejemplo, a confirmar con Stance.<br>Modelo 3D: «Ferrari 458 Italia» de vicent091036 (Sketchfab).</div>
+  <div class="caja">Boceto de 888 Studio. Horarios y respuestas de ejemplo, a confirmar con Stance.<br>Modelo 3D: «chevrolet onix» de <a href="https://sketchfab.com/uzbek_supra" target="_blank" rel="noopener">uzb_rx7</a> (<a href="https://sketchfab.com/3d-models/chevrolet-onix-bfd798c2695847b28ab681d42abc7056" target="_blank" rel="noopener">Sketchfab</a>), licencia <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</div>
 </footer>
 
 <div class="barra-movil" id="barraMovil" aria-hidden="true">
@@ -499,8 +499,8 @@ $('cinta').innerHTML=[...marcas,...marcas].map(m=>`<span>${m}</span><b>×</b>`).
 
 /* ---------- PPF: kits ---------- */
 const KITS=[
- {id:'seguridad',n:'Seguridad',cubre:'Patentes, zócalos de puerta y baúl, tapa de combustible y bajo manijas',cam:[4.4,1.3,1.2],cajas:[[[-.36,.25,-2.4],[.36,.52,-2.0]],[[-.36,.35,1.95],[.36,.68,2.4]],[[-1.25,.08,-.78],[-.82,.44,.98]],[[.82,.08,-.78],[1.25,.44,.98]],[[-1.25,.68,.02],[-.84,.88,.48]],[[.84,.68,.02],[1.25,.88,.48]],[[.8,.76,.55],[1.25,1.0,.88]]]},
- {id:'frontal',n:'Frontal',cubre:'Paragolpe delantero, capot, guardabarros delanteros y ópticas',cam:[-3.3,1.5,-4.2],cajas:[[[-1.25,.05,-2.45],[1.25,1.03,-.72]]]},
+ {id:'seguridad',n:'Seguridad',cubre:'Patentes, zócalos de puerta y baúl, tapa de combustible y bajo manijas',cam:[4.4,1.5,1.2],cajas:[[[-.34,.28,-2.4],[.34,.52,-2.1]],[[-.3,.4,2.0],[.3,.66,2.4]],[[-1.2,.15,-1.0],[-.8,.45,.9]],[[.8,.15,-1.0],[1.2,.45,.9]],[[-1.2,.92,-.4],[-.82,1.05,.05]],[[.82,.92,-.4],[1.2,1.05,.05]],[[-1.2,.92,.42],[-.82,1.05,.95]],[[.82,.92,.42],[1.2,1.05,.95]],[[.8,.95,1.12],[1.2,1.18,1.45]],[[-.7,.68,1.95],[.7,.8,2.4]]]},
+ {id:'frontal',n:'Frontal',cubre:'Paragolpe delantero, capot, guardabarros delanteros y ópticas',cam:[-3.3,1.7,-4.2],cajas:[[[-1.25,.05,-2.45],[1.25,1.12,-.9]]]},
  {id:'completo',n:'Completo',cubre:'El vehículo completo',cam:[3.8,2.4,-3.9],cajas:[[[-3,-1,-3],[3,3,3]]]}];
 let kit=1;
 const pintarKit=()=>{
@@ -521,8 +521,8 @@ const iniciar3D=async()=>{
   ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
   const esc3=new T.Scene();
   const pm=new T.PMREMGenerator(ren);esc3.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
-  const cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(...KITS[kit].cam);cam.position.multiplyScalar($("lienzo").clientWidth<600?1.2:1.12);
-  const ctl=new T.OrbitControls(cam,cv);ctl.target.set(0,.45,0);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.minPolarAngle=.6;ctl.maxPolarAngle=1.42;ctl.autoRotate=!quieto;ctl.autoRotateSpeed=.7;
+  const cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(...KITS[kit].cam);cam.position.multiplyScalar($("lienzo").clientWidth<600?1.32:1.12);
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.set(0,.6,0);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.minPolarAngle=.6;ctl.maxPolarAngle=1.42;ctl.autoRotate=!quieto;ctl.autoRotateSpeed=.7;
   const sc=document.createElement('canvas');sc.width=sc.height=256;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(.6,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,256,256);
   const piso=new T.Mesh(new T.PlaneGeometry(3.2,6.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,toneMapped:false}));piso.rotation.x=-Math.PI/2;piso.position.y=.003;esc3.add(piso);
   const U={uMin:{value:Array.from({length:10},()=>new T.Vector3())},uMax:{value:Array.from({length:10},()=>new T.Vector3())},uN:{value:0},uT:{value:0},uMix:{value:0}};
@@ -537,17 +537,17 @@ const iniciar3D=async()=>{
   const L=new T.GLTFLoader();L.setMeshoptDecoder(window.MeshoptDecoder);
   /* en la vista previa de Claude el .glb se sirve con otro nombre */
   const g=await new Promise((ok,no)=>L.load('models/auto-ppf.glb',ok,undefined,()=>L.load('models/auto-ppf-glb.webm',ok,undefined,no)));
-  const carro=new T.MeshPhysicalMaterial({color:0x1b1c20,metalness:.9,roughness:.38,clearcoat:1,clearcoatRoughness:.04});
+  const carro=new T.MeshPhysicalMaterial({color:0x1b1c20,metalness:.9,roughness:.38,clearcoat:1,clearcoatRoughness:.04,side:2});
   parchar(carro);
-  const vidrio=new T.MeshPhysicalMaterial({color:0x0c0d10,metalness:.1,roughness:.02,clearcoat:1,transparent:true,opacity:.78});
-  g.scene.traverse(o=>{if(!o.isMesh||!o.material)return;if(o.material.name==='Body_Color')o.material=carro;else if(o.material.name==='Glass_Gray')o.material=vidrio;});
+  const vidrio=new T.MeshPhysicalMaterial({color:0x050608,metalness:0,roughness:.05,envMapIntensity:.35,transparent:true,opacity:.9,side:2,depthWrite:false});
+  g.scene.traverse(o=>{if(!o.isMesh||!o.material)return;if(o.material.name==='primary'||o.material.name==='instance_0.0')o.material=carro;else if(o.material.name==='glass'||o.material.name==='onix_90_8.0')o.material=vidrio;});
   esc3.add(g.scene);
   $('estado3d').hidden=true;$('giro').hidden=false;
   const tam=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<520?40:30;cam.updateProjectionMatrix();};
   new ResizeObserver(tam).observe(box);tam();
   let destino=null,hasta=0,mezcla=0,objetivo=1,visible=true;
   const fijar=k=>{U.uN.value=k.cajas.length;k.cajas.forEach((c,i)=>{U.uMin.value[i].set(...c[0]);U.uMax.value[i].set(...c[1]);});
-   destino=new T.Vector3(...k.cam).multiplyScalar(box.clientWidth<600?1.2:1.12);hasta=performance.now()+1600;mezcla=0;ctl.autoRotate=false;};
+   destino=new T.Vector3(...k.cam).multiplyScalar(box.clientWidth<600?1.32:1.12);hasta=performance.now()+1600;mezcla=0;ctl.autoRotate=false;};
   window.__auto={kit:fijar};fijar(KITS[kit]);
   cv.addEventListener('pointerdown',()=>{destino=null;});
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0}).observe(box);
