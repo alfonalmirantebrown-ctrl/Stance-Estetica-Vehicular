@@ -53,7 +53,7 @@ Cliente de 888 Studio (Joaquín). Taller de estética vehicular / detailing. Su 
 - [ ] Confirmar horarios, formas de pago, respuestas de las preguntas frecuentes y modelos de la galería
 - [ ] Fotos de interiores, ópticas y antes/después reales (hoy las estaciones usan fotos de trabajos generales)
 - [ ] Logo en alta calidad (el actual sale de una captura)
-- [x] Deploy en Vercel (2026-12-07): equipo `888-estudio`, proyecto `stance-estetica-vehicular` (`prj_l1LUcvo6S0the2u8NxOA66v1LnGw`). Link: https://stance-estetica-vehicular.vercel.app . El proyecto **no quedó conectado a GitHub**: cada cambio se sube creando un deploy desde el repo (rama `main`) con la herramienta de Vercel. `.vercelignore` deja afuera `material/`, `.claude/` y los `.md`.
+- [x] Deploy en Vercel (2026-12-07): equipo `888-estudio`, proyecto `stance-estetica-vehicular` (`prj_l1LUcvo6S0the2u8NxOA66v1LnGw`). Link: https://stance-estetica-vehicular.vercel.app . Conectado a GitHub (lo conectó Joaquín desde el panel): **cada push a `main` se publica solo**. `.vercelignore` deja afuera `material/`, `.claude/` y los `.md`.
 - [ ] Dominio propio
 
 ## Bitácora
