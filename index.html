@@ -216,10 +216,29 @@ footer img{height:56px;width:auto}
   .lienzo{aspect-ratio:1/1}
 }
 @media(max-width:560px){.fila2{grid-template-columns:minmax(0,1fr)}.progreso li{font-size:0;padding-top:0}.progreso li.ahora{font-size:12px;padding-top:8px}.progreso{grid-template-columns:repeat(5,minmax(0,1fr))}.resumen div{grid-template-columns:minmax(0,1fr) auto}.resumen dt{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.cinta div{animation:none}.firma-txt{-webkit-mask:none;mask:none}.auto{display:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
+.carga{position:fixed;inset:0;z-index:200;background:#030303;animation:cargaFuera .5s 9s forwards}
+@keyframes cargaFuera{to{opacity:0;visibility:hidden}}
+.carga.fuera{opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.carga-p{position:absolute;left:50%;top:var(--cy,50%);transform:translate(-50%,-50%);font:800 expanded clamp(60px,14.5vw,232px)/.9 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap;opacity:0;transition:opacity .35s}
+.carga.lista .carga-p{opacity:1}
+.carga-v{color:transparent;-webkit-text-stroke:1px rgba(244,243,240,.26)}
+.carga-l{position:absolute;left:0;top:0;color:#f4f3f0;clip-path:inset(100% 0 0 0)}
+.carga-n{position:absolute;left:-2%;right:-2%;bottom:0;height:2px;background:var(--rojo);box-shadow:0 0 12px rgba(227,25,27,.7);will-change:transform}
+.carga.llena .carga-n{opacity:0;transition:opacity .3s}
+html.cargando{overflow:hidden}
+.ap{clip-path:inset(100% 0 -.3em 0);transform:translateY(.3em)}
+.ap.ve{clip-path:inset(-.3em -.3em -.3em -.3em);transform:none;transition:clip-path 1s cubic-bezier(.22,.8,.2,1),transform 1s cubic-bezier(.22,.8,.2,1)}
+.ap2{opacity:0;transform:translateY(18px)}
+.ap2.ve{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.22,.8,.2,1) var(--d,0s)}
+.lienzo canvas{opacity:0;transition:opacity 1s}
+.lienzo canvas.ok{opacity:1}
+.viaje li img{opacity:0}
+.viaje li img.ok{opacity:1;transition:opacity .7s}
+@media(prefers-reduced-motion:reduce){.carga{display:none}.ap,.ap2{clip-path:none;opacity:1;transform:none}.viaje li img{opacity:1}.cinta div{animation:none}.firma-txt{-webkit-mask:none;mask:none}.auto{display:none}.est img,.btn,.foto,.solapa,.solapa-in{transition:none}}
 </style>
 </head>
 <body>
+<div class="carga" id="carga" aria-hidden="true"><div class="carga-p"><span class="carga-v">STANCE</span><span class="carga-l" id="cargaL">STANCE</span><i class="carga-n" id="cargaN"></i></div></div>
 
 <nav>
   <a class="logo" href="#inicio" aria-label="Stance Estética Vehicular, inicio"><img src="img/brand/logo-stance.png" alt="Stance Estética Vehicular" width="110" height="40"></a>
@@ -317,6 +336,24 @@ const NS='http://www.w3.org/2000/svg',WA='5492645885063',$=id=>document.getEleme
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const grande=matchMedia('(min-width: 901px)').matches;
+/* ---------- carga: STANCE se llena de abajo hacia arriba mientras carga la página ---------- */
+let finCarga;const cargado=new Promise(r=>finCarga=r);
+{const c=$('carga');
+ if(quieto||!c){c&&c.remove();finCarga();}
+ else{document.documentElement.classList.add('cargando');scrollTo(0,0);
+  const L=$('cargaL'),N=$('cargaN'),pz=c.querySelector('.carga-p'),t0=performance.now();let listo=document.readyState==='complete',p=0,antes=t0,cerrado=false;
+  addEventListener('load',()=>{listo=true;},{once:true});
+  const ubicar=()=>{const r=document.querySelector('.marca').getBoundingClientRect();c.style.setProperty('--cy',(r.top+r.height/2)+'px');c.classList.add('lista');};
+  Promise.race([document.fonts?document.fonts.load('800 100px Archivo'):Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(ubicar));
+  const paso=now=>{const t=now-t0,dt=Math.min(.05,(now-antes)/1000);antes=now;
+   if(t>7000)listo=true;
+   const meta=listo&&t>900?1:.88*(1-Math.exp(-t/1500));
+   p+=(meta-p)*Math.min(1,dt*(listo?4.2:2.6));if(meta===1&&p>.997)p=1;
+   L.style.clipPath=`inset(${(1-p)*100}% 0 0 0)`;N.style.transform=`translateY(${-p*pz.offsetHeight}px)`;
+   if(p<1)return requestAnimationFrame(paso);
+   if(cerrado)return;cerrado=true;c.classList.add('llena');
+   setTimeout(()=>{c.classList.add('fuera');document.documentElement.classList.remove('cargando');window.__lenis&&window.__lenis.start();finCarga();setTimeout(()=>c.remove(),900);},280);};
+  requestAnimationFrame(paso);}}
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 /* celular: barra fija abajo con Agendar y WhatsApp, aparece después del hero y se esconde en Turnos */
 {const b=$('barraMovil'),en={hero:true,turno:false};$('barraWa').href=wa('Hola Stance, quería hacer una consulta.');
@@ -329,7 +366,7 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  m.innerHTML=[...m.textContent].map(c=>`<span>${c}</span>`).join('');m.setAttribute('aria-label','STANCE');
  /* STANCE apenas curvada hacia el que mira: las letras se apoyan en un cilindro grande que lo envuelve */
  const curvar=()=>{const ls=[...m.children];ls.forEach(l=>l.style.transform='');
-  const r=m.getBoundingClientRect(),cx=r.left+r.width/2,R=r.width*1.05;
+  const r=m.getBoundingClientRect(),cx=r.left+r.width/2,R=r.width*.78;
   ls.forEach(l=>{const b=l.getBoundingClientRect(),x=b.left+b.width/2-cx,a=x/R;
    l.style.transform=`translate3d(${R*Math.sin(a)-x}px,0,${R*(1-Math.cos(a))}px) rotateY(${-a}rad)`;});};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(curvar);addEventListener('resize',curvar);
@@ -344,7 +381,7 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
     car.style.opacity=Math.min(1,k*8);prev=k<1?0:now;
     if(x<fin)requestAnimationFrame(fr);else car.style.opacity=0;};
    requestAnimationFrame(fr);};
-  (document.fonts?document.fonts.load('40px "Mr Dafoe"'):Promise.resolve()).then(()=>setTimeout(go,700));}}
+  Promise.all([document.fonts?document.fonts.load('40px "Mr Dafoe"'):0,cargado]).then(()=>setTimeout(go,550));}}
 const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
 const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const tres=cargar(T3+'build/three.min.js');
@@ -381,7 +418,7 @@ const CAT=[
 const SERV=CAT.flatMap(c=>c.sv.map(s=>({...s,cat:c.id,catN:c.n})));
 
 const contenido=c=>c.sv.map(s=>`<div class="sv"><h4>${esc(s.n)}</h4><p class="tag">${esc(s.t)}</p>${Object.entries(s.g).map(([k,v])=>`<p class="rot c">${esc(k)}</p><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button class="btn rojo" type="button" data-agendar="${esc(s.n)}">Agendar este servicio</button></div>`).join('');
-$('track').innerHTML=CAT.map((c,i)=>`<div class="est-w" data-i="${i}"><button class="est" type="button" aria-expanded="false" aria-controls="sol-${i}"><img src="img/trabajos/${c.img}.webp" alt="" loading="lazy"><span class="cartel">${esc(c.n)}</span><span class="pie"><ul>${c.res.map(r=>`<li>${r}</li>`).join('')}</ul><span class="ver"><span class="abre">Ver qué incluye →</span><span class="cierra">← Cerrar</span></span></span></button><div class="solapa" id="sol-${i}" role="region" aria-label="${esc(c.n)}: qué incluye" inert><div class="solapa-in" data-lenis-prevent><div class="solapa-top"><p class="rot">${esc(c.n)}</p><button class="cerrar-sol" type="button" aria-label="Cerrar ${esc(c.n)}">←</button></div>${contenido(c)}</div></div></div>`).join('');
+$('track').innerHTML=CAT.map((c,i)=>`<div class="est-w" data-i="${i}"><button class="est" type="button" aria-expanded="false" aria-controls="sol-${i}"><img src="img/trabajos/${c.img}.webp" alt="" loading="${i<3?'eager':'lazy'}" decoding="async"><span class="cartel">${esc(c.n)}</span><span class="pie"><ul>${c.res.map(r=>`<li>${r}</li>`).join('')}</ul><span class="ver"><span class="abre">Ver qué incluye →</span><span class="cierra">← Cerrar</span></span></span></button><div class="solapa" id="sol-${i}" role="region" aria-label="${esc(c.n)}: qué incluye" inert><div class="solapa-in" data-lenis-prevent><div class="solapa-top"><p class="rot">${esc(c.n)}</p><button class="cerrar-sol" type="button" aria-label="Cerrar ${esc(c.n)}">←</button></div>${contenido(c)}</div></div></div>`).join('');
 let abierta=-1;const pista=$('track');
 const acomodar=w=>{if(window.ScrollTrigger)ScrollTrigger.refresh();
  if(modoPin&&stRail){const total=pista.scrollWidth-innerWidth;if(total<=0)return;const gut=parseFloat(getComputedStyle(pista).paddingLeft)||16;
@@ -414,13 +451,15 @@ $('kitTurno').addEventListener('click',e=>{e.preventDefault();agendar('Aplicaci�
 pintarKit();
 
 /* ---------- PPF: auto 3D (se carga recién cuando te acercás) ---------- */
+let arrancado3D=false;
 const iniciar3D=async()=>{
+ if(arrancado3D)return;arrancado3D=true;
  try{
   await tres;
   await Promise.all(['examples/js/loaders/GLTFLoader.js','examples/js/controls/OrbitControls.js','examples/js/environments/RoomEnvironment.js','examples/js/libs/meshopt_decoder.js'].map(f=>cargar(T3+f)));
   const T=window.THREE,cv=$('auto3d'),box=$('lienzo');
   const ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setClearColor(0x000000,0);
-  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
+  ren.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
   const esc3=new T.Scene();
   const pm=new T.PMREMGenerator(ren);esc3.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
   const cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(...KITS[kit].cam);cam.position.multiplyScalar($("lienzo").clientWidth<600?1.32:1.12);
@@ -459,16 +498,21 @@ const iniciar3D=async()=>{
    mezcla+=(objetivo-mezcla)*Math.min(1,dt*3);U.uMix.value=quieto?1:mezcla;
    if(destino){cam.position.lerp(destino,quieto?1:Math.min(1,dt*2.6));if(performance.now()>hasta){destino=null;ctl.autoRotate=!quieto;}}
    ctl.update();ren.render(esc3,cam);};
+  ren.compile(esc3,cam);ren.render(esc3,cam);requestAnimationFrame(()=>cv.classList.add('ok'));
   loop();
  }catch(err){$('estado3d').textContent='No pudimos mostrar el auto 3D en este dispositivo. Los kits igual se pueden agendar.';}
 };
-new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();iniciar3D();}},{rootMargin:'400px'}).observe($('lienzo'));
+/* se prepara apenas termina la pantalla de carga (en segundo plano), así cuando llegás ya está listo */
+cargado.then(()=>(window.requestIdleCallback||(f=>setTimeout(f,200)))(iniciar3D,{timeout:1200}));
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();iniciar3D();}},{rootMargin:'1200px'}).observe($('lienzo'));
 
 /* ---------- trabajos: caminito en S espejada ---------- */
 const TR=[['15','VW Amarok'],['01','Porsche Cayenne'],['08','Toyota Corolla'],['03','Yamaha FZ'],['14','Peugeot 208'],['10','Honda HR-V'],['12','Fiat 128'],['17','Fiat Cronos'],['02','Moto de agua'],['19','Audi A5 Sportback'],['07','Toyota Hilux'],['18','BMW Serie 3'],['09','VW Passat CC'],['16','Ford Territory'],['05','Ford Focus'],['06','Peugeot 208'],['11','Fiat Toro'],['04','Fiat Argo'],['13','Chevrolet Corsa']];
 /* la cámara avanza de frente entre las fotos (perspectiva CSS), subiendo y bajando despacio; el scroll solo marca cuánto avanzó */
 {const sec=$('trabajos'),ul=$('viajeFotos'),n=TR.length;
- ul.innerHTML=TR.map(t=>`<li><img src="img/trabajos/${t[0]}.webp" alt="${esc(t[1])} en el taller de Stance" loading="lazy"></li>`).join('');
+ ul.innerHTML=TR.map(t=>`<li><img data-src="img/trabajos/${t[0]}.webp" alt="${esc(t[1])} en el taller de Stance" decoding="async" width="1179" height="884"></li>`).join('');
+ /* las fotos se bajan en segundo plano después de la carga y aparecen suaves cuando ya están listas (sin saltos) */
+ cargado.then(()=>setTimeout(()=>ul.querySelectorAll('img').forEach(im=>{im.onload=()=>(im.decode?im.decode().catch(()=>0):Promise.resolve()).then(()=>im.classList.add('ok'));im.src=im.dataset.src;}),300));
  const lis=[...ul.children];
  if(quieto)sec.classList.add('quieto');
  else{
@@ -602,10 +646,21 @@ const pasoRail=d=>{const anchoEst=track.children[0].getBoundingClientRect().widt
 $('prev').onclick=()=>pasoRail(-1);$('next').onclick=()=>pasoRail(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pasoRail(1);}if(e.key==='ArrowLeft'){e.preventDefault();pasoRail(-1);}});
 
+/* las fotos de servicios que no se ven al principio se bajan apenas termina la carga, antes de que llegues */
+cargado.then(()=>setTimeout(()=>document.querySelectorAll('#track img[loading=lazy]').forEach(im=>im.loading='eager'),150));
+
+/* ---------- aparición: los títulos se llenan de abajo hacia arriba (como STANCE en la carga) y los bloques suben apenas ---------- */
+if(!quieto&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('section:not(#trabajos) h2.disp').forEach(h=>{h.classList.add('ap');io.observe(h);});
+ [['.ppf-lead',.12],['#kits',.2],['#specsKit',.26],['.ppf-cta',.32],['#lienzo',.1],['#preguntas .lead',.12],['#faq',.18],['#turno .lead',.12],['#turno .datos',.2],['#wiz',.15]].forEach(([q,d])=>{const el=document.querySelector(q);if(el){el.classList.add('ap2');el.style.setProperty('--d',d+'s');io.observe(el);}});
+ /* el título de Trabajos se llena cuando la sección queda fija */
+ const ht=document.querySelector('#trabajos h2');ht.classList.add('ap');io.observe(ht);}
+
 /* ---------- movimiento: Lenis + GSAP ---------- */
 if(!quieto&&window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis){const lenis=new Lenis({wheelMultiplier:.8});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+ if(window.Lenis){const lenis=new Lenis({wheelMultiplier:.8});window.__lenis=lenis;if(document.documentElement.classList.contains('cargando'))lenis.stop();lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
  gsap.to('.portada-in',{opacity:0,y:-60,ease:'none',scrollTrigger:{trigger:'#inicio',start:'top top',end:'bottom top',scrub:.5}});
  if(grande){
   const tw=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#servicios',start:'top 60px',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.5,invalidateOnRefresh:true}});
