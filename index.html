@@ -16,7 +16,7 @@
 <link rel="icon" href="img/brand/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/brand/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: la web de un taller sanjuanino con nivel de estudio. Directo, sin vueltas
    IDEA el propio taller de Stance: estudio negro, focos, piso a cuadros con borde rojo, el visor [ × ] del logo
@@ -63,7 +63,7 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .portada-in{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .marca{display:block;font:800 expanded clamp(60px,14.5vw,232px)/.9 Archivo,sans-serif;letter-spacing:-.02em;color:#f4f3f0;perspective:1200px;transform-style:preserve-3d}
 .marca span{display:inline-block;transform-style:preserve-3d}
-.firma{position:relative;display:inline-block;margin-top:clamp(10px,1.4vw,22px);font:400 clamp(30px,3.6vw,56px)/1.25 Yellowtail,cursive;color:var(--rojo);padding:0 .25em}
+.firma{position:relative;display:inline-block;margin-top:clamp(10px,1.4vw,22px);font:400 clamp(36px,4.2vw,66px)/1.25 'Mr Dafoe',cursive;color:var(--rojo);padding:0 .25em}
 .firma-txt{display:inline-block;padding:0 .1em;-webkit-mask:linear-gradient(90deg,#000 47%,transparent 51%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 47%,transparent 51%) 100% 0/220% 100% no-repeat}
 .auto{position:absolute;left:0;top:50%;margin-top:-.36em;width:1.55em;filter:drop-shadow(0 .06em .05em rgba(0,0,0,.6));height:auto;opacity:0;pointer-events:none;will-change:transform}
 
@@ -334,16 +334,17 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
    l.style.transform=`translate3d(${R*Math.sin(a)-x}px,0,${R*(1-Math.cos(a))}px) rotateY(${-a}rad)`;});};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(curvar);addEventListener('resize',curvar);
  /* "Estética vehicular" en cursiva roja que se escribe de izquierda a derecha */
- /* un autito rojo pasa por abajo y deja la frase escrita de rastro */
- if(!quieto){const t=f.querySelector('.firma-txt'),car=f.querySelector('.auto'),D=4200,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
-  const go=()=>{const W=t.offsetWidth,cw=car.getBoundingClientRect().width||40,x0=t.offsetLeft;let t0;
-   const fr=now=>{t0??=now;const k=Math.min(1,(now-t0)/D),e=ease(k),edge=-.1+1.2*e;
-    t.style.maskPosition=t.style.webkitMaskPosition=`${(1-e)*100}% 0`;
-    car.style.transform=`translateX(${x0+(edge+.03)*W-cw*.26}px) rotate(${Math.sin(k*19)*2.5}deg)`;
-    car.style.opacity=Math.min(1,k*8,(1-k)*6);
-    if(k<1)requestAnimationFrame(fr);else car.style.opacity=0;};
+ /* un auto visto desde arriba pasa y deja la frase como rastro de las ruedas; al terminar sigue de largo, acelera y sale de la pantalla */
+ if(!quieto){const t=f.querySelector('.firma-txt'),car=f.querySelector('.auto'),D=4200,A=.25,ease=k=>(k<A?k*k/(2*A):A/2+k-A)/(1-A/2);
+  const go=()=>{const W=t.offsetWidth,cw=car.getBoundingClientRect().width||40,x0=t.offsetLeft,pos=edge=>x0+(edge+.03)*W-cw*.26;
+   const fin=innerWidth-f.getBoundingClientRect().left+cw;let t0,prev,x,v=1.2*W/(D*(1-A/2));
+   const fr=now=>{t0??=now;const k=Math.min(1,(now-t0)/D);
+    if(k<1){const e=ease(k);x=pos(-.1+1.2*e);t.style.maskPosition=t.style.webkitMaskPosition=`${(1-e)*100}% 0`;car.style.transform=`translateX(${x}px) rotate(${Math.sin(k*19)*2.5*Math.min(1,(1-k)*4)}deg)`;}
+    else{if(!prev){t.style.maskPosition=t.style.webkitMaskPosition='0% 0';x=pos(1.1);}else{const dt=now-prev;v+=v*dt/700;x+=v*dt;}car.style.transform=`translateX(${x}px)`;}
+    car.style.opacity=Math.min(1,k*8);prev=k<1?0:now;
+    if(x<fin)requestAnimationFrame(fr);else car.style.opacity=0;};
    requestAnimationFrame(fr);};
-  (document.fonts?document.fonts.load('40px Yellowtail'):Promise.resolve()).then(()=>setTimeout(go,700));}}
+  (document.fonts?document.fonts.load('40px "Mr Dafoe"'):Promise.resolve()).then(()=>setTimeout(go,700));}}
 const cargar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
 const T3='https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const tres=cargar(T3+'build/three.min.js');
