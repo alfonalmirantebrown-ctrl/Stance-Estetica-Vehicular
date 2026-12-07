@@ -65,7 +65,7 @@ nav .nav-agendar:hover{color:#ff7a70;background-size:100% 1px}
 .marca span{display:inline-block;transform-style:preserve-3d}
 .firma{position:relative;display:inline-block;margin-top:clamp(10px,1.4vw,22px);font:400 clamp(30px,3.6vw,56px)/1.25 Yellowtail,cursive;color:var(--rojo);padding:0 .25em}
 .firma-txt{display:inline-block;padding:0 .1em;-webkit-mask:linear-gradient(90deg,#000 47%,transparent 51%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 47%,transparent 51%) 100% 0/220% 100% no-repeat}
-.auto{position:absolute;left:0;bottom:.12em;width:1.05em;height:auto;opacity:0;pointer-events:none;will-change:transform}
+.auto{position:absolute;left:0;top:50%;margin-top:-.36em;width:1.55em;filter:drop-shadow(0 .06em .05em rgba(0,0,0,.6));height:auto;opacity:0;pointer-events:none;will-change:transform}
 
 /* cinta de marcas */
 .cinta{overflow:hidden;border-block:1px solid var(--line);background:#000;padding:18px 0}
@@ -228,7 +228,7 @@ footer img{height:56px;width:auto}
 </nav>
 
 <header class="estudio" id="inicio">
-  <h1 class="portada-in"><span class="marca">STANCE</span> <span class="firma" id="firma"><span class="firma-txt">Estética vehicular</span><svg class="auto" viewBox="0 0 60 24" aria-hidden="true"><path fill="#e3191b" d="M2 18v-5q1-3.5 7-4l9-.6 7-5.4q2-1.4 6-1.4h8q4 0 7 3.6l3 3.2q8 .8 9 4.4V18z"/><path fill="#0b0b0c" d="M21 8.6l5.4-4.2q1.4-.9 3.6-.9H31v5.1zM33 3.5h6q3 0 5 2.5l2 2.6H33z"/><circle cx="15" cy="18.5" r="4.6" fill="#0b0b0c"/><circle cx="15" cy="18.5" r="1.8" fill="#bbb"/><circle cx="46" cy="18.5" r="4.6" fill="#0b0b0c"/><circle cx="46" cy="18.5" r="1.8" fill="#bbb"/><rect x="55" y="11" width="3" height="2" fill="#ffd9a0"/></svg></span></h1>
+  <h1 class="portada-in"><span class="marca">STANCE</span> <span class="firma" id="firma"><span class="firma-txt">Estética vehicular</span><svg class="auto" viewBox="0 0 100 46" aria-hidden="true"><defs><linearGradient id="techo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b32"/><stop offset=".5" stop-color="#e3191b"/><stop offset="1" stop-color="#a50f12"/></linearGradient></defs><g fill="#111"><rect x="17" y="1" width="13" height="6" rx="2"/><rect x="17" y="39" width="13" height="6" rx="2"/><rect x="71" y="1" width="13" height="6" rx="2"/><rect x="71" y="39" width="13" height="6" rx="2"/></g><path fill="url(#techo)" d="M9 5.5Q3 6 2.5 13v20Q3 40 9 40.5L78 41q17-.5 19.5-10V15Q95 5.5 78 5z"/><path fill="#c8181a" d="M60 3.2l3 .2 1 2.6-4 .3zM60 42.8l3-.2 1-2.6-4-.3z"/><path fill="#16181c" d="M57 10.5q7 1 10 4.5v16q-3 3.5-10 4.5zM23 12q4-1.5 8-1.5v25q-4 0-8-1.5z"/><path fill="#ea2a26" d="M31 10.5h26v25H31z"/><path fill="#ff5a4f" opacity=".35" d="M33 12.5h22v6H33z"/><path fill="#16181c" d="M58 9.5l7 .5v1.3l-7-.4zM58 36.5l7-.5v-1.3l-7 .4z" opacity=".5"/><path fill="none" stroke="#9e0e11" stroke-width=".7" opacity=".7" d="M70 15.5h22M70 30.5h22"/><path fill="#fff1cf" d="M92 8.5q4 1.5 5 5.5l-3.5-.5zM92 37.5q4-1.5 5-5.5l-3.5.5z"/><path fill="#5c0306" d="M3 10l3-2v5zM3 36l3 2v-5z"/></svg></span></h1>
 </header>
 
 <div class="cinta" aria-label="Marcas que pasaron por el taller"><div id="cinta"></div></div>
@@ -339,7 +339,7 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   const go=()=>{const W=t.offsetWidth,cw=car.getBoundingClientRect().width||40,x0=t.offsetLeft;let t0;
    const fr=now=>{t0??=now;const k=Math.min(1,(now-t0)/D),e=ease(k),edge=-.1+1.2*e;
     t.style.maskPosition=t.style.webkitMaskPosition=`${(1-e)*100}% 0`;
-    car.style.transform=`translateX(${x0+(edge+.045)*W-cw*.25}px) translateY(${Math.sin(now/45)*.6}px)`;
+    car.style.transform=`translateX(${x0+(edge+.03)*W-cw*.26}px) rotate(${Math.sin(k*19)*2.5}deg)`;
     car.style.opacity=Math.min(1,k*8,(1-k)*6);
     if(k<1)requestAnimationFrame(fr);else car.style.opacity=0;};
    requestAnimationFrame(fr);};
